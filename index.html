@@ -97,15 +97,15 @@
 .hf .tqq{min-height:3.8em}.hf .qsub{min-height:2.8em;font-size:16px}
 /* episodes, numbers, short forms */
 #planO,#lisO,#potO{background:#0c1411}
-#potBody{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#potH{font-size:20px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+#potBody{display:flex;flex-direction:column;gap:12px}#potBody>*{min-width:0;flex:none}#potH{font-size:20px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
 .pst{margin:0}.pst li{margin:3px 0}.eplist{display:grid;gap:6px}
 .eprow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left}
 .eprow span{flex:1;min-width:0}.eprow b{display:block;font-weight:700;font-size:15px;line-height:1.25}.eprow small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
 .eprow em{flex:none;min-width:44px;text-align:center;font-style:normal;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:9px;background:var(--panel-hi);color:var(--cream)}
 .eprow em.l1{background:#2f6a4a;color:#efe8d8}.eprow em.l2{background:#57c785;color:#0f2018}.eprow em.l3{background:#c9f5da;color:#0f2018}
 .eprow[aria-current=true]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
-.pwords{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin-top:10px;font-size:15px;line-height:1.3}.pwords span{color:var(--sand)}.planhow.pw{margin:0}
-.pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)}.pbar.on{border-color:var(--gold)}
+.pwords{display:grid;grid-template-columns:fit-content(56%) minmax(0,1fr);gap:7px 14px;margin-top:10px;font-size:15px;line-height:1.3}.pwords span{color:var(--sand)}.planhow.pw{margin:0}
+.pbar{position:sticky;top:0;z-index:3;display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)}.pbar.on{border-color:var(--gold)}
 .prow{display:grid;grid-template-columns:58px 1fr 58px 64px;gap:8px}.prow .btn{padding:0;min-height:48px;font-variant-numeric:tabular-nums}.prow .primary{font-size:18px}
 .prow2{display:flex;align-items:center;gap:12px}.prow2 input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--gold)}.prow2 span{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.pqs{display:grid;gap:14px}.pq{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}.pq>b{line-height:1.3;font-size:16px}
@@ -4618,6 +4618,7 @@ const P_FOCUS=[
   [29,35,'Неделя 5 · повторение слабых тем по журналу ошибок. Картинки на время.',"Woch 5 · schwaach Themen aus dem Äntwertjournal widderhuelen. Biller op Zäit."],
   [36,42,'Неделя 6 · как на экзамене: тема, картинка и три записи подряд.',"Woch 6 · wéi am Examen: Thema, Bild an dräi Opnamen hannereneen."],
   [43,45,'Финиш · лёгкое повторение, сон, уверенность.',"Schluss · liicht Widderhuelung, Schlof, Vertrauen."]];
+const ruSec=n=>n+' секунд'+(n%10===1&&n%100!==11?'а':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'ы':'');
 const isoDay=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 function planStore(){if(!store.plan||!store.plan.start){store.plan={start:isoDay(Date.now()),done:{}};save();}return store.plan;}
 function planToday(){const p=planStore(),a=new Date(p.start+'T00:00'),b=new Date(isoDay(Date.now())+'T00:00');return Math.min(PLAN_DAYS,Math.max(1,Math.round((b-a)/864e5)+1));}
@@ -4697,7 +4698,7 @@ function planTasks(d){
     tx('Прочитай слова и вопросы, послушай 2 раза без текста, ответь. Потом открой текст и повтори 3 фразы вслух.',"Lies d'Wierder an d'Froen, lauschter zweemol ouni Text, äntwer. Da maach den Text op a widderhuel 3 Sätz haart."),
     tx('Прочитай только вопросы, послушай 2 раза без текста, ответь. Потом перескажи выпуск вслух за 30 секунд.',"Lies nëmmen d'Froen, lauschter zweemol ouni Text, äntwer. Dann erziel d'Episod an 30 Sekonne mat denge Wierder.")][Math.min(3,o.stage)];
   const potT=(l,k,i,n,t)=>{const p=POT[i];add(l,k,Math.round((10+potMin(p)*3)/5)*5,t+p.t,potSub(p),{go:()=>showEp(i),gt:tx('Слушать','Lauschteren'),need:{k:'lis',n,quiet:1}});};
-  const again=(l,n)=>{const p=POT[hardestEp(o.w)];add(l,'aud2',20,tx('Самый трудный выпуск ещё раз: ','Déi schwéierst Episod nach eng Kéier: ')+p.t,tx('Без текста: послушай 2 раза и ответь на вопросы снова. Сравни с прошлым результатом.',"Ouni Text: lauschter zweemol an äntwer nach eng Kéier op d'Froen. Vergläich mam leschte Resultat."),{go:()=>showEp(hardestEp(o.w)),gt:tx('Слушать','Lauschteren'),need:{k:'lis',n,quiet:1}});};
+  const again=(l,n)=>{const p=POT[hardestEp(o.w)],was=resBefore('pot').has(p.t);add(l,'aud2',20,(was?tx('Самый трудный выпуск ещё раз: ','Déi schwéierst Episod nach eng Kéier: '):tx('Выпуск этой недели: ','Episod vun dëser Woch: '))+p.t,was?tx('Без текста: послушай 2 раза и ответь на вопросы снова. Сравни с прошлым результатом.',"Ouni Text: lauschter zweemol an äntwer nach eng Kéier op d'Froen. Vergläich mam leschte Resultat."):tx('Послушай 2 раза без текста и ответь на вопросы.',"Lauschter zweemol ouni Text an äntwer op d'Froen."),{go:()=>showEp(hardestEp(o.w)),gt:tx('Слушать','Lauschteren'),need:{k:'lis',n,quiet:1}});};
   const dict=(l,n,k)=>add(l,k,10,tx('Диктант на слух, раунд '+n,'Diktat, Ronn '+n),
     n===1?tx('12 заданий живым голосом из словаря LOD: выбери смысл, собери фразу, впиши слово.',"12 Aufgabe mat enger richteger Stëmm aus dem LOD: wiel de Sënn, setz de Saz zesummen, schreif d'Wuert.")
       :tx('Фразы из первого раунда возвращаются на шаг сложнее.',"D'Sätz aus der éischter Ronn kommen ee Schrëtt méi schwéier zréck."),{go:()=>startDict(),need:{k:'dict',n:12*n}});
@@ -4735,7 +4736,7 @@ function planTasks(d){
   const rg={gt:tx('Записать результат','Resultat androen')};let first=1;
   if(o.type==='pot')potT(2,'aud1',E[o.nth/2],1,tx('Выпуск с вопросами: ','Episod mat Froen: '));
   else if(o.type==='track'){const a=TRKM.get(o.tr[0]),b=o.tr[1]&&TRKM.get(o.tr[1]);
-    if(o.stage===1)add(2,'aud1',25,tx('Запись P'+a.i+': сначала текст','Opnam P'+a.i+": fir d'éischt den Text"),tx('«'+a.t+'», '+a.s+' секунд. Прочитай расшифровку, послушай 2 раза с текстом и 2 раза без него, ответь на вопросы.','„'+a.t+'“, '+a.s+" Sekonnen. Lies d'Transkript, lauschter zweemol mam Text an zweemol ouni, äntwer op d'Froen."),{go:res('ex',a.i),links:exl,need:{k:'lis',n:1,quiet:1},...rg});
+    if(o.stage===1)add(2,'aud1',25,tx('Запись P'+a.i+': сначала текст','Opnam P'+a.i+": fir d'éischt den Text"),tx('«'+a.t+'», '+ruSec(a.s)+'. Прочитай расшифровку, послушай 2 раза с текстом и 2 раза без него, ответь на вопросы.','„'+a.t+'“, '+a.s+" Sekonnen. Lies d'Transkript, lauschter zweemol mam Text an zweemol ouni, äntwer op d'Froen."),{go:res('ex',a.i),links:exl,need:{k:'lis',n:1,quiet:1},...rg});
     else if(o.stage===2)add(2,'aud1',25,tx('Запись P'+a.i+': сначала слушаю','Opnam P'+a.i+": fir d'éischt lauschteren"),tx('«'+a.t+'». Прочитай вопросы, послушай 2 раза без текста, ответь. Потом открой расшифровку, найди место с ответом, повтори 3 фразы вслух.','„'+a.t+"“. Lies d'Froen, lauschter zweemol ouni Text, äntwer. Da maach d'Transkript op, sich d'Plaz mat der Äntwert a widderhuel 3 Sätz haart."),{go:res('ex',a.i),links:exl,need:{k:'lis',n:1,quiet:1},...rg});
     else{first=2;add(2,'aud1',30,tx('Две записи подряд: P'+a.i+' и P'+b.i,'Zwou Opnamen hannereneen: P'+a.i+' a P'+b.i),tx('Как на экзамене: каждая ровно 2 раза, без пауз и без текста. ','Wéi am Examen: all Opnam genee zweemol, ouni Paus an ouni Text. ')+((store.trk||{})[b.i]?tx('P'+b.i+' ты уже разбирал: проверь, осталась ли она в ушах.','P'+b.i+' kenns du schonn: kuck, ob s de se nach verstees.'):tx('P'+b.i+' была в плане две недели назад.','P'+b.i+' war virun zwou Wochen am Plang.')),{go:res('ex',a.i),links:exl,need:{k:'lis',n:2},...rg});}
   }else{const nw=o.tr[0],w=[nw,...worstTracks(2,nw)];first=3;add(2,'aud1',30,tx('Три записи подряд: ','Dräi Opnamen hannereneen: ')+w.map(i=>'P'+i).join(', '),tx('P'+nw+' новая, остальные две дались хуже всего. ','P'+nw+' ass nei, déi aner zwou ware bis elo déi schlechtst. ')+tx('Каждая 2 раза, без пауз, потом разбор по расшифровке.','All Opnam zweemol, ouni Paus, duerno mam Transkript analyséieren.'),{go:res('ex',w[0]),links:exl,need:{k:'lis',n:3},...rg});}
@@ -4748,7 +4749,7 @@ function planTasks(d){
   else if(o.nth===2)add(3,'audio',20,tx('Свои ответы в наушники','Deng Äntwerten an d\'Ouer'),tx('Вставь 3–4 своих ответа на тему «'+topic.ru+'» в sproochmaschinn.lu, послушай и повтори вслух. Завтра ещё раз в машине.','Setz 3–4 vun dengen Äntwerten zum Thema „'+topic.lb+'“ an d\'Sproochmaschinn, lauschter a schwätz no. Muer nach eng Kéier am Auto.'),{links:[['sproochmaschinn.lu',LK.sm]]});
   else if(o.nth===1)potT(3,'aud2',E[3],first+1,tx('Ещё один выпуск: ','Nach eng Episod: '));
   else if(o.nth===5&&o.w>1){const e=SLOW[Math.min(o.w-2,3)],ep=EPS[e];add(3,'aud2',20,tx('Медленные новости: ','Lues Noriichten: ')+ep[2][0],tx('Выпуск '+(e+1)+', одна тема. Прочитай её, послушай 2 раза, перескажи вслух за 30 секунд.','Episod '+(e+1)+', een Thema. Lies et, lauschter et zweemol, erziel et an 30 Sekonne mat denge Wierder.'),{go:res('slow'),links:[[tx('Текст','Text'),epUrl(e)],[tx('Подкаст','Podcast'),LK.pod]],need:{k:'lis',n:first+1,quiet:1},...rg});}
-  else if(o.nth!==5&&o.ex){const t=TRKM.get(o.ex);add(3,'aud2',20,tx('Ещё одна запись: P'+t.i,'Nach eng Opnam: P'+t.i),tx('«'+t.t+'», '+t.s+' секунд. Прочитай вопросы, послушай 2 раза, ответь, потом сверься с расшифровкой.','„'+t.t+'“, '+t.s+" Sekonnen. Lies d'Froen, lauschter zweemol, äntwer, da vergläich mam Transkript."),{go:res('ex',t.i),links:exl,need:{k:'lis',n:first+1,quiet:1},...rg});}
+  else if(o.nth!==5&&o.ex){const t=TRKM.get(o.ex);add(3,'aud2',20,tx('Ещё одна запись: P'+t.i,'Nach eng Opnam: P'+t.i),tx('«'+t.t+'», '+ruSec(t.s)+'. Прочитай вопросы, послушай 2 раза, ответь, потом сверься с расшифровкой.','„'+t.t+'“, '+t.s+" Sekonnen. Lies d'Froen, lauschter zweemol, äntwer, da vergläich mam Transkript."),{go:res('ex',t.i),links:exl,need:{k:'lis',n:first+1,quiet:1},...rg});}
   else again(3,first+1);
   add(3,'type',7,tx('Пиши слово: '+wt.ru,"Schreif d'Wuert: "+wt.lb),tx('Один раунд, 10 слов. Существительные с артиклем.','Eng Ronn, 10 Wierder. Substantiver mam Artikel.'),{go:()=>startTopic(wt),need:{k:'type',n:10}});
   if(d%2)add(3,'book',15,tx('Книга «Schwätzt Dir Lëtzebuergesch?»','Buch „Schwätzt Dir Lëtzebuergesch?“'),tx('Следующая лекция: диалог с аудио, потом вслух, потом упражнения.',"Déi nächst Lektioun: Dialog mam Audio, dann haart liesen, dann d'Übungen."));
@@ -5485,7 +5486,7 @@ function startWeek(w,back){
   const l=el('div','eplist');l.id='wkList';PP.list.forEach((p,i)=>{if(i===now.length)l.appendChild(el('div','label',tx('Повторение: прошлая неделя','Widderhuelung: déi lescht Woch')));l.appendChild(epRow(p,()=>{PP.i=i;pPlay(p);wkDraw();}));});box.appendChild(l);
   const a=el('a','alink','Apple Podcasts ↗');a.href=POTAPP;a.target='_blank';a.rel='noopener';box.appendChild(a);
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>{if(PP)PP.wl=x;else x.release();}).catch(()=>{});}catch(e){}
-  pPlay(PP.list[0]);wkDraw();pDraw();
+  pU='';pPlay(PP.list[0]);wkDraw();pDraw();
 }
 
 /* ---- all episodes from the feed ---- */
