@@ -95,6 +95,26 @@
 .dres{border-left:4px solid var(--ok)}.dres.bad{border-color:var(--bad)}.dres .tfull{font-size:19px}.dres .tfullru{font-size:15px}
 .cheat .again{display:flex;align-items:center;gap:12px}.cheat .again .btn{flex:none;min-width:48px}.cheat .again span{margin:0}
 .hf .tqq{min-height:3.8em}.hf .qsub{min-height:2.8em;font-size:16px}
+/* episodes, numbers, short forms */
+#planO,#lisO,#potO{background:#0c1411}
+#potBody{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#potH{font-size:20px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.pst{margin:0}.pst li{margin:3px 0}.eplist{display:grid;gap:6px}
+.eprow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left}
+.eprow span{flex:1;min-width:0}.eprow b{display:block;font-weight:700;font-size:15px;line-height:1.25}.eprow small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+.eprow em{flex:none;min-width:44px;text-align:center;font-style:normal;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:9px;background:var(--panel-hi);color:var(--cream)}
+.eprow em.l1{background:#2f6a4a;color:#efe8d8}.eprow em.l2{background:#57c785;color:#0f2018}.eprow em.l3{background:#c9f5da;color:#0f2018}
+.eprow[aria-current=true]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.pwords{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin-top:10px;font-size:15px;line-height:1.3}.pwords span{color:var(--sand)}.planhow.pw{margin:0}
+.pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)}.pbar.on{border-color:var(--gold)}
+.prow{display:grid;grid-template-columns:58px 1fr 58px 64px;gap:8px}.prow .btn{padding:0;min-height:48px;font-variant-numeric:tabular-nums}.prow .primary{font-size:18px}
+.prow2{display:flex;align-items:center;gap:12px}.prow2 input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--gold)}.prow2 span{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.pqs{display:grid;gap:14px}.pq{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}.pq>b{line-height:1.3;font-size:16px}
+.pru{display:none;color:var(--mute);font-size:14px;margin-top:-3px}.ruq .pru{display:block}.pq .opt{text-align:left;min-height:46px;padding:9px 12px;font-size:15px;line-height:1.3}
+.pq .opt[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.ptext{background:var(--panel);border-radius:14px;padding:6px 14px;font-size:16px;line-height:1.55;user-select:text;-webkit-user-select:text}.ptext p{margin:10px 0}.ptext b{color:var(--gold)}
+.numout{height:60px;border-radius:14px;background:var(--ground);border:1px solid var(--line);display:grid;place-items:center;font:800 28px var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:10px 0}.numout.empty{color:var(--mute)}.numout.good{border-color:var(--ok);color:var(--ok)}.numout.wrong{border-color:var(--bad);color:var(--bad)}
+.numres{min-height:92px}.numres .tres{margin:0}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pad .btn{min-height:56px;padding:0;font:700 22px var(--f-body);font-variant-numeric:tabular-nums;touch-action:manipulation}.pad.done .btn:not(.primary){opacity:.35}
+.cheat .fs{color:var(--sand);font-size:15px;margin-top:4px}
 .planhow{background:var(--panel);border-radius:14px;padding:10px 12px;margin:6px 0 12px}.planhow summary{cursor:pointer;font-weight:700}.planhow p{color:var(--sand);margin:8px 0 0}
 .tsec{margin:14px 0 2px}.topic.tphr .tn{background:var(--gold);color:#2a1f05}
 .cheat{display:grid;gap:8px;margin-top:8px}.cheat div{background:var(--tile);border-radius:12px;padding:10px 12px}.cheat b{display:block;color:var(--cream)}.cheat span{display:block;color:var(--sand);margin-top:2px}.cheat small{display:block;color:var(--mute);margin-top:2px}
@@ -418,6 +438,12 @@ textarea{width:100%;min-height:130px;border-radius:12px;background:var(--ground)
 <div class="overlay" id="lisO" hidden><div class="sheet" style="margin-top:0">
   <div class="topbar"><h2 id="lisH"></h2><button class="iconbtn" id="lisBack"></button></div>
   <div id="lisBody"></div>
+</div></div>
+
+<!-- ============ EPISODE, WEEK PLAYLIST, LIBRARY, SHORT FORMS ============ -->
+<div class="overlay" id="potO" hidden><div class="sheet" style="margin-top:0">
+  <div class="topbar"><h2 id="potH"></h2><button class="iconbtn" id="potBack"></button></div>
+  <div id="potBody"></div>
 </div></div>
 
 <!-- ============ ANSWER LOG ============ -->
@@ -3579,7 +3605,7 @@ function loop(ts){
   }
   if(running){draw();if(ts-lastSnap>5000){lastSnap=ts;snapBattle();}}requestAnimationFrame(loop);
 }
-function hideAll(){try{leaveListen();}catch(e){}['menu','over','pause','settings','logO','planO','lisO','shop','gallery','lesson','hardO','hunt','topics','topicQ'].forEach(id=>$(id).hidden=true);}
+function hideAll(){try{leaveListen();leavePot();}catch(e){}['menu','over','pause','settings','logO','planO','lisO','potO','shop','gallery','lesson','hardO','hunt','topics','topicQ'].forEach(id=>$(id).hidden=true);}
 /* Save & resume: the whole battle state goes to localStorage, so the app can be closed and reopened. */
 let lastSnap=0;
 function snapBattle(){
@@ -4472,7 +4498,7 @@ function finishTopicQ(body){
   const n=document.createElement('button');n.className='btn primary';n.textContent='Следующий вопрос';n.onclick=nextTopicQ;
   row.append(a,n);body.append(r,row);body.scrollTop=body.scrollHeight;
 }
-$('goTopics').onclick=()=>showTopics();$('goPhr').onclick=()=>showTopics('phr');$('goGram').onclick=()=>showTopics('gram');$('goType').onclick=()=>showTopics('type');$('gramSub').textContent=GRAMT.length+' упражнений · '+GRAMT.reduce((a,t)=>a+t.qs.length,0)+' заданий: порядок слов, Perfekt, артикли, Eifeler…';$('topicsBack').onclick=showMenu;$('tqBack').onclick=()=>DQ||HF?showListen():showTopics(TVIEW);
+$('goTopics').onclick=()=>showTopics();$('goPhr').onclick=()=>showTopics('phr');$('goGram').onclick=()=>showTopics('gram');$('goType').onclick=()=>showTopics('type');$('gramSub').textContent=GRAMT.length+' упражнений · '+GRAMT.reduce((a,t)=>a+t.qs.length,0)+' заданий: порядок слов, Perfekt, артикли, Eifeler…';$('topicsBack').onclick=showMenu;$('tqBack').onclick=()=>DQ||HF||NQ?showListen():showTopics(TVIEW);
 $('cConn').textContent=CONNW.length+' слов: часто, потому что, поэтому…';
 $('phrSub').textContent=PHRT.map(t=>t.ru.split(':')[0].toLowerCase()+' '+t.qs.length).join(' · ');
 $('topicRu').onchange=e=>{store.topicRu=e.target.checked;save();};
@@ -4618,32 +4644,37 @@ const EPS=[
 const LK={ex:'https://friesyummyyummy.com/ListeningExams',pod:'https://podcasts.apple.com/podcast/id1868217368',inll:'https://www.inll.lu/en/sproochentest-en/',asr:'https://luxasr.uni.lu/',sm:'https://sproochmaschinn.lu/',llo:'https://llo.lu/',rtl:'https://www.rtl.lu/radio',r100:'https://www.100komma7.lu/news',gym:'https://friesyummyyummy.com/Exercises/quiz'};
 const epUrl=e=>'https://www.newsinslowluxembourgish.com/podcast/'+EPS[e][1]+'/';
 
-/* ---- what kind of day it is: real Sundays are test days, the first one gives the starting point ---- */
+/* ---- what kind of day it is: real Sundays are test days, the first one gives the starting point ----
+   Ordinary days take turns: a podcast episode with questions, then a recording in the exam format. */
+const SLOW=[0,1,3,4]; // slow news come from the third week on, first the two episodes with a word list
 let DINFO=null,DINFO_S='';
 function buildDays(){
   let sun=[];for(let d=1;d<=41;d++)if(dDate(d).getDay()===0)sun.push(d);
   if(!sun.length||sun[0]>4)sun.unshift(2);
-  const tests=sun[sun.length-1]>=39?sun:[...sun,42],out=[null];let r=0,rep=0;
+  const tests=sun[sun.length-1]>=39?sun:[...sun,42],out=[null],odd=[],more=[];
   for(let d=1;d<=PLAN_DAYS;d++){
-    const w=Math.floor((d-1)/7),o={d,w,ep:w>5?0:w,stage:d<=10?1:d<=24?2:d<=36?3:4,nth:0};
+    const w=Math.floor((d-1)/7),o={d,w,stage:d<=10?1:d<=24?2:d<=36?3:4,nth:0};
     if(d>=44)o.type='final';
     else if(tests.includes(d)){o.type='test';o.k=tests.indexOf(d);o.last=o.k===tests.length-1;o.inll=o.k===0||o.last;if(!o.inll)o.set=TSETS[(o.k-1)%TSETS.length];o.goal=o.k?Math.min(70,45+5*(o.k-1)):0;}
     else{
-      const block=[1,2,3,4,5,6,7].map(i=>w*7+i).filter(x=>x<=43&&!tests.includes(x));o.nth=block.indexOf(d);
-      if(o.nth===0&&w<6)o.type='intro';
-      else if(o.stage<4&&r<TRAIN.length){o.type='track';o.tr=[TRAIN[r++]];if(o.stage===3)o.tr.push(TRAIN[rep++]);}
-      else{o.type='worst';o.tr=r<TRAIN.length?[TRAIN[r++]]:[];}
+      o.nth=[1,2,3,4,5,6,7].map(i=>w*7+i).filter(x=>x<=43&&!tests.includes(x)).indexOf(d);
+      if(o.nth%2)odd.push(o);o.type=o.nth%2===0?'pot':o.stage<4?'track':'worst';
+      if(o.nth===0||o.nth===3)more.push(o);
     }
     out.push(o);
   }
+  /* 29 training recordings from short to long: spread over the norm days, the others go to the maximum */
+  odd.forEach((o,k)=>o.tr=[TRAIN[odd.length>1?Math.round(k*(TRAIN.length-1)/(odd.length-1)):0]]);
+  const used=new Set(odd.map(o=>o.tr[0])),rest=TRAIN.filter(i=>!used.has(i));more.forEach((o,k)=>{o.ex=rest[k];});
+  odd.forEach((o,k)=>{if(o.stage===3)o.tr.push(odd[Math.max(0,k-6)].tr[0]);});
   return out;
 }
 function dInfo(d){const s=planStore().start;if(DINFO_S!==s){DINFO_S=s;DINFO=buildDays();}return DINFO[d];}
 function nextTest(d){for(let x=d;x<=PLAN_DAYS;x++)if(dInfo(x).type==='test')return dInfo(x);return null;}
-function worstTracks(n,skip){const T=store.trk||{},a=TRAIN.filter(i=>i!==skip&&!(T[i]&&T[i].l&&T[i].l[0]===T[i].l[1])).map(i=>{const r=T[i];return [i,r&&r.l?r.l[0]/r.l[1]:2];});a.sort((x,y)=>x[1]-y[1]);const done=a.filter(x=>x[1]<2);return (done.length>=n?done:done.concat(a.filter(x=>x[1]>=2))).slice(0,n).map(x=>x[0]);}
+function worstTracks(n,skip){const R=resBefore('ex'),v=i=>R.has('P'+i)?R.get('P'+i):2;return TRAIN.filter(i=>i!==skip&&v(i)!==1).sort((a,b)=>v(a)-v(b)).slice(0,n);}
 
 /* ---- counters of today's answers: tasks inside the app tick themselves ---- */
-const DAYKEYS=[[/^аудио/,'dict'],[/^темы/,'topic'],[/^грамматика/,'gram'],[/^фразы/,'phr'],[/^пиши слово/,'type'],[/^охота/,'hunt']];
+const DAYKEYS=[[/^аудио/,'dict'],[/^числа/,'num'],[/^темы/,'topic'],[/^грамматика/,'gram'],[/^фразы/,'phr'],[/^пиши слово/,'type'],[/^охота/,'hunt']];
 const dayKey=m=>{const x=DAYKEYS.find(([re])=>re.test(m));return x?x[1]:null;};
 function dayStat(){const t=isoDay(Date.now());
   if(!store.day||store.day.d!==t){const c={},t0=new Date(t+'T00:00').getTime();
@@ -4656,11 +4687,17 @@ function planTasks(d){
   const o=dInfo(d),T=[],add=(l,k,m,t,s,x)=>T.push(Object.assign({l,k,m,t,s},x||{}));
   const topic=d<=25?findT(TOPICS,P_TOPICS[d-1]):findT(TOPICS,P_TOPICS[(d*2)%P_TOPICS.length]);
   const gram=findT(GRAMT,P_GRAM[(d-1)%P_GRAM.length]),pic=((d-1)*2)%PICS.length,wt=WTHEMES[(d-1)%WTHEMES.length];
-  const ep=EPS[o.ep],en=o.ep+1,exl=[['Listening Exams',LK.ex]];
+  const exl=[['Listening Exams',LK.ex]],E=weekEps(o.w);
   const res=(src,tr)=>()=>showListen({src,tr});
-  const car=()=>add(1,'car',15,tx('В машине: медленные новости, выпуск '+en,'Am Auto: lues Noriichten, Episod '+en),
-    tx('Выпуск «'+ep[0]+'», всю неделю один и тот же: к воскресенью он должен стать понятным. Дома вместо него подойдёт «Подряд, без рук» в аудировании.','Episod „'+ep[0]+'“, déi ganz Woch déi selwecht: bis e Sonndeg solls du se verstoen. Doheem geet och „Hannereneen, ouni Hänn“ beim Lauschteren.'),
-    {links:[[tx('Подкаст','Podcast'),LK.pod],[tx('Текст','Text'),epUrl(o.ep)]],need:{k:'hands',n:10,quiet:1}});
+  const car=()=>add(1,'car',15,tx('В машине или на прогулке: выпуски недели','Am Auto oder beim Spadséieren: Episode vun der Woch'),
+    (o.w<6?tx('Подкаст INLL, 4 выпуска подряд. В начале недели лови слова, к концу ты должен понимать почти всё. ',"Podcast vum INLL, 4 Episoden hannereneen. Um Ufank vun der Woch verstees du eenzel Wierder, um Enn bal alles. ")
+      :tx('Подкаст INLL: 4 выпуска, которые дались труднее всего. ','Podcast vum INLL: déi 4 schwéierst Episoden. '))+tx('Включи до поездки. Слушаешь в Apple Podcasts: отметь сам.','Maach en un, ier s de fiers. Op Apple Podcasts: haak d\'Aufgab selwer of.'),
+    {go:()=>startWeek(o.w),gt:tx('Включить','Ofspillen'),links:[['Apple Podcasts',POTAPP]],need:{k:'hands',n:10,u:tx(' мин',' Min.')}});
+  const potSub=p=>tx(p.ru+' ('+potMin(p)+' мин). ','Episod '+vun(potMin(p))+' Minutten. ')+[0,tx('Прочитай слова, открой текст и послушай с ним. Потом 2 раза без текста и 4 вопроса.',"Lies d'Wierder, maach den Text op a lauschter domat. Duerno zweemol ouni Text a 4 Froen."),
+    tx('Прочитай слова и вопросы, послушай 2 раза без текста, ответь. Потом открой текст и повтори 3 фразы вслух.',"Lies d'Wierder an d'Froen, lauschter zweemol ouni Text, äntwer. Da maach den Text op a widderhuel 3 Sätz haart."),
+    tx('Прочитай только вопросы, послушай 2 раза без текста, ответь. Потом перескажи выпуск вслух за 30 секунд.',"Lies nëmmen d'Froen, lauschter zweemol ouni Text, äntwer. Dann erziel d'Episod an 30 Sekonne mat denge Wierder.")][Math.min(3,o.stage)];
+  const potT=(l,k,i,n,t)=>{const p=POT[i];add(l,k,Math.round((10+potMin(p)*3)/5)*5,t+p.t,potSub(p),{go:()=>showEp(i),gt:tx('Слушать','Lauschteren'),need:{k:'lis',n,quiet:1}});};
+  const again=(l,n)=>{const p=POT[hardestEp(o.w)];add(l,'aud2',20,tx('Самый трудный выпуск ещё раз: ','Déi schwéierst Episod nach eng Kéier: ')+p.t,tx('Без текста: послушай 2 раза и ответь на вопросы снова. Сравни с прошлым результатом.',"Ouni Text: lauschter zweemol an äntwer nach eng Kéier op d'Froen. Vergläich mam leschte Resultat."),{go:()=>showEp(hardestEp(o.w)),gt:tx('Слушать','Lauschteren'),need:{k:'lis',n,quiet:1}});};
   const dict=(l,n,k)=>add(l,k,10,tx('Диктант на слух, раунд '+n,'Diktat, Ronn '+n),
     n===1?tx('12 заданий живым голосом из словаря LOD: выбери смысл, собери фразу, впиши слово.',"12 Aufgabe mat enger richteger Stëmm aus dem LOD: wiel de Sënn, setz de Saz zesummen, schreif d'Wuert.")
       :tx('Фразы из первого раунда возвращаются на шаг сложнее.',"D'Sätz aus der éischter Ronn kommen ee Schrëtt méi schwéier zréck."),{go:()=>startDict(),need:{k:'dict',n:12*n}});
@@ -4688,24 +4725,31 @@ function planTasks(d){
     add(2,'rtl',5,tx('RTL-термометр','RTL-Thermometer'),tx('Послушай 2 минуты новостей RTL или радио 100,7. Отметь, сколько процентов понял. Раз в неделю, чтобы видеть рост.','Lauschter 2 Minutten Noriichten op RTL oder Radio 100,7. Dro an, wéi vill Prozent s de verstanen hues. Eemol d\'Woch, fir de Fortschrëtt ze gesinn.'),{go:res('rtl'),gt:tx('Записать','Androen'),links:[['RTL',LK.rtl],['100,7',LK.r100]],need:{k:'rtl',n:1,quiet:1}});
     add(2,'log',5,tx('Отправь журнал Claude','Äntwertjournal un de Claude schécken'),tx('Период «7 дней» → «Отправить файл». Там ответы, тесты и график: я скажу, что подтянуть.',"Period „7 Deeg“ → „Fichier schécken“. Do sinn d'Äntwerten, d'Tester an de Plang dran: ech soen dir, wat s de übe solls."),{go:()=>{hideAll();$('logO').hidden=false;drawLog();}});
     dict(3,1,'dict1');
-    add(3,'aud2',20,tx('Выпуск недели целиком, без текста',"D'Episod vun der Woch komplett, ouni Text"),tx('Послушай его один раз и запиши, сколько понял.','Lauschter se eemol an dro an, wéi vill s de verstanen hues.'),{go:res('slow'),gt:tx('Записать результат','Resultat androen'),links:[[tx('Подкаст','Podcast'),LK.pod]],need:{k:'lis',n:1,quiet:1}});
+    if(o.k===1||o.last)add(3,'aud2',20,tx('Выпуск INLL об экзамене: De Sproochentest','Episod vum INLL iwwer den Examen: De Sproochentest'),tx('10 минут: как записаться, на что смотреть в день теста и пример разговора с оценкой. Текста нет: лови главное.','10 Minutten: wéi ee sech umellt, op wat een am Dag vum Test oppasse soll an e Beispill vun engem Gespréich mat Bewäertung. Et gëtt keen Text: lauschter op dat Wichtegst.'),{go:()=>showEp(POTEX),gt:tx('Слушать','Lauschteren'),need:{k:'exam',n:1,quiet:1}});
+    else again(3,1);
     return T;
   }
   /* an ordinary day */
   car();dict(1,1,'dict1');
   add(1,'topic',10,tx('Тема дня вслух: '+topic.ru,'Thema vum Dag, haart: '+topic.lb),tx('Пройди вопросы, потом закрой телефон и скажи 2 ответа своими словами. На экзамене решает разговор, поэтому тема входит в минимум.',"Maach d'Froen, da lee den Telefon ewech a so zwou Äntwerte mat denge Wierder. Am Examen decidéiert d'Schwätzen, dofir gehéiert d'Thema zum Minimum."),{go:()=>startTopic(topic),need:{k:'topic',n:15}});
   const rg={gt:tx('Записать результат','Resultat androen')};let first=1;
-  if(o.type==='intro')add(2,'aud1',25,tx('Новый выпуск: прочитай и послушай','Nei Episod: liesen a lauschteren'),tx('Открой текст выпуска '+en+', разбери незнакомые слова, послушай с текстом перед глазами. Потом всю неделю слушай его в машине.','Maach den Text vun der Episod '+en+' op, sich déi Wierder, déi s de net kenns, a lauschter mam Text. Duerno lauschters du se déi ganz Woch am Auto.'),{go:res('slow'),links:[[tx('Текст выпуска','Text vun der Episod'),epUrl(o.ep)],[tx('Подкаст','Podcast'),LK.pod]],need:{k:'lis',n:1,quiet:1},...rg});
+  if(o.type==='pot')potT(2,'aud1',E[o.nth/2],1,tx('Выпуск с вопросами: ','Episod mat Froen: '));
   else if(o.type==='track'){const a=TRKM.get(o.tr[0]),b=o.tr[1]&&TRKM.get(o.tr[1]);
     if(o.stage===1)add(2,'aud1',25,tx('Запись P'+a.i+': сначала текст','Opnam P'+a.i+": fir d'éischt den Text"),tx('«'+a.t+'», '+a.s+' секунд. Прочитай расшифровку, послушай 2 раза с текстом и 2 раза без него, ответь на вопросы.','„'+a.t+'“, '+a.s+" Sekonnen. Lies d'Transkript, lauschter zweemol mam Text an zweemol ouni, äntwer op d'Froen."),{go:res('ex',a.i),links:exl,need:{k:'lis',n:1,quiet:1},...rg});
     else if(o.stage===2)add(2,'aud1',25,tx('Запись P'+a.i+': сначала слушаю','Opnam P'+a.i+": fir d'éischt lauschteren"),tx('«'+a.t+'». Прочитай вопросы, послушай 2 раза без текста, ответь. Потом открой расшифровку, найди место с ответом, повтори 3 фразы вслух.','„'+a.t+"“. Lies d'Froen, lauschter zweemol ouni Text, äntwer. Da maach d'Transkript op, sich d'Plaz mat der Äntwert a widderhuel 3 Sätz haart."),{go:res('ex',a.i),links:exl,need:{k:'lis',n:1,quiet:1},...rg});
-    else{first=2;add(2,'aud1',30,tx('Две записи подряд: P'+a.i+' и P'+b.i,'Zwou Opnamen hannereneen: P'+a.i+' a P'+b.i),tx('Как на экзамене: каждая ровно 2 раза, без пауз и без текста. P'+b.i+' ты уже разбирал: проверь, осталась ли она в ушах.','Wéi am Examen: all Opnam genee zweemol, ouni Paus an ouni Text. P'+b.i+' kenns du schonn: kuck, ob s de se nach verstees.'),{go:res('ex',a.i),links:exl,need:{k:'lis',n:2},...rg});}
-  }else{const nw=o.tr[0],w=(nw?[nw]:[]).concat(worstTracks(3,nw)).slice(0,3);first=3;add(2,'aud1',30,tx('Три записи подряд: ','Dräi Opnamen hannereneen: ')+w.map(i=>'P'+i).join(', '),(nw?tx('P'+nw+' новая, остальные две дались хуже всего. ','P'+nw+' ass nei, déi aner zwou ware bis elo déi schlechtst. '):tx('Твои записи с худшим результатом. ','Deng Opname mam schlechtste Resultat. '))+tx('Каждая 2 раза, без пауз, потом разбор по расшифровке.','All Opnam zweemol, ouni Paus, duerno mam Transkript analyséieren.'),{go:res('ex',w[0]),links:exl,need:{k:'lis',n:3},...rg});}
-  dict(2,2,'dict2');picT(2);
+    else{first=2;add(2,'aud1',30,tx('Две записи подряд: P'+a.i+' и P'+b.i,'Zwou Opnamen hannereneen: P'+a.i+' a P'+b.i),tx('Как на экзамене: каждая ровно 2 раза, без пауз и без текста. ','Wéi am Examen: all Opnam genee zweemol, ouni Paus an ouni Text. ')+((store.trk||{})[b.i]?tx('P'+b.i+' ты уже разбирал: проверь, осталась ли она в ушах.','P'+b.i+' kenns du schonn: kuck, ob s de se nach verstees.'):tx('P'+b.i+' была в плане две недели назад.','P'+b.i+' war virun zwou Wochen am Plang.')),{go:res('ex',a.i),links:exl,need:{k:'lis',n:2},...rg});}
+  }else{const nw=o.tr[0],w=[nw,...worstTracks(2,nw)];first=3;add(2,'aud1',30,tx('Три записи подряд: ','Dräi Opnamen hannereneen: ')+w.map(i=>'P'+i).join(', '),tx('P'+nw+' новая, остальные две дались хуже всего. ','P'+nw+' ass nei, déi aner zwou ware bis elo déi schlechtst. ')+tx('Каждая 2 раза, без пауз, потом разбор по расшифровке.','All Opnam zweemol, ouni Paus, duerno mam Transkript analyséieren.'),{go:res('ex',w[0]),links:exl,need:{k:'lis',n:3},...rg});}
+  if(o.nth===1||o.nth===4)add(2,'num',6,tx('Числа на слух: 2 раунда','Zuelen no Gehéier: 2 Ronnen'),tx('Числа до 99 и три числа подряд, как в номере телефона. 47 и 74 легко перепутать: единицы звучат первыми.',"Zuele bis 99 an dräi Zuelen hannereneen, wéi an enger Telefonsnummer. 47 a 74 verwiesselt ee liicht: d'Eenheet kënnt fir d'éischt."),{go:()=>startNums(),need:{k:'num',n:24}});
+  else dict(2,2,'dict2');
+  if(o.w===0&&o.nth===1)add(2,'forms',5,tx('Почему знакомое слово звучит иначе','Firwat e bekannt Wuert anescht kléngt'),tx('В речи mir становится mer, wann становится wa. 12 примеров: послушай и повтори вслух.','Am Schwätze gëtt mir zu mer, wann zu wa. 12 Beispiller: lauschter a widderhuel haart.'),{go:()=>showForms(showPlan),need:{k:'forms',n:8}});
+  picT(2);
   add(2,'gram',7,tx('Грамматика: '+gram.ru,'Grammatik: '+gram.lb),tx('Один раунд, 10 заданий.','Eng Ronn, 10 Aufgaben.'),{go:()=>startTopic(gram),need:{k:'gram',n:10}});
   if(o.nth===4)add(3,'aud2',20,tx('Свой подкаст: расшифруй 2 минуты','Däin eegene Podcast: 2 Minutten transkribéieren'),tx('Возьми отрывок RTL или подкаста, получи текст в LuxASR, прочитай и послушай ещё раз. Шаги описаны в «Аудировании».',"Huel en Extrait vun RTL oder engem Podcast, maach den Text mat LuxASR, lies en a lauschter nach eng Kéier. D'Schrëtt stinn ënner „Lauschteren“."),{go:res('pod'),links:[['LuxASR',LK.asr]],need:{k:'lis',n:first+1,quiet:1},...rg});
   else if(o.nth===2)add(3,'audio',20,tx('Свои ответы в наушники','Deng Äntwerten an d\'Ouer'),tx('Вставь 3–4 своих ответа на тему «'+topic.ru+'» в sproochmaschinn.lu, послушай и повтори вслух. Завтра ещё раз в машине.','Setz 3–4 vun dengen Äntwerten zum Thema „'+topic.lb+'“ an d\'Sproochmaschinn, lauschter a schwätz no. Muer nach eng Kéier am Auto.'),{links:[['sproochmaschinn.lu',LK.sm]]});
-  else{const tp=ep[2].length?ep[2][o.nth%ep[2].length]:'';add(3,'aud2',20,tx('Медленные новости: ','Lues Noriichten: ')+(tp||tx('следующие 3 минуты','déi nächst 3 Minutten')),tx('Выпуск '+en+', одна тема. Прочитай её, послушай 2 раза, перескажи вслух за 30 секунд.','Episod '+en+', een Thema. Lies et, lauschter et zweemol, erziel et an 30 Sekonne mat denge Wierder.'),{go:res('slow'),links:[[tx('Текст','Text'),epUrl(o.ep)]],need:{k:'lis',n:first+1,quiet:1},...rg});}
+  else if(o.nth===1)potT(3,'aud2',E[3],first+1,tx('Ещё один выпуск: ','Nach eng Episod: '));
+  else if(o.nth===5&&o.w>1){const e=SLOW[Math.min(o.w-2,3)],ep=EPS[e];add(3,'aud2',20,tx('Медленные новости: ','Lues Noriichten: ')+ep[2][0],tx('Выпуск '+(e+1)+', одна тема. Прочитай её, послушай 2 раза, перескажи вслух за 30 секунд.','Episod '+(e+1)+', een Thema. Lies et, lauschter et zweemol, erziel et an 30 Sekonne mat denge Wierder.'),{go:res('slow'),links:[[tx('Текст','Text'),epUrl(e)],[tx('Подкаст','Podcast'),LK.pod]],need:{k:'lis',n:first+1,quiet:1},...rg});}
+  else if(o.nth!==5&&o.ex){const t=TRKM.get(o.ex);add(3,'aud2',20,tx('Ещё одна запись: P'+t.i,'Nach eng Opnam: P'+t.i),tx('«'+t.t+'», '+t.s+' секунд. Прочитай вопросы, послушай 2 раза, ответь, потом сверься с расшифровкой.','„'+t.t+'“, '+t.s+" Sekonnen. Lies d'Froen, lauschter zweemol, äntwer, da vergläich mam Transkript."),{go:res('ex',t.i),links:exl,need:{k:'lis',n:first+1,quiet:1},...rg});}
+  else again(3,first+1);
   add(3,'type',7,tx('Пиши слово: '+wt.ru,"Schreif d'Wuert: "+wt.lb),tx('Один раунд, 10 слов. Существительные с артиклем.','Eng Ronn, 10 Wierder. Substantiver mam Artikel.'),{go:()=>startTopic(wt),need:{k:'type',n:10}});
   if(d%2)add(3,'book',15,tx('Книга «Schwätzt Dir Lëtzebuergesch?»','Buch „Schwätzt Dir Lëtzebuergesch?“'),tx('Следующая лекция: диалог с аудио, потом вслух, потом упражнения.',"Déi nächst Lektioun: Dialog mam Audio, dann haart liesen, dann d'Übungen."));
   else add(3,'web',15,tx('Вопросы экзамена с сайта','Examensfroen um Site'),tx('5 случайных вопросов по теме «'+topic.ru+'», ответы вслух по 30–40 секунд.','5 Froen zum Thema „'+topic.lb+'“, Äntwerten haart, 30–40 Sekonnen.'),{links:[[tx('Вопросы','Froen'),LK.gym]]});
@@ -4788,7 +4832,7 @@ function showPlan(day){
       const row=el('div','row');
       if(t.go){const g=el('button','btn slim primary',t.gt||tx('Открыть','Opmaachen'));g.onclick=()=>t.go();row.appendChild(g);}
       (t.links||[]).forEach(([n,u])=>{const a=el('a','',n+' ↗');a.href=u;a.target='_blank';a.rel='noopener';row.appendChild(a);});
-      if(isT&&t.need&&!p.done[key]){const x=Math.min(t.need.n,cnt[t.need.k]||0);if(!t.need.quiet||(x&&t.need.n>1))row.appendChild(el('span','cnt',x+' '+tx('из '+t.need.n,vun(t.need.n))));}
+      if(isT&&t.need&&!p.done[key]){const x=Math.min(t.need.n,cnt[t.need.k]||0);if(!t.need.quiet||(x&&t.need.n>1))row.appendChild(el('span','cnt',x+' '+tx('из '+t.need.n,vun(t.need.n))+(t.need.u||'')));}
       if(row.children.length)txt.appendChild(row);d.append(cb,txt);list.appendChild(d);});});
   drawLvl();
   box.appendChild(el('div','label',tx('Все 45 дней','All 45 Deeg')));
@@ -4802,7 +4846,7 @@ function showPlan(day){
   [tx('Минимум (около 35 минут) делай каждый день, даже самый плохой. Норма (около полутора часов) проводит тебя через весь план за 45 дней. Максимум (до двух с половиной часов) нужен, чтобы догнать или уйти вперёд.',"De Minimum (ongeféier 35 Minutten) méchs du all Dag, och op engem schlechten. D'Norm (ongeféier annerhallef Stonn) féiert dech a 45 Deeg duerch de ganze Plang. De Maximum (bis zu zwou an enger hallwer Stonn) ass do, fir opzehuelen."),
    tx('Неделя засчитана, если 5 дней была норма и 2 дня минимум. День с максимумом закрывает один день, когда был только минимум.',"Eng Woch zielt, wann s de 5 Deeg d'Norm an 2 Deeg de Minimum gemaach hues. En Dag mam Maximum gläicht een Dag mam Minimum aus."),
    tx('Норму можно собрать из любых заданий, лишь бы минимум был сделан целиком: считаются минуты.',"D'Norm kanns du aus allen Aufgaben zesummesetzen, soulaang de Minimum ganz gemaach ass: d'Minutten zielen."),
-   tx('Задания внутри приложения отмечаются сами. Подкаст, книгу и сайт отмечай галочкой.',"D'Aufgaben an der App ginn automatesch ofgehaakt. Podcast, Buch a Site haaks du selwer of."),
+   tx('Задания внутри приложения отмечаются сами. Книгу, сайты и подкаст в другом приложении отмечай галочкой.',"D'Aufgaben an der App ginn automatesch ofgehaakt. Buch, Siten a Podcast an enger anerer App haaks du selwer of."),
    tx('Минуты показывают усилие, а результат показывает воскресный тест на слух. Ориентиры: 45% во вторую неделю и плюс 5% каждую следующую. Это ориентиры Claude, не официальные.',"D'Minutte weisen den Effort, d'Resultat weist den Test vum Sonndeg. Ziler: 45% an der zweeter Woch, dann all Woch 5% méi. Dat sinn dem Claude seng Ziler, keng offiziell."),
    tx('На экзамене решает разговор: нужна половина баллов. Если меньше, помогает аудирование: достаточно среднего 50% за две части.',"Am Examen decidéiert d'Schwätzen: du brauchs d'Halschent vun de Punkten. Hues du manner, hëlleft d'Lauschteren: et geet duer, wann d'Moyenne vun deenen zwee Deeler 50% ass.")].forEach(t=>how.appendChild(el('p','',t)));
   box.appendChild(how);
@@ -4814,7 +4858,7 @@ function showPlan(day){
 function planProgress(){
   planSync();const t=planToday(),c=dayCalc(t),left=Math.max(0,(c.L?c.b:c.a)-c.done);
   $('planSub').textContent=tx('День '+t+' из '+PLAN_DAYS+' · ','Dag '+t+' '+vun(PLAN_DAYS)+' · ')+(c.L===3?tx('максимум ✓','Maximum ✓'):c.L===2?tx('норма ✓','Norm ✓'):c.L===1?tx('минимум ✓, до нормы '+left+' мин','Minimum ✓, bis zur Norm '+left+' Min.'):tx('до минимума '+left+' мин','bis zum Minimum '+left+' Min.'));
-  $('goLisT').textContent=tx('Аудирование','Lauschteren');const s=dictStats();$('lisSub').textContent=tx('Диктант живым голосом: '+s.built+' из '+LODS.length+' фраз · 44 записи · тесты','Diktat mat richteger Stëmm: '+s.built+' '+vun(LODS.length)+' Sätz · 44 Opnamen · Tester');
+  $('goLisT').textContent=tx('Аудирование','Lauschteren');const s=dictStats();$('lisSub').textContent=tx('Выпуски INLL: '+potDone()+' из '+POT.length+' · диктант: '+s.built+' из '+LODS.length+' · тесты','INLL-Episoden: '+potDone()+' '+vun(POT.length)+' · Diktat: '+s.built+' '+vun(LODS.length)+' · Tester');
   $('goPlanT').textContent=tx('План: 45 дней до экзамена','Plang: 45 Deeg bis zum Examen');
 }
 $('goPlan').onclick=()=>showPlan();$('planBack').onclick=showMenu;
@@ -5143,6 +5187,368 @@ const LOD_RAW=`#0
 496|3.3|b54277c20220c338c626ab065231f2d7|mir mussen nach ofmaachen, wat mer de Weekend ënnerhuelen|Надо ещё договориться, что будем делать в выходные
 497|3|a018982a3fddccd36733274696279c1c|mäin neien Auto huet 30.000 Euro kascht|Моя новая машина стоила 30 000 евро
 499|2.9|18e50838aad5196ccc0d6e353c20525c|et ass mer en Euro ënner de Schaf gerullt|У меня евро закатился под шкаф`;
+/* ================= "Poterkëscht", the podcast of the Institut national des langues (INLL) =================
+   The app streams it from the publisher's own feed, like any podcast player, and reads the episode texts from that feed at run time.
+   No texts are stored here. The questions and the word lists were written for this app. */
+const POT_FEED='https://anchor.fm/s/f1c8499c/podcast/rss';
+const potUrl=p=>'https://anchor.fm/s/f1c8499c/podcast/play/'+p.id+'/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F'+p.f.replace('/','%2F');
+/* 24 episodes in course order, four a week; q = [question, Russian, answers, index of the right one] */
+const POT=[
+{id:84510110,f:'2024-2-25/372118094-44100-2-598c7e1d263fc.m4a',t:'Meng Famill',lv:'A1',s:122,ru:'Моя семья',
+ w:[['bestuet','женат, замужем'],['gebuer','родился'],['gestuerwen','умер'],["d'Joer",'год'],['den Neveu','племянник'],["d'Niess",'племянница'],['de Bopa','дедушка'],["d'Boma",'бабушка'],['eréischt','всего лишь, только']],
+ q:[['Wéi laang ass de Luc bestuet?','Сколько лет Люк женат?',['Zënter 5 Joer','Zënter 8 Joer','Zënter 12 Joer'],1],
+  ["Wéini huet d'Sandrine Gebuertsdag?",'Когда у Сандрин день рождения?',['De 27. Abrëll','De 14. Mäerz','Den 3. Mee'],0],
+  ['Wat gëtt iwwer de Bopa Pierre gesot?','Что говорят о дедушке Пьере?',['Hie wunnt beim Lisa','Hie gëtt dëst Joer 93 Joer al','Hien ass 2006 gestuerwen'],2],
+  ["Wéi vill Kanner huet d'Lisa?",'Сколько детей у Лизы?',['Zwee','Dräi','Véier'],1]]},
+{id:83360465,f:'2024-1-29/369208422-44100-2-1226512349c2c.m4a',t:'Sech virstellen',lv:'A1',s:178,ru:'Рассказать о себе',
+ w:[['sech virstellen','представляться'],['de Beruff','профессия'],['de Congé de maternité','декретный отпуск'],['spadséiere goen','ходить гулять'],['kenne léieren','познакомиться'],['wäit','далеко'],["d'Géigend",'окрестности'],['sech treffen','встречаться']],
+ q:[["Vu wou kënnt d'Aicha?",'Откуда Аиша?',['Aus der Tierkei','Aus Tunesien','Aus der Belsch'],1],
+  ['Wat ass dem Aicha säi Mann vu Beruff?','Кто её муж по профессии?',['Kach','Informatiker','Proff'],0],
+  ["Wéi kënnt d'Lisa op d'Uni?",'Как Лиза добирается в университет?',['Mam Auto','Mam Bus','Mam Zuch'],2],
+  ["Wéini treffe sech den Tom an d'Lisa?",'Когда встречаются Том и Лиза?',['E Freideg um 14 Auer','E Samschdeg um 14 Auer','E Samschdeg um 16 Auer'],1]]},
+{id:83358839,f:'2024-1-29/369204935-44100-2-2397dfec90a58.m4a',t:'Op Wunnengssich',lv:'A2',s:126,ru:'Поиск квартиры',
+ w:[["d'Wunneng",'квартира'],['plënneren','переезжать'],['de Loyer','арендная плата'],['roueg','тихий'],["d'Parkplaz",'парковка'],['de Proprietär','владелец'],['deemnächst','скоро'],['ausmaachen','договориться (о встрече)']],
+ q:[['Wie plënnert deemnächst?','Кто скоро переезжает?',['De Marc',"E Kolleeg vum Sara","D'Sara"],1],
+  ["Wat huet d'Wunneng?",'Что есть в квартире?',['Zwee Schlofzëmmer an eng grouss Kichen','Dräi Schlofzëmmer an eng kleng Kichen','Zwee Schlofzëmmer an eng Garage'],0],
+  ['Firwat brauch de Marc keng Parkplaz?','Почему Марку не нужна парковка?',['Hien huet eng Garage','Hien huet keen Auto','Hie schafft doheem'],1],
+  ["Wat mécht d'Sara um Enn?",'Что делает Сара в конце?',["Hatt schéckt dem Marc d'Nummer vum Kolleeg",'Hatt rifft de Proprietär un',"Hatt kuckt d'Wunneng mam Marc"],0]]},
+{id:85905689,f:'2024-3-25/375538857-44100-2-316515121d112.m4a',t:'Dagesoflaf an Hobby: Salsa',lv:'A2',s:201,ru:'Распорядок дня и хобби',
+ w:[['opstoen (ech stinn op)','вставать (я встаю)'],['normalerweis','обычно'],["d'Virliesung",'лекция'],['heiansdo','иногда'],['de Fuerschungsprojet','исследовательский проект'],['spéitstens','самое позднее'],['de Schrëtt','шаг'],['lecker','вкусный']],
+ q:[['Wéi dacks geet déi éischt Persoun an de Lëtzebuergeschcours?','Как часто первый человек ходит на курс люксембургского?',["Zweemol d'Woch","Véiermol d'Woch",'All Dag'],1],
+  ['Wou schafft déi Persoun nomëttes meeschtens?','Где этот человек обычно работает после обеда?',['An der Bibliothéik','Am Café','Doheem'],0],
+  ['Wat brauch ee fir kubanesch Salsa?','Что нужно для кубинской сальсы?',['Speziell Schong','E Partner','Just e bësse Motivatioun'],2],
+  ['Wou ass de Salsacours?','Где проходит курс сальсы?',['An enger Schoul','An enger Brasserie','Op der Uni'],1]]},
+
+{id:85436521,f:'2024-3-15/374368189-44100-2-4ac44904e44f6.m4a',t:'Den Aarbechtsalldag',lv:'A2',s:272,ru:'Рабочий день',
+ w:[['erwächen','просыпаться'],['de Wecker','будильник'],["d'Mëttesstonn",'обеденный перерыв'],["d'Reunioun",'совещание'],['den Dossier','папка с документами'],['nomëttes','после обеда'],['entspanen','расслабляться'],['mat dir','с тобой']],
+ q:[['Wou ass dem Emma säi Büro?','Где офис Эммы?',['Um Kierchbierg','Op der Gare','Am Zentrum'],0],
+  ["Wat mécht d'Emma eemol d'Woch?",'Что Эмма делает раз в неделю?',['E Kachcours','E Yogacours','E Schwammcours'],1],
+  ['Wéini rabbelt dem Tom säi Wecker?','Когда звонит будильник Тома?',['Um hallwer siwen','Um siwen Auer','Um hallwer aacht'],0],
+  ["Wat maachen den Tom an d'Anna muer no der Aarbecht?",'Что Том и Анна делают завтра после работы?',['Si gi lafen','Si ginn akafen','Si gi schwammen'],0]]},
+{id:85436370,f:'2024-3-15/374367798-44100-2-dab5c5f8cfb38.m4a',t:'Hobbyen: Lafen a Schwammen',lv:'A2',s:233,ru:'Хобби: бег и плавание',
+ w:[["d'Loft",'воздух'],['ofschalten','отключиться от дел'],["d'Ausdauer",'выносливость'],["d'Zil",'цель'],['matmaachen','участвовать'],["d'Erausfuerderung",'вызов, испытание'],["d'Piscine",'бассейн'],['glécklech','счастливый']],
+ q:[['Wéi dacks geet déi éischt Persoun lafen?','Как часто бегает первый человек?',["Dräimol d'Woch",'All Dag',"Eemol d'Woch"],0],
+  ['Wat ass hiert grousst Zil?','Какая у него большая цель?',['Fënnef Kilometer lafen','En Hallefmarathon lafen','Méi séier wéi hir Kolleege lafen'],1],
+  ["Firwat geet d'Alma an d'Piscine?",'Почему Альма ходит в бассейн?',['Hatt wëll un engem Concours deelhuelen','Hatt gëtt do Coursen','Hatt huet eng chronesch Krankheet'],2],
+  ['Wéi laang dauert d\'Aquagymnastik?','Сколько длится аквагимнастика?',['Eng hallef Stonn','Eng Stonn','Zwou Stonnen'],1]]},
+{id:86557486,f:'2024-4-10/377158482-44100-2-6c4f86a54e59e.m4a',t:'Wat hues du gëschter gemaach?',lv:'A2',s:168,ru:'Что ты делал вчера',
+ w:[['opgestanen','встал'],['ugedoen','оделся'],["d'Epicerie",'продуктовый магазин'],["d'Posch",'сумка'],["d'Bänk",'скамейка'],['ageschlof','заснул'],['fräi hunn','иметь выходной'],['de Feierdag','праздничный день']],
+ q:[['Wat huet den Alex de Moie gemaach?','Что Алекс делал утром?',['Hien huet geschafft','Hien ass mam Hond trëppele gaangen an huet Yoga gemaach',"Hien ass an d'Stad gefuer"],1],
+  ["Bis wéini huet d'Laure geschafft?",'До скольких работала Лора?',['Bis eng Auer','Bis fënnef Auer','Bis aacht Auer'],0],
+  ["Wat huet d'Laure an der Stad kaaft?",'Что Лора купила в городе?',['Schong','Eng Posch','E Buch'],1],
+  ["Wou ass d'Laure owes ageschlof?",'Где Лора заснула вечером?',['Am Bett','Am Zuch','Um Kannapee'],2]]},
+{id:85582161,f:'2024-3-18/374734912-44100-2-f419481c6ffb5.m4a',t:'De Stot maachen',lv:'A2',s:220,ru:'Домашние дела',
+ w:[['de Stot','домашнее хозяйство'],['raumen','убирать, раскладывать'],["d'Spullmaschinn",'посудомойка'],["d'Wäschmaschinn",'стиральная машина'],["d'Dreckskëscht",'мусорное ведро'],["d'Kommissioune maachen",'ходить за покупками'],['strecken','гладить'],["d'Aufgab",'задача']],
+ q:[["Wéi wunnt d'Lisa?",'Как живёт Лиза?',['Eleng an engem Studio','An enger WG','Bei sengen Elteren'],0],
+  ["Wéi dacks leeft d'Spullmaschinn beim Lisa?",'Как часто у Лизы работает посудомойка?',['All Dag','All zwee Deeg',"Eemol d'Woch"],1],
+  ['Wat mécht de Max dës Woch?','Что Макс делает на этой неделе?',['Hie këmmert sech ëm den Dreck an de Recycling',"Hie geet d'Kommissioune maachen","Hie botzt d'Buedzëmmer"],0],
+  ["Firwat geet d'Lisa an d'Wäscherei?",'Почему Лиза ходит в прачечную?',['Seng Wäschmaschinn ass futti','Hatt huet keng Wäschmaschinn','Et ass méi bëlleg'],1]]},
+
+{id:85905545,f:'2024-3-25/375538565-44100-2-16b06bee47222.m4a',t:'Akafsgewunnechten',lv:'A2',s:197,ru:'Покупки',
+ w:[['akafen','делать покупки'],["d'Akafslëscht",'список покупок'],['frësch','свежий'],["d'Séissegkeeten",'сладости'],['gesond','здоровый'],["d'Reklamm",'акция, реклама'],['spueren','экономить'],['de Besuch','гости']],
+ q:[["Wéi dacks geet d'Sarah akafen?",'Как часто Сара ходит за покупками?',["Eemol d'Woch","Ongeféier zweemol d'Woch",'All Dag'],1],
+  ['Firwat geet den Thomas an e grousse Supermarché?','Почему Томас ходит в большой супермаркет?',['Do fënnt hien alles op eng Kéier','Do ass et méi bëlleg','Hie schafft do'],0],
+  ["Wéini geet d'Famill vum Thomas akafen?",'Когда семья Томаса ездит за покупками?',['Freides','Samschdes','Sonndes'],1],
+  ["Wat fir en Tipp gëtt d'Sarah?",'Какой совет даёт Сара?',['Eng Lëscht maachen','Boer bezuelen','An de klenge Butteker kafen'],0]]},
+{id:83041768,f:'2024-1-22/368379336-44100-2-f94cbe72da36a.m4a',t:'Am Restaurant an op der Bank',lv:'A2',s:242,ru:'В ресторане и в банке',
+ w:[["d'Menüskaart",'меню'],['recommandéieren','рекомендовать'],["d'Nëss",'орехи'],['allergesch','с аллергией'],['de Spruddel','газированная вода'],['e Kont opmaachen','открыть счёт'],['ausfëllen','заполнить'],['heemschécken','прислать домой']],
+ q:[['Wat bestellt den Här?','Что заказывает мужчина?',['E Bifdeck','Eng Pizza ouni Fleesch','Nuddelen'],1],
+  ["Wourop ass d'Madamm allergesch?",'На что у женщины аллергия?',['Op Nëss','Op Mëllech','Op Fësch'],0],
+  ['Wat fir Dokumenter weist de Client op der Bank?','Какие документы клиент показывает в банке?',['De Pass an e Bréif',"D'Carte d'identité an de Certificat de résidence",'De Führerschäin an de Kontrakt'],1],
+  ['Wéi kritt de Client seng Bankkaart?','Как клиент получит банковскую карту?',['Direkt um Guichet','Mat der Post','Per E-Mail'],1]]},
+{id:94313385,f:'2024-10-12/0770018c-d876-c5e1-5ac0-b0b09768cda5.mp3',t:'Noriichten: Meteo a lokal Noriichten',lv:'A2',s:175,ru:'Новости: погода и происшествия',
+ w:[['bedeckt','пасмурно'],["d'Schauer",'кратковременный дождь'],['de Prabbeli','зонт'],['gespaart','перекрыт'],['blesséiert','ранен'],['siechzéngjäreg','шестнадцатилетний'],['zou','закрыт'],['ausléinen','брать на время']],
+ q:[["Wéi gëtt d'Wieder de Weekend?",'Какая погода будет на выходных?',['Sonneg a waarm','Reen an Niwwel','Schnéi'],1],
+  ['Wat ass op der A7 geschitt?','Что случилось на трассе A7?',['Zwee Autoe sinn aneneegeknuppt','E Camion huet gebrannt','Eng Bréck gouf gespaart'],0],
+  ['Wou gouf de Mike fir d\'lescht gesinn?','Где Майка видели в последний раз?',['Op der Gare','An der Schoul','Op engem Busarrêt'],2],
+  ["Wéi laang bleift d'Bibliothéik zou?",'Сколько библиотека будет закрыта?',['Zwou Wochen','Dräi Méint','E Joer'],1]]},
+{id:86557400,f:'2024-4-10/377158165-44100-2-e4c4243c16a8.m4a',t:'Gesondheet a Rotschléi',lv:'A2',s:242,ru:'Здоровье и советы',
+ w:[['sech erkalen','простудиться'],['den Hals','горло, шея'],['de Rotschlo','совет'],["d'Klimaanlag",'кондиционер'],['gesond ginn','выздороветь'],['sech erhuelen','отдохнуть, прийти в себя'],["d'Ernärung",'питание'],['trëppelen','гулять пешком']],
+ q:[["Wat huet d'Melanie?",'Что болит у Мелани?',['Hatt huet den Hals wéi','Hatt huet de Bauch wéi','Hatt huet de Kapp wéi'],0],
+  ["Firwat ass d'Melanie krank ginn?",'Почему Мелани заболела?',['Hatt hat keng Jackett un',"D'Klimaanlag am Fliger war ganz kal",'Hatt huet ze vill geschafft'],1],
+  ['Wat proposéiert den Olivier dem Jessy?','Что Оливье предлагает Джесси?',['All Dag an de Fitness goen','Medikamenter huelen',"E puer mol d'Woch spadséieren"],2],
+  ['Wat maachen déi zwee de Weekend?','Что эти двое делают на выходных?',['Si ginn an de Bësch trëppelen','Si fuere mam Vëlo','Si ginn an de Restaurant'],0]]},
+
+{id:85905249,f:'2024-3-25/375537683-44100-2-d6e4f9b068ee6.m4a',t:'Transportmëttelen zu Lëtzebuerg',lv:'A2',s:174,ru:'Транспорт в Люксембурге',
+ w:[['de Stau','пробка'],['ze spéit','с опозданием'],["d'Verbindung",'сообщение, связь'],['all hallef Stonn','каждые полчаса'],['de Verkéier','дорожное движение'],['méi praktesch','удобнее'],["d'Kopfhörer",'наушники'],['gratis','бесплатно']],
+ q:[["Wéi fiert d'Ayesha op d'Aarbecht?",'Как Айша ездит на работу?',['Mam Tram','Mam Zuch','Mam Auto'],1],
+  ['Firwat fiert den Thierry meeschtens mam Auto?','Почему Тьерри обычно ездит на машине?',['Hien ass net gär am Zuch',"D'Busverbindunge sinn net gutt",'Hien huet en neien Auto'],1],
+  ['Wéini fiert den Thierry mam Bus?','Когда Тьерри ездит на автобусе?',["Am Summer, wann d'Schueberfouer ass",'Am Wanter, wann et schneit','All Méindeg'],0],
+  ['Zënter wéini ass den ëffentlechen Transport gratis?','С какого года общественный транспорт бесплатный?',['Zënter 2018','Zënter 2020','Zënter 2022'],1]]},
+{id:87981045,f:'2024-5-13/380571324-44100-2-af9d5f65569dd.m4a',t:'Eng schlecht Vakanz',lv:'A2',s:212,ru:'Неудачный отпуск',
+ w:[['de Fluch','рейс, полёт'],['annuléiert','отменён'],["d'Gepäck",'багаж'],["d'Wallis",'чемодан'],['krank ginn','заболеть'],['lounen','брать напрокат'],['ausrutschen','поскользнуться'],['sech de Fouss verstauchen','подвернуть ногу']],
+ q:[['Firwat gouf de Fluch annuléiert?','Почему отменили рейс?',['Wéinst dem Wieder','De Fliger hat eng technesch Pann','Et gouf e Streik'],1],
+  ['Wat war mam Gepäck?','Что было с багажом?',['Et war nach zu Frankfurt','Et gouf geklaut','Et war futti'],0],
+  ['Firwat konnte si keen Auto lounen?','Почему они не смогли взять машину напрокат?',['Si haten hire Führerschäin net dobäi','Et ware keng Autoe méi do',"D'Visaskaarten hunn net fonctionéiert"],2],
+  ['Wat ass bei der Piscine geschitt?','Что случилось у бассейна?',["D'Fra ass ausgerutscht","De Philippe ass an d'Waasser gefall",'En Handy ass verluer gaangen'],0]]},
+{id:103915235,f:'2025-5-10/9d3792c4-9846-861c-4698-7c90b3b55722.mp3',t:'Gutt Noriichten',lv:'B1',s:252,ru:'Хорошие новости',
+ w:[["d'Noriichten",'новости'],["d'Häerz",'сердце'],['erkennen','распознавать'],["d'Gehier",'мозг'],['de Reebësch','тропический лес'],['schützen','защищать'],['benevol','добровольно, без оплаты'],['ausstierwen','вымирать']],
+ q:[['Wat kann déi nei Kënschtlech Intelligenz?','Что умеет новый искусственный интеллект?',['Häerzproblemer fréi erkennen','Medikamenter verschreiwen','Leit operéieren'],0],
+  ['Wat mécht Musek mat eis?','Что музыка делает с нами?',['Si mécht eis midd','Si mécht eis glécklech','Si mécht eis nervös'],1],
+  ['Wat ass am Amazonas besser ginn?','Что стало лучше в Амазонии?',['Et gi manner Beem ëmgehaen','Et reent méi','Et wunne méi Leit do'],0],
+  ['Wéi vill Sprooche gëtt et ongeféier op der Welt?','Сколько примерно языков в мире?',['700','7000','70 000'],1]]},
+{id:97050241,f:'2025-0-14/32d8026f-9228-f77a-cc3b-e0eb3f2e6f29.mp3',t:'Am Reesbüro',lv:'A2',s:251,ru:'Жалоба в турагентстве',
+ w:[['enttäuscht','разочарован'],['stëbseg','пыльный'],['de Kaméidi','шум'],['de Chantier','стройка'],["d'Reklamatioun",'жалоба'],["d'Entschiedegung",'компенсация'],['de Reesbong','туристический ваучер'],["d'Suen",'деньги']],
+ q:[["Wéi war d'Hotelszëmmer?",'Каким был номер в отеле?',['Kleng, awer propper','Knaschteg','Ze waarm'],1],
+  ['Wat war mam Iessen?','Что было не так с едой?',['Et gouf all Dag dat selwecht','Et war ze deier','Et gouf kee Kaffi'],0],
+  ['Firwat war et am Hotel sou haart?','Почему в отеле было так шумно?',['Do war eng Party','Do war eng grouss Strooss','Do war e Chantier'],2],
+  ["Wat wëll d'Koppel kréien?",'Что хочет получить пара?',['Eng nei Rees','Eng Entschiedegung','En anert Zëmmer'],1]]},
+
+{id:103698448,f:'2025-5-5/fc4c2450-2a5e-5dd6-6748-a7776be84bf3.mp3',t:'Kleng Accidenter',lv:'B1',s:245,ru:'Мелкие травмы',
+ w:[['sech schneiden','порезаться'],['bludden','кровоточить'],["d'Plooschter",'пластырь'],['den Hexeschoss','прострел в спине'],['sech bécken','наклоняться'],["d'Bull",'грелка'],["d'Sallef",'мазь'],['Gutt Besserung!','Выздоравливай!']],
+ q:[['Wou huet déi éischt Persoun sech geschnidden?','Что порезал первый человек?',['An de Fanger','An de Fouss','An den Aarm'],0],
+  ['Wat ass dem Lisa geschitt?','Что случилось с Лизой?',["Hatt ass d'Trap erofgefall",'Hatt hat op eemol de Réck wéi','Hatt huet sech verbrannt'],1],
+  ['Wat hëlleft dem Lisa?','Что помогает Лизе?',['Kaalt Waasser','Sport','Wäermt'],2],
+  ["Wat soll d'Lisa maachen, wann et muer net besser ass?",'Что Лизе делать, если завтра не станет лучше?',['Bei den Hausdokter goen',"Direkt an d'Urgence fueren","Op d'Aarbecht goen"],0]]},
+{id:105264066,f:'2025-6-9/0a833529-78d3-e7f6-277d-a6065eeaedb5.mp3',t:'Um Policebüro',lv:'A2',s:318,ru:'В полиции',
+ w:[['verluer','потерял'],['de Portmonni','кошелёк'],["d'Kreditkaart",'кредитная карта'],["d'Versécherung",'страховка'],['agebrach','взломали, вскрыли'],['geklaut','украли'],['futti','разбит, сломан'],["d'Plackennummer",'номер машины']],
+ q:[["Wou huet d'Madamm Goedert fir d'lescht mat hirer Kaart bezuelt?",'Где госпожа Гёдерт в последний раз платила картой?',['Am Supermarché','Op der Gare','Op der Bank'],0],
+  ['Wéi gesäit de Portmonni aus?','Как выглядит кошелёк?',['Rout, aus Plastik','Schwaarz-wäiss, aus Lieder','Blo, aus Stoff'],1],
+  ['Wat war um Auto futti?','Что было разбито в машине?',["D'Fënster op der Beifuerersäit","D'Dier hannen","D'Luucht"],0],
+  ['Wou ass eventuell eng Kamera?','Где, возможно, есть камера?',['Bei der Schoul','Bei der Post','Bei der Apdikt'],2]]},
+{id:92124032,f:'2024-8-24/3232fa31-3a48-f3f3-dd6e-55717331122e.mp3',t:'Ukommen zu Lëtzebuerg',lv:'B1',s:210,ru:'Приезд в Люксембург',
+ w:[['erzielen','рассказывать'],['op der Sich no','в поисках'],['sech integréieren','интегрироваться'],['vermëssen','скучать по кому-то'],["d'Heemecht",'родина'],["d'Méisproochegkeet",'многоязычие'],['sech gewinnen un','привыкать к'],['fléissend','свободно (о языке)']],
+ q:[["Firwat ass d'Manon op Lëtzebuerg komm?",'Почему Манон приехала в Люксембург?',['Fir ze studéieren','Fir ze schaffen','Fir an der Natur ze sinn'],1],
+  ["Wat mécht d'Elif op der Uni?",'Что Элиф делает в университете?',['Hatt mécht en Doktorat','Hatt ass Professesch','Hatt schafft an der Bibliothéik'],0],
+  ['Wat huet dem Elif am Ufank gefeelt?','Чего Элиф не хватало вначале?',['Seng Schwëster',"D'Iessen an d'Sonn",'Seng Aarbecht'],1],
+  ["Wourun huet d'Elif sech schwéier gewinnt?",'К чему Элиф трудно привыкала?',["Un d'Wieder","Un d'Leit","Un d'Aarbecht"],0]]},
+{id:87151720,f:'2024-4-24/378612422-44100-2-16eb7b9f5d155.m4a',t:'E Kaddo fir Mammendag',lv:'B1',s:185,ru:'Подарок маме',
+ w:[['de Kaddo','подарок'],["d'Abonnement",'подписка'],['de Bouquet','букет'],['verschécken','отправлять'],['gefalen','нравиться'],["d'Faarf",'цвет'],['kitscheg','безвкусный'],['jiddereen','каждый']],
+ q:[['Wat fir e Kaddo kafe si?','Какой подарок они покупают?',['E Blummestack','En Abonnement fir Blummen','E Buch iwwer Blummen'],1],
+  ['Wéi vill bezuelt jiddereen?','Сколько платит каждый?',['25 Euro','100 Euro','200 Euro'],1],
+  ["Wat fir Blummen huet d'Mamm net gär?",'Какие цветы мама не любит?',['Tulpen','Sonneblummen','Rousen'],2],
+  ["Wéi sollen d'Faarwe sinn?",'Какими должны быть цвета?',['Waarm','Blo a mof','Nëmme wäiss'],0]]},
+
+{id:89051705,f:'2024-6-10/382892138-44100-2-9086fac2d07d5.m4a',t:'Seng Liewensgeschicht erzielen',lv:'B1',s:245,ru:'История жизни',
+ w:[['de Krich','война'],['flüchten','бежать, спасаться'],['sech erënneren un','помнить о'],["d'Spillschoul",'детский сад'],['vergiessen','забыть'],['de Permis de travail','разрешение на работу'],["d'Botzfra",'уборщица'],["d'Heemechtsland",'родная страна']],
+ q:[["Wou ass d'Selma gebuer?",'Где родилась Сельма?',['An der Belsch','A Bosnien','Zu Lëtzebuerg'],1],
+  ['Wat huet de Papp an der Belsch geschafft?','Кем папа работал в Бельгии?',['Architekt','Kach','Proff'],0],
+  ["Firwat konnt d'Selma Hollännesch?",'Почему Сельма говорила по-голландски?',['Seng Mamm ass Hollännerin','Um Camping ware vill Hollänner','Hatt hat e Cours'],1],
+  ["Wéi laang huet d'Famill um Camping gelieft?",'Сколько семья жила в кемпинге?',['Dräi Méint','Véier Joer','Ongeféier sechs Joer'],2]]},
+{id:108962983,f:'2025-8-29/f61b42a3-3b53-126c-869f-442bc3445fff.mp3',t:'En Aarbechtsaccident',lv:'B1',s:268,ru:'Травма на работе',
+ w:[["d'Këscht",'ящик, коробка'],['ophiewen','поднимать'],["d'Gläichgewiicht",'равновесие'],["d'Rëpp",'ребро'],["d'Péng",'боль'],["d'Urgence",'скорая помощь (отделение)'],['de Krankeschäin','больничный'],['krankgeschriwwen','на больничном']],
+ q:[['Wat wollt den Alex maachen?','Что хотел сделать Алекс?',['Eng schwéier Këscht ophiewen','E Schaf opbauen','De Camion parken'],0],
+  ['Wat huet den Dokter gesot?','Что сказал врач?',['Eng Rëpp ass gebrach','Näischt ass gebrach','De Fouss ass gebrach'],1],
+  ['Wéi laang ass den Alex krankgeschriwwen?','На сколько Алекс на больничном?',['Eng Woch','Zwou Wochen','E Mount'],1],
+  ["Wéi wëll d'Lena dem Alex hëllefen?",'Как Лена хочет помочь Алексу?',['Hatt geet fir hien akafen','Hatt schafft amplaz vun him',"Hatt fiert hien an d'Urgence"],0]]},
+{id:120883615,f:'2026-5-2/0f4280be-6d35-1a4c-65fa-88047b9f589e.mp3',t:'Schlof an den Handy',lv:'B1',s:348,ru:'Сон и телефон',
+ w:[['aschlofen','засыпать'],['stonnelaang','часами'],["d'Luucht",'свет'],["d'Gehier",'мозг'],['ewechleeën','откладывать, убирать'],['nodenken','размышлять'],['bewosst','осознанно'],['de Virdeel','преимущество']],
+ q:[['Firwat konnt de Joris net aschlofen?','Почему Йорис не мог заснуть?',['Hie war ze laang um Handy',"D'Nopere waren ze haart",'Hien hat Honger'],0],
+  ["Wat mécht d'Frëndin ab néng Auer?",'Что делает подруга после девяти вечера?',['Si kuckt Videoen','Si leet den Handy ewech','Si geet lafen'],1],
+  ['Wat seet de Brudder?','Что говорит брат?',['Hie schléift elo méi séier an','Hien huet keen Handy méi','Hie schléift manner'],0],
+  ['Wat wëllen déi zwee probéieren?','Что хотят попробовать эти двое?',['Den Handy verkafen','Keng Videoe méi am Bett kucken','Nëmmen nach Zeitung liesen'],1]]},
+{id:115022157,f:'2026-1-4/d7f7cdbe-73f7-a2f8-c211-d05091a54beb.mp3',t:'E Kënnegungsgespréich',lv:'B1',s:281,ru:'Разговор об увольнении',
+ w:[['kënnegen','увольняться'],["d'Offer",'предложение'],["d'Kënnegungsfrist",'срок уведомления'],["d'Verantwortung",'ответственность'],["d'Entscheedung",'решение'],["d'Ekipp",'команда'],['erliichtert','с облегчением'],['stolz','гордый']],
+ q:[["Firwat wëll d'Madamm Da Costa mam Här Braun schwätzen?",'Зачем госпожа Да Коста хочет поговорить с господином Брауном?',['Si wëll méi Pai','Si wëll kënnegen','Si wëll Congé huelen'],1],
+  ['Firwat geet si?','Почему она уходит?',['Si huet op der neier Plaz méi Verantwortung',"D'Ekipp huet hir net gefall","De Wee op d'Aarbecht ass ze wäit"],0],
+  ['Wéini ass hire leschten Dag?','Когда её последний день?',['Den 31. Mäerz','Den 30. Abrëll','Den 31. Mee'],2],
+  ['Wéi huet de Chef reagéiert?','Как отреагировал начальник?',['Hie war rosen',"Hien huet d'Decisioun respektéiert",'Hien huet hir méi Suen ugebueden'],1]]}
+];
+const POTM=new Map(POT.map((p,i)=>[p.id,i]));
+/* the INLL about its own exam: registration, the day itself and a sample conversation with a verdict */
+const POTEX={id:105263850,f:'2025-6-9/b096c6b6-0f9f-1d3f-df60-6a1894b6c4f5.mp3',t:'De Sproochentest',lv:'',s:624,ru:'INLL об экзамене: запись, день теста и пример разговора с оценкой',lbd:'den INLL iwwer den Examen: Umeldung, Dag vum Test, Beispill mat Bewäertung',w:[['sech umellen','записаться'],['oppassen','обращать внимание'],["d'Kandidatin",'кандидатка'],['mëndlech','устный'],["d'Gespréich",'разговор'],['packen','сдать, справиться']],q:[]};
+
+/* ================= EPISODES: player, questions, week playlist, library ================= */
+const potStore=()=>store.pot||(store.pot={});
+const potRes=id=>{const x=potStore()[id];return x&&x.l?x.l:null;};
+const potMin=p=>Math.max(1,Math.round(p.s/60)),potDone=()=>POT.filter(p=>potRes(p.id)).length;
+const POTAPP='https://podcasts.apple.com/lu/podcast/poterk%C3%ABscht-vum-inll/id1731814095';
+/* last results before today, so that the tasks of a day stay the same while they are being done */
+function resBefore(src){const t0=new Date(isoDay(Date.now())+'T00:00').getTime(),m=new Map();lisLog().forEach(x=>{if(x.src===src&&x.qn&&x.t<t0)m.set(x.title,x.qok/x.qn);});return m;}
+/* episodes of a plan week: three for the norm and one more for the maximum; the last days bring back the hardest ones */
+function weekEps(w){
+  if(w<6)return [0,1,2,3].map(i=>w*4+i);
+  const R=resBefore('pot'),sc=i=>R.has(POT[i].t)?R.get(POT[i].t):2;
+  return POT.map((_,i)=>i).sort((a,b)=>sc(a)-sc(b)||b-a).slice(0,4);
+}
+function hardestEp(w){const l=weekEps(Math.min(w,5)),R=resBefore('pot'),d=l.filter(i=>R.has(POT[i].t)).sort((a,b)=>R.get(POT[a].t)-R.get(POT[b].t));return d.length?d[0]:l[0];}
+
+/* ---- one audio element for all long recordings; it goes on when the phone is locked ---- */
+const pA=new Audio();pA.preload='none';try{pA.preservesPitch=true;pA.webkitPreservesPitch=true;}catch(e){}
+let pU='',pLast=0,PP=null; // PP: what the episode screen is showing
+const mmss=t=>Math.floor((t||0)/60)+':'+String(Math.floor((t||0)%60)).padStart(2,'0');
+const pDur=()=>isFinite(pA.duration)&&pA.duration?pA.duration:(PP&&PP.cur?PP.cur.s:0);
+function pLoad(p){const u=p.u||potUrl(p);if(pU!==u){pU=u;pA.src=u;}pA.defaultPlaybackRate=pA.playbackRate=store.pSpeed||1;if(PP)PP.cur=p;mediaInfo(p);}
+function pPlay(p){if(p)pLoad(p);const r=pA.play();if(r&&r.catch)r.catch(()=>{});}
+function mediaInfo(p){
+  if(!('mediaSession' in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:p.t,artist:'Poterkëscht vum INLL',album:'Wuertbuerg'});
+    const h={play:()=>pPlay(),pause:()=>pA.pause(),seekbackward:()=>pSeek(-10),seekforward:()=>pSeek(10),nexttrack:PP&&PP.week?()=>wkStep(1):null,previoustrack:PP&&PP.week?()=>wkStep(-1):null};
+    Object.entries(h).forEach(([k,f])=>{try{navigator.mediaSession.setActionHandler(k,f);}catch(e){}});}catch(e){}
+}
+function pSeek(d){try{pA.currentTime=Math.max(0,Math.min(pDur()-.5,pA.currentTime+d));}catch(e){}pDraw();}
+function pDraw(){
+  const b=$('pBar');if(!b)return;b.classList.toggle('on',!pA.paused);$('pGo').textContent=pA.paused?'▶':'❚❚';$('pGo').setAttribute('aria-label',pA.paused?tx('Слушать','Ofspillen'):tx('Пауза','Paus'));
+  const d=pDur(),r=$('pPos');r.max=Math.max(1,Math.round(d));if(document.activeElement!==r||pA.paused)r.value=Math.round(pA.currentTime);$('pTime').textContent=mmss(pA.currentTime)+' / '+mmss(d);
+}
+['play','pause','loadedmetadata','seeked'].forEach(e=>pA.addEventListener(e,()=>{if(e==='pause')pLast=0;pDraw();}));
+pA.addEventListener('playing',()=>{const m=$('pErr');if(m)m.hidden=true;});
+pA.addEventListener('error',()=>{pU='';const m=$('pErr');if(m)m.hidden=false;pDraw();});
+pA.addEventListener('timeupdate',()=>{
+  const n=performance.now();if(!pA.paused&&pLast&&n-pLast<15000&&PP){PP.sec+=(n-pLast)/1000;if(PP.week){const m=Math.floor(PP.sec/60);if(m>PP.min){dayAdd('hands',m-PP.min);PP.min=m;save();}}}
+  pLast=pA.paused?0:n;pDraw();});
+pA.addEventListener('ended',()=>{pLast=0;if(!PP)return;if(PP.week)return wkStep(1);PP.plays++;const e=$('pPlays');if(e)e.textContent=playsText();pDraw();});
+const playsText=()=>tx('Прослушано до конца: ','Bis zum Enn gelauschtert: ')+PP.plays;
+function playerBar(){
+  const w=el('div','pbar');w.id='pBar';
+  const r1=el('div','prow'),bk=el('button','btn slim','−10'),go=el('button','btn primary','▶'),fw=el('button','btn slim','+10'),sp=el('button','btn slim');go.id='pGo';
+  bk.setAttribute('aria-label',tx('Назад на 10 секунд','10 Sekonnen zréck'));fw.setAttribute('aria-label',tx('Вперёд на 10 секунд','10 Sekonnen no vir'));
+  const spT=()=>{sp.textContent=({1:'1×','0.85':'0,85×','0.7':'0,7×'})[store.pSpeed||1];sp.setAttribute('aria-label',tx('Скорость','Vitess')+' '+sp.textContent);};spT();
+  bk.onclick=()=>pSeek(-10);fw.onclick=()=>pSeek(10);go.onclick=()=>pA.paused?pPlay(PP.cur):pA.pause();
+  sp.onclick=()=>{const l=[1,.85,.7],i=l.indexOf(store.pSpeed||1);store.pSpeed=l[(i+1)%3];save();pA.defaultPlaybackRate=pA.playbackRate=store.pSpeed;spT();};
+  r1.append(bk,go,fw,sp);
+  const r2=el('div','prow2'),rg=el('input'),tm=el('span');rg.type='range';rg.id='pPos';rg.min=0;rg.step=1;rg.value=0;rg.setAttribute('aria-label',tx('Место в записи','Plaz an der Opnam'));tm.id='pTime';rg.oninput=()=>{try{pA.currentTime=+rg.value;}catch(e){}};r2.append(rg,tm);
+  const er=el('p','fb no',tx('Звук не загрузился: нужен интернет. Внутри Claude он может быть закрыт, тогда открой приложение по ссылке GitHub.',"Den Toun ass net gelueden: du brauchs Internet. Am Claude kann den Toun gespaart sinn, da maach d'App iwwer de GitHub-Link op."));er.id='pErr';er.hidden=true;
+  w.append(r1,r2,er);return w;
+}
+/* called whenever another screen opens */
+function leavePot(){
+  if(!PP)return;try{pA.pause();}catch(e){}
+  if(PP.week){const m=Math.round(PP.sec/60);if(m>=1)lisLog().push({t:Date.now(),src:'car',title:tx('выпуски недели',"Episode vun der Woch"),min:m});save();}
+  if(PP.wl)try{PP.wl.release();}catch(e){}PP=null;
+}
+
+/* ---- the publisher's feed: list of all episodes and their texts ---- */
+let FEED=null;
+async function potFeed(){
+  if(FEED)return FEED;const r=await fetch(POT_FEED);if(!r.ok)throw new Error('feed');
+  const d=new DOMParser().parseFromString(await r.text(),'text/xml');
+  FEED=[...d.getElementsByTagName('item')].map(it=>{const g=t=>(it.getElementsByTagName(t)[0]||{}).textContent||'',e=it.getElementsByTagName('enclosure')[0],u=e?e.getAttribute('url')||'':'',tt=g('title').trim(),m=tt.match(/\(([ABC][12])/),h=g('itunes:duration').split(':').map(Number);
+    return {id:+((u.match(/play\/(\d+)/)||[])[1]||0),t:tt.replace(/\s*\([ABC][12][^)]*\)\s*$/,''),lv:m?m[1]:'',s:h.reduce((a,x)=>a*60+x,0)||60,u:/^https:\/\/anchor\.fm\//.test(u)?u:'',h:g('description'),w:[],q:[],ru:''};}).filter(x=>x.id&&x.u&&x.s>30);
+  if(!FEED.length)throw new Error('empty');
+  try{const k={};[...POT,POTEX].forEach(p=>{const x=FEED.find(y=>y.id===p.id);if(x)k[p.id]=x.h;});localStorage.setItem('wuertbuerg.pot',JSON.stringify(k));}catch(e){}
+  return FEED;
+}
+async function potNotes(p){
+  if(p.h)return p.h;try{const c=JSON.parse(localStorage.getItem('wuertbuerg.pot')||'{}');if(c[p.id])return c[p.id];}catch(e){}
+  const x=(await potFeed()).find(y=>y.id===p.id);return x?x.h:'';
+}
+/* only plain text is taken from the feed */
+function notesLines(h){
+  const doc=new DOMParser().parseFromString(h.replace(/<\/p>|<br\s*\/?>|<\/li>/gi,'\n'),'text/html'),links=[...doc.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(u=>/^https:\/\/([a-z0-9-]+\.)*inll\.lu\//.test(u));
+  let l=doc.body.textContent.replace(/\u00a0/g,' ').split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>/[A-Za-zÀ-ÿ]/.test(x));
+  const i=l.findIndex(x=>/^-*\s*Tran[ks]+(r)?ipt/i.test(x));if(i>=0&&l.length-i>2)l=l.slice(i+1);
+  return {l,links:[...new Set(links)]};
+}
+async function drawText(box,p){
+  box.innerHTML='';box.appendChild(el('p','hint',tx('Загружаю текст…','Den Text gëtt gelueden…')));
+  let n=null;try{n=notesLines(await potNotes(p));}catch(e){}
+  if(!box.isConnected)return;box.innerHTML='';
+  const link=(t,u)=>{const a=el('a','alink',t+' ↗');a.href=u;a.target='_blank';a.rel='noopener';box.appendChild(a);};
+  if(n&&n.l.join(' ').length>700){
+    const t=el('div','ptext');n.l.forEach(x=>{const m=x.match(/^([A-ZÀ-Ý][^:.!?]{0,24}?)\s?:\s*(.+)$/),e=el('p');if(m)e.append(el('b','',m[1]+': '),m[2]);else e.textContent=x;t.appendChild(e);});
+    box.append(t);link(tx('Перевод на русский в Google','Iwwersetzung op Google Translate'),'https://translate.google.com/?sl=lb&tl=ru&op=translate&text='+encodeURIComponent(n.l.join('\n').slice(0,4500)));box.appendChild(el('p','hint',tx('Текст: INLL, из описания выпуска.','Text: INLL, aus der Beschreiwung vun der Episod.')));
+  }else if(n&&n.links.length){box.appendChild(el('p','hint',tx('Текст этого выпуска лежит на сайте INLL. Пароль не нужен: кнопка «access as guest».','Den Text vun dëser Episod ass um Site vum INLL. Du brauchs kee Passwuert: Knäppchen „access as guest“.')));n.links.slice(0,3).forEach(u=>link(tx('Текст на сайте INLL','Text um Site vum INLL'),u));}
+  else if(n){box.appendChild(el('p','hint',tx('У этого выпуска текста нет. Его можно получить в LuxASR: включи выпуск рядом с микрофоном.','Dës Episod huet keen Text. Du kriss en mat LuxASR: spill d\'Episod nieft dem Mikro of.')));link('LuxASR',LK.asr);}
+  else{box.appendChild(el('p','hint',tx('Текст не загрузился: нужен интернет. Он есть и в описании выпуска в Apple Podcasts.','Den Text ass net gelueden: du brauchs Internet. En ass och an der Beschreiwung op Apple Podcasts.')));link('Apple Podcasts',POTAPP);}
+}
+
+/* ---- one episode: words, listening, questions, text ---- */
+const potInfo=p=>[p.lv,potMin(p)+tx(' мин',' Min.'),tx(p.ru,p.lbd)].filter(Boolean).join(' · ');
+function potOpen(title){hideAll();$('potO').hidden=false;$('potH').textContent=title;$('potBack').textContent=tx('Назад','Zréck');const b=$('potBody');b.innerHTML='';$('potO').scrollTop=0;return b;}
+function showEp(p,back){
+  if(typeof p==='number')p=POT[p];
+  const box=potOpen(p.t),S=dInfo(planToday()).stage;PP={p,cur:p,plays:0,sec:0,min:0,ans:[],done:false,back:back||showPlan};
+  box.appendChild(el('p','hint',potInfo(p)));
+  const how=el('ol','lsteps pst');(p.q.length?(S===1?[tx('Прочитай слова.','Lies d\'Wierder.'),tx('Открой текст под плеером и послушай с ним.','Maach den Text ënner dem Player op a lauschter domat.'),tx('Скрой текст и послушай ещё 2 раза.','Verstopp den Text a lauschter nach zweemol.'),tx('Ответь на вопросы.',"Äntwer op d'Froen.")]:[tx('Прочитай слова и вопросы.',"Lies d'Wierder an d'Froen."),tx('Послушай 2 раза без текста.','Lauschter zweemol ouni Text.'),tx('Ответь.','Äntwer.'),tx('Открой текст и повтори 3 фразы вслух.','Maach den Text op a widderhuel 3 Sätz haart.')])
+    :[tx('Послушай целиком, не останавливай.','Lauschter alles, ouni unzehalen.'),tx('Послушай ещё раз и лови подробности.','Lauschter nach eng Kéier op d\'Detailer.')]).forEach(t=>how.appendChild(el('li','',t)));box.appendChild(how);
+  if(p.w.length){const d=el('details','planhow pw');d.open=true;d.appendChild(el('summary','',p.q.length?tx('Слова выпуска','Wierder vun der Episod'):tx('Слова по теме','Wierder zum Thema')));const g=el('div','pwords');p.w.forEach(([a,b])=>g.append(el('b','',a),el('span','',b)));d.appendChild(g);box.appendChild(d);}
+  box.appendChild(playerBar());const pl=el('p','hint',playsText());pl.id='pPlays';box.appendChild(pl);pDraw();
+  const res=el('div'),tb=el('div'),txb=el('button','btn',tx('Открыть текст','Text opmaachen'));txb.onclick=()=>{const on=!tb.firstChild;tb.innerHTML='';txb.textContent=on?tx('Скрыть текст','Text verstoppen'):tx('Открыть текст','Text opmaachen');if(on)drawText(tb,p);};
+  if(S===1)box.append(txb,tb);
+  if(p.q.length){
+    const hd=el('div','qhead'),ru=el('button','btn slim','');const showRu=()=>{box.classList.toggle('ruq',store.potRu!==false);ru.textContent=store.potRu!==false?tx('Скрыть перевод','Iwwersetzung verstoppen'):tx('Перевод вопросов','Iwwersetzung');};ru.onclick=()=>{store.potRu=store.potRu===false;save();showRu();};hd.append(el('div','label',tx('Вопросы','Froen')),ru);box.appendChild(hd);showRu();
+    const qs=el('div','pqs');p.q.forEach(([q,r,o],i)=>{const f=el('div','pq');f.append(el('b','',(i+1)+'. '+q),el('small','pru',r));shuffle(o.map((x,k)=>k)).forEach(k=>{const b=el('button','opt',o[k]);b.dataset.k=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(PP.done)return;PP.ans[i]=k;[...f.querySelectorAll('.opt')].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));chk.disabled=p.q.some((_,j)=>PP.ans[j]==null);};f.appendChild(b);});qs.appendChild(f);});box.appendChild(qs);
+    const chk=el('button','btn primary',tx('Проверить','Kontrolléieren'));chk.disabled=true;chk.onclick=()=>{
+      PP.done=true;chk.hidden=true;let ok=0;const n=p.q.length;[...qs.children].forEach((f,i)=>{const q=p.q[i];f.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;if(k===q[3])b.classList.add('ok');else if(k===PP.ans[i])b.classList.add('bad');});if(PP.ans[i]===q[3])ok++;logA('выпуск · вопрос',p.t+': '+q[0],q[2][q[3]],q[2][PP.ans[i]],PP.ans[i]===q[3]);});
+      const T=potStore(),x=T[p.id];T[p.id]=x&&x.l?{f:x.f,l:[ok,n],c:x.c+1}:{f:[ok,n],l:[ok,n],c:1};
+      lisLog().push({t:Date.now(),src:'pot',title:p.t,min:Math.max(potMin(p)*2,Math.round(PP.sec/60)),qok:ok,qn:n});dayAdd('lis');save();
+      const r=el('div','tres dres '+(ok/n>=.7?'ok':'bad'));r.append(el('div','tfull',tx('Верно '+ok+' из '+n,ok+' '+vun(n)+' richteg')),el('small','tfullru',ok/n>=.7?tx('Хорошо. Теперь открой текст и повтори 3 фразы вслух.','Gutt. Elo maach den Text op a widderhuel 3 Sätz haart.'):tx('Открой текст, найди ответы и послушай ещё раз. В машине выпуск прозвучит снова.',"Maach den Text op, sich d'Äntwerten a lauschter nach eng Kéier. Am Auto kënnt d'Episod nees.")));
+      res.appendChild(r);if(S>1)txb.classList.add('primary');const dn=el('button','btn',tx('Готово','Fäerdeg'));dn.onclick=()=>PP.back();box.appendChild(dn);};
+    box.append(chk,res);
+  }else{
+    const pc=el('div','nums');[0,10,20,30,40,50,60,70,80,90,100].forEach(v=>{const b=el('button','',v+'%');b.onclick=()=>{lisLog().push({t:Date.now(),src:'pot',title:p.t,min:Math.max(potMin(p),Math.round(PP.sec/60)),u:v});const k=potStore();k[p.id]={u:v};dayAdd(p.id===POTEX.id?'exam':'lis');save();toast(tx('Записано: ','Agedroen: ')+p.t+', '+v+'%');PP.back();};pc.appendChild(b);});
+    box.append(el('div','label',tx('Сколько понял','Wéi vill hues du verstanen')),pc);
+  }
+  if(S>1)box.append(txb,tb);
+}
+$('potBack').onclick=()=>PP&&PP.back?PP.back():showListen();
+
+/* ---- the week's episodes in a loop, for the car or a walk ---- */
+function wkStep(n){const l=PP.list;PP.i=(PP.i+n+l.length)%l.length;pPlay(l[PP.i]);wkDraw();}
+function wkDraw(){const b=$('wkList');if(b&&PP)[...b.querySelectorAll('.eprow')].forEach((r,i)=>r.setAttribute('aria-current',String(i===PP.i)));}
+function epRow(p,fn){const r=potRes(p.id),u=(potStore()[p.id]||{}).u,b=el('button','eprow'),t=el('span');t.append(el('b','',p.t),el('small','',potInfo(p)));b.append(t,el('em',r?(r[0]/r[1]>=.8?'l3':r[0]/r[1]>=.5?'l2':'l1'):'',r?r[0]+'/'+r[1]:u!=null?u+'%':'▶'));b.onclick=fn;return b;}
+function startWeek(w,back){
+  const box=potOpen(tx('Выпуски недели','Episode vun der Woch')),now=weekEps(w).map(i=>POT[i]),prev=w>0&&w<6?weekEps(w-1).map(i=>POT[i]):[];
+  PP={week:1,list:[...now,...prev],i:0,sec:0,min:0,plays:0,cur:now[0],back:back||showPlan};
+  box.append(playerBar(),el('p','hint',tx('Играет по кругу. Экран можно погасить. Если звук при этом остановится, включи те же выпуски в Apple Podcasts. В машине запускай до поездки.',"Leeft ëmmer nees. Du kanns den Ecran ausmaachen. Wann den Toun ophält, huel déiselwecht Episoden op Apple Podcasts. Am Auto: virum Fuere starten.")));
+  const l=el('div','eplist');l.id='wkList';PP.list.forEach((p,i)=>{if(i===now.length)l.appendChild(el('div','label',tx('Повторение: прошлая неделя','Widderhuelung: déi lescht Woch')));l.appendChild(epRow(p,()=>{PP.i=i;pPlay(p);wkDraw();}));});box.appendChild(l);
+  const a=el('a','alink','Apple Podcasts ↗');a.href=POTAPP;a.target='_blank';a.rel='noopener';box.appendChild(a);
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>{if(PP)PP.wl=x;else x.release();}).catch(()=>{});}catch(e){}
+  pPlay(PP.list[0]);wkDraw();pDraw();
+}
+
+/* ---- all episodes from the feed ---- */
+let LIBLV='A2';
+async function showLib(){
+  const box=potOpen(tx('Все выпуски','All Episoden'));PP={lib:1,plays:0,sec:0,min:0,back:()=>showListen()};const my=PP;
+  box.appendChild(el('p','hint',tx('Подкаст INLL, живые голоса. Начни с A1 и A2, потом B1.','Podcast vum INLL, richteg Stëmmen. Fänk mat A1 an A2 un, da B1.')));
+  const list=el('div','eplist'),more=el('button','btn',tx('Показать ещё','Méi weisen'));more.hidden=true;const seg=segRow([['A1','A1'],['A2','A2'],['B1','B1'],['*',tx('Другое','Aner')]],LIBLV,v=>{LIBLV=v;n=30;draw();});box.append(seg,list,more);list.appendChild(el('p','hint',tx('Загружаю список…',"D'Lëscht gëtt gelueden…")));
+  let F=null,n=30,draw=()=>{};try{F=await potFeed();}catch(e){if(PP!==my)return;list.innerHTML='';list.appendChild(el('p','hint',tx('Список не загрузился: нужен интернет. Внутри Claude он может быть закрыт.',"D'Lëscht ass net gelueden: du brauchs Internet. Am Claude kann se gespaart sinn.")));const a=el('a','alink','Apple Podcasts ↗');a.href=POTAPP;a.target='_blank';a.rel='noopener';list.appendChild(a);return;}
+  if(PP!==my)return;draw=()=>{list.innerHTML='';const l=F.filter(x=>LIBLV==='*'?!x.lv||x.lv>'B1':x.lv===LIBLV);l.slice(0,n).forEach(x=>{const c=POTM.has(x.id)?POT[POTM.get(x.id)]:x;list.appendChild(epRow(c,()=>showEp(c,showLib)));});more.hidden=l.length<=n;};
+  more.onclick=()=>{n+=30;draw();};draw();
+}
+
+/* ================= NUMBERS BY EAR: 0–100 with recordings from the LOD dictionary ================= */
+const NONES=['null','eent','zwee','dräi','véier','fënnef','sechs','siwen','aacht','néng','zéng','eelef','zwielef','dräizéng','véierzéng','fofzéng','siechzéng','siwwenzéng','uechtzéng','nonzéng'],NTENS=['','','zwanzeg','drësseg','véierzeg','fofzeg','sechzeg','siwwenzeg','achtzeg','nonzeg'],NUNIT=['','eenan','zweean','dräian','véieran','fënnefan','sechsan','siwenan','aachtan','néngan'];
+const numWord=n=>{if(n===100)return 'honnert';if(n<20)return NONES[n];const t=NTENS[Math.floor(n/10)],u=n%10;return u?(/^[vfs]/.test(t)?NUNIT[u].slice(0,-1):NUNIT[u])+t:t;};
+const numFile=n=>n<10?['null3','eent3','zwee1','drai2','veier2','fennef2','sechs2','siwen2','aacht3','neng2'][n]:numWord(n).replace(/[éë]/g,'e').replace(/ä/g,'a')+'1';
+const numUrl=n=>'https://lod.lu/uploads/AAC/'+numFile(n)+'.m4a';
+let NQ=null;const NROUND=12;
+const numStore=()=>store.nums||(store.nums={});
+function playUrl(u){dURL='';dA.defaultPlaybackRate=1;dA.src=u;dA.playbackRate=1;const r=dA.play();if(r&&r.catch)r.catch(()=>{});}
+function playNums(l){if(!NQ)return;const my=++NQ.tok;let k=0;const next=()=>{if(!NQ||NQ.tok!==my||k>=l.length)return;playUrl(numUrl(l[k++]));if(k<l.length)dA.addEventListener('ended',()=>setTimeout(next,260),{once:true});};next();}
+function startNums(){
+  hideAll();const N=numStore(),l=Object.keys(N).map(Number).filter(n=>N[n].w>0).sort((a,b)=>N[b].w-N[a].w).slice(0,3),R=k=>Math.floor(Math.random()*k),add=n=>{if(l.length<8&&!l.includes(n))l.push(n);};
+  /* pairs that sound alike are asked on purpose: 47 and 74 (the unit comes first), 14 and 40 */
+  while(l.length<8){const x=Math.random();if(x<.3){const t=3+R(7);add(10+t);add(t*10);}else{const n=21+R(79),m=(n%10)*10+Math.floor(n/10);add(n);if(x<.75&&m>20)add(m);}}
+  const q=shuffle(l).map(n=>[n]);for(let i=0;i<4;i++)q.push([0,1,2].map(()=>10+R(90)));
+  NQ={q,i:0,ok:0,bad:[],tok:0};$('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Числа на слух','Zuelen no Gehéier');$('tqTitleLb').textContent=tx('Аудирование','Lauschteren');numNext();
+}
+/* own keypad: the system keyboard would cover the screen and close after every answer */
+function numNext(){
+  if(!NQ)return;if(NQ.i>=NQ.q.length)return numEnd();const l=NQ.q[NQ.i],body=$('tqBody'),max=l.length>1?6:3;body.innerHTML='';let v='',done=false;
+  $('tqProg').style.width=(NQ.i/NROUND*100)+'%';$('tqCount').textContent=(NQ.i+1)+'/'+NROUND;
+  const c=el('div','tq'),pr=el('div','playrow'),a=el('button','btn primary playb',tx('▶ Послушать','▶ Lauschteren')),out=el('div','numout'),res=el('div','numres'),pad=el('div','pad');a.onclick=()=>playNums(l);pr.appendChild(a);
+  c.append(el('div','label',l.length>1?tx('Три числа подряд, как в номере телефона','Dräi Zuelen hannereneen, wéi an enger Telefonsnummer'):tx('Послушай и набери число',"Lauschter a schreif d'Zuel")),pr,audioErr());
+  const show=()=>{out.textContent=(l.length>1?(v.match(/.{1,2}/g)||[]).join(' '):v)||'…';out.classList.toggle('empty',!v);okb.disabled=!v;};
+  const key=k=>{if(k==='ok')return done?numNext():check();if(done)return;if(k==='del')v=v.slice(0,-1);else if(v.length<max)v+=k;show();};
+  const check=()=>{if(!v)return;done=true;const r=l.join(''),ok=v===r,N=numStore();if(l.length===1){const x=N[l[0]]||(N[l[0]]={n:0,w:0});x.n++;x.w=ok?Math.max(0,x.w-1):x.w+1;}
+    logA('числа на слух',l.map(numWord).join(' '),l.join(' '),v,ok);save();NQ.i++;ok?NQ.ok++:NQ.bad.push(l);out.classList.add(ok?'good':'wrong');okb.textContent='→';okb.setAttribute('aria-label',tx('Далее','Weider'));pad.classList.add('done');
+    const t=el('div','tres dres '+(ok?'ok':'bad'));t.append(el('div','tfull',(ok?'✓ ':'')+l.join(' ')),el('small','tfullru',l.map(numWord).join(' · ')));res.appendChild(t);if(!ok)playNums(l);};
+  let okb;['1','2','3','4','5','6','7','8','9','del','0','ok'].forEach(k=>{const b=el('button',k==='ok'?'btn primary':'btn',k==='del'?'⌫':k==='ok'?'✓':k);b.type='button';if(k==='del')b.setAttribute('aria-label',tx('Стереть','Läschen'));if(k==='ok'){okb=b;b.setAttribute('aria-label',tx('Проверить','Kontrolléieren'));}b.onclick=()=>key(k);pad.appendChild(b);});
+  NQ.key=e=>{const k=/^\d$/.test(e.key)?e.key:e.key==='Backspace'?'del':e.key==='Enter'?'ok':'';if(!k)return;e.preventDefault();if(k!=='ok'||v)key(k);};
+  body.append(c,out,res,pad);show();playNums(l);
+}
+document.addEventListener('keydown',e=>{if(NQ&&NQ.key)NQ.key(e);});
+function numEnd(){
+  NQ.key=null;planSync();const body=$('tqBody');body.innerHTML='';$('tqProg').style.width='100%';$('tqCount').textContent='';
+  const r=el('div','tres');r.append(el('div','label',tx('Раунд окончен','Ronn eriwwer')),el('div','tfull',tx('Верно: '+NQ.ok+' из '+NROUND,'Richteg: '+NQ.ok+' '+vun(NROUND))),el('small','tfullru',tx('Единицы звучат первыми: 47 = siwen + a + véierzeg.',"D'Eenheet kënnt fir d'éischt: 47 = siwen + a + véierzeg.")));body.append(r,audioErr());
+  if(NQ.bad.length){const l=el('div','cheat');NQ.bad.forEach(x=>{const d=el('div','again'),b=el('button','btn slim','▶'),t=el('span');b.setAttribute('aria-label',tx('Послушать','Lauschteren'));b.onclick=()=>playNums(x);t.append(el('b','',x.join(' ')),el('small','',x.map(numWord).join(' · ')));d.append(b,t);l.appendChild(d);});body.append(el('div','label',tx('Послушай ещё раз','Lauschter nach eng Kéier')),l);}
+  const row=el('div','row'),a=el('button','btn',tx('К аудированию','Zum Lauschteren')),b=el('button','btn primary',tx('Ещё раунд','Nach eng Ronn'));a.onclick=()=>showListen();b.onclick=startNums;row.append(a,b);body.appendChild(row);body.scrollTop=0;
+}
+function numAcc(n){const a=(store.log||[]).filter(r=>/^числа/.test(r[1])).slice(-n);return a.length?{p:Math.round(a.filter(r=>r[5]).length/a.length*100),n:a.length}:null;}
+
+/* ================= SHORT FORMS: why a known word sounds different, each with a recording ================= */
+const WEAK=[['mer','mir','мы','mir = 1. Persoun Pluriel','43'],['mer','mir','мне','et ass mir kal','349'],['de','du','ты','','11'],['s de','du','ты после ier, wann, datt','no ier, wann, datt','346'],['se','si','она, они','','347'],['ee','een','кто-нибудь, люди вообще','d\'Leit am Allgemengen','161'],['si','sinn','есть, быть: -n пропала','den -n fält ewech','32'],['hu','hunn','имею: -n пропала','den -n fält ewech','45'],['wa','wann','когда: -n пропала','den -n fält ewech','185'],['a','an','в, через: -n пропала','den -n fält ewech','480'],['vu','vun','о, от: -n пропала','den -n fält ewech','435'],['mad eis','mat eis','перед гласной конец слова звучит звонко','virun engem Vokal gëtt den t zu engem d','328']];
+function showForms(back){
+  $('tqBody').innerHTML='';const box=potOpen(tx('Короткие формы','Kuerz Formen')),seen=new Set();PP={back:back||(()=>showListen()),sec:0,min:0,plays:0};
+  box.append(el('p','hint',tx('Почему знакомое слово не узнаётся на слух: местоимения сжимаются (mir → mer), конечная -n пропадает (правило Eifel), слова слипаются. Послушай каждую фразу и повтори вслух.',"Firwat een e bekannt Wuert net erëmkennt: d'Pronome gi méi kuerz (mir → mer), den -n um Enn fält ewech (Eifeler Reegel), d'Wierder hänken zesummen. Lauschter all Saz a widderhuel en haart.")),audioErr());
+  const l=el('div','cheat');WEAK.forEach(([s,f,ru,lb,id])=>{const p=LODM.get(id);if(!p)return;const d=el('div','again'),b=el('button','btn slim','▶'),t=el('span');b.setAttribute('aria-label',tx('Послушать','Lauschteren'));b.onclick=()=>{dictPlay(p);b.classList.add('primary');if(!seen.has(id)){seen.add(id);dayAdd('forms');save();}};
+    const g=tx(ru,lb);t.append(el('b','',s+' = '+f+(g?' · '+g:'')),el('small','fs',p.lb),...(UILB?[]:[el('small','',p.ru)]));d.append(b,t);l.appendChild(d);});box.appendChild(l);
+  const n=el('button','btn primary',tx('К диктанту','Zum Diktat'));n.onclick=()=>startDict();box.appendChild(n);
+}
+
 /* ================= LISTENING: dictation with native voices, exam recordings, weekly tests, progress ================= */
 /* Sentences and recordings: Lëtzebuerger Online Dictionnaire (lod.lu, Zenter fir d'Lëtzebuerger Sprooch). The sound is streamed from lod.lu. */
 const LTH=[['Будни','Alldag'],['Семья и друзья','Famill a Frënn'],['Жильё','Wunnen'],['Работа','Aarbecht'],['Еда и покупки','Iessen an Akafen'],['Здоровье','Gesondheet'],['Транспорт','Transport'],['Свободное время','Fräizäit'],['Отпуск и погода','Vakanz a Wieder'],['Новости','Noriichten'],['Школа и языки','Schoul a Sproochen'],['Время и числа','Zäit an Zuelen']];
@@ -5175,7 +5581,7 @@ dA.addEventListener('error',()=>{dURL='';const m=$('dErr');if(m)m.hidden=false;}
 dA.addEventListener('playing',()=>{const m=$('dErr');if(m)m.hidden=true;});
 const audioErr=()=>{const e=el('p','fb no',tx('Звук не загрузился: нужен интернет. Внутри Claude звук словаря может быть закрыт, тогда открой приложение по ссылке GitHub.',"Den Toun ass net gelueden: du brauchs Internet. Am Claude kann den Toun gespaart sinn, da maach d'App iwwer de GitHub-Link op."));e.id='dErr';e.hidden=true;return e;};
 /* called whenever another screen opens */
-function leaveListen(){if(HF){HF.on=false;hfSave();}DQ=null;HF=null;stopSound();$('topicQ').classList.remove('dict');}
+function leaveListen(){if(HF){HF.on=false;hfSave();}DQ=null;HF=null;NQ=null;stopSound();$('topicQ').classList.remove('dict');}
 
 /* ---- dictation round: 12 answers ---- */
 let DQ=null,DTH=null;
@@ -5306,15 +5712,16 @@ function hfSave(){const my=HF;if(!my)return;hfTick(my);if(my.wl)try{my.wl.releas
 
 /* ---- records: tracks, tests, radio ---- */
 const lisLog=()=>store.listen||(store.listen=[]);
-const LSRC=()=>({ex:tx('Запись экзамена','Examensopnam'),test:tx('Контрольный тест','Test vun der Woch'),inll:tx('Официальный пример INLL','Offiziellt Beispill vum INLL'),slow:tx('Медленные новости','Lues Noriichten'),rtl:tx('RTL-термометр','RTL-Thermometer'),pod:tx('Подкаст, книга, другое','Podcast, Buch, aneres'),hands:tx('Подряд, без рук','Hannereneen, ouni Hänn')});
+const LSRC=()=>({ex:tx('Запись экзамена','Examensopnam'),test:tx('Контрольный тест','Test vun der Woch'),inll:tx('Официальный пример INLL','Offiziellt Beispill vum INLL'),slow:tx('Медленные новости','Lues Noriichten'),rtl:tx('RTL-термометр','RTL-Thermometer'),pod:tx('Подкаст, книга, другое','Podcast, Buch, aneres'),hands:tx('Подряд, без рук','Hannereneen, ouni Hänn'),pot:tx('Выпуск','Episod'),car:tx('Выпуски подряд','Episoden hannereneen')});
 const LMIN={ex:20,test:20,inll:35,slow:20,rtl:5,pod:20};
-function lisStage(d){const s=dInfo(d).stage;return {s,t:[0,tx('Ступень 1 · сначала текст, потом слух',"Stuf 1 · fir d'éischt den Text, dann d'Ouer"),tx('Ступень 2 · сначала слух, потом текст',"Stuf 2 · fir d'éischt d'Ouer, dann den Text"),tx('Ступень 3 · две записи подряд','Stuf 3 · zwou Opnamen hannereneen'),tx('Ступень 4 · экзамен целиком','Stuf 4 · de ganzen Examen')][s],
+const stageInfo=s=>({s,t:[0,tx('Ступень 1 · сначала текст, потом слух',"Stuf 1 · fir d'éischt den Text, dann d'Ouer"),tx('Ступень 2 · сначала слух, потом текст',"Stuf 2 · fir d'éischt d'Ouer, dann den Text"),tx('Ступень 3 · две записи подряд','Stuf 3 · zwou Opnamen hannereneen'),tx('Ступень 4 · экзамен целиком','Stuf 4 · de ganzen Examen')][s],
   w:[0,tx('Дни 1–10','Deeg 1–10'),tx('Дни 11–24','Deeg 11–24'),tx('Дни 25–36','Deeg 25–36'),tx('Дни 37–45','Deeg 37–45')][s],
-  x:[0,tx('Ты уже знаешь, что сказано, и учишь ухо это узнавать: диктанты по одной фразе и записи по 35–40 секунд.','Du weess schonn, wat gesot gëtt, an d\'Ouer léiert, et z\'erkennen: Diktater mat engem Saz an Opname vu 35–40 Sekonnen.'),tx('Два раза без текста, ответы на вопросы, потом разбор по расшифровке.',"Zweemol ouni Text, d'Froe beäntweren, dann d'Transkript duerchgoen."),tx('Каждая ровно 2 раза, без пауз. Плюс короткие новости.','All Opnam genee zweemol, ouni Paus. Dozou kuerz Noriichten.'),tx('Три записи подряд и работа над худшими. Перед экзаменом новое не нужно.','Dräi Opnamen hannereneen an déi schlechtst nach eng Kéier. Virum Examen näischt Neies méi.')][s]};}
+  x:[0,tx('Ты уже знаешь, что сказано, и учишь ухо это узнавать: короткие фразы, числа, выпуски с открытым текстом, записи по 35–40 секунд.','Du weess schonn, wat gesot gëtt, an d\'Ouer léiert, et z\'erkennen: kuerz Sätz, Zuelen, Episode mam Text virun den Aen, Opname vu 35–40 Sekonnen.'),tx('Выпуски и записи два раза без текста, ответы на вопросы, потом разбор по тексту.',"Episoden an Opnamen zweemol ouni Text, d'Froe beäntweren, dann den Text duerchgoen."),tx('Две записи подряд, каждая ровно 2 раза, без пауз. Выпуски без текста, потом короткий пересказ вслух.','Zwou Opnamen hannereneen, all genee zweemol, ouni Paus. Episoden ouni Text, da kuerz an denge Wierder erzielen.'),tx('Три записи подряд и работа над худшими. Перед экзаменом новое не нужно.','Dräi Opnamen hannereneen an déi schlechtst nach eng Kéier. Virum Examen näischt Neies méi.')][s]});
+const lisStage=d=>stageInfo(dInfo(d).stage);
 /* is it time for the next step? */
 function stageGate(s){
   if(s===1){const a=dictAcc(30);return tx('Готов к следующей ступени, когда собираешь на слух 8 фраз из 10. ','Prett fir déi nächst Stuf, wann s de 8 vun 10 Sätz no Gehéier zesummesetz. ')+(a?tx('Сейчас: ','Elo: ')+a.p+'%.':'');}
-  if(s===2){const r=lisLog().filter(x=>x.src==='ex'&&x.qn).slice(-3);return tx('Готов к следующей ступени, когда в трёх записях подряд верно 70%. ','Prett fir déi nächst Stuf, wann an dräi Opnamen hannereneen 70% richteg sinn. ')+(r.length?tx('Последние: ','Déi lescht: ')+r.map(x=>x.qok+'/'+x.qn).join(', ')+'.':'');}
+  if(s===2){const r=lisLog().filter(x=>(x.src==='ex'||x.src==='pot')&&x.qn).slice(-3);return tx('Готов к следующей ступени, когда в трёх записях или выпусках подряд верно 70%. ','Prett fir déi nächst Stuf, wann an dräi Opnamen oder Episoden hannereneen 70% richteg sinn. ')+(r.length?tx('Последние: ','Déi lescht: ')+r.map(x=>x.qok+'/'+x.qn).join(', ')+'.':'');}
   if(s===3){const b=lisLog().filter(x=>x.bench&&x.qn).pop();return tx('Готов к следующей ступени, когда воскресный тест от 60%. ','Prett fir déi nächst Stuf, wann den Test vum Sonndeg iwwer 60% ass. ')+(b?tx('Последний: ','Dee leschten: ')+Math.round(b.qok/b.qn*100)+'%.':'');}
   return tx('Цель: 70% в генеральной репетиции.','Zil: 70% bei der Generalprouf.');
 }
@@ -5325,14 +5732,19 @@ function vbars(items,goal){
   return w;
 }
 function chartBlock(box,title,items,cap,goal){box.appendChild(el('div','label',title));box.append(vbars(items,goal));if(items.length)box.append(el('p','hint vcap',cap));}
-let LSEL={src:'ex',tr:null};
+let LSEL={src:'ex',tr:null},LTAB='play';
+function segRow(items,cur,fn){const g=el('div','seg '+({3:'three',4:'four'}[items.length]||''));g.setAttribute('role','radiogroup');items.forEach(([v,t])=>{const b=el('button','',t);b.setAttribute('role','radio');b.setAttribute('aria-checked',String(v===cur));b.onclick=()=>{[...g.children].forEach(c=>c.setAttribute('aria-checked',String(c===b)));fn(v);};g.appendChild(b);});return g;}
 function showListen(pre){
   hideAll();$('lisO').hidden=false;$('lisH').textContent=tx('Аудирование','Lauschteren');$('lisBack').textContent=tx('План','Plang');
   const box=$('lisBody');box.innerHTML='';const L=lisLog(),d=planToday(),st=lisStage(d),s=dictStats(),wk=Date.now()-7*864e5,t0=new Date(isoDay(Date.now())+'T00:00').getTime();
-  const tests=L.filter(x=>x.bench&&x.qn),lt=tests[tests.length-1];
-  const mins=Math.round(L.filter(x=>x.t>=wk).reduce((a,x)=>a+(+x.min||0),0)+(store.log||[]).filter(r=>r[0]>=wk&&/^аудио/.test(r[1])).length*.7);
-  const k=el('div','kpis');[[tx('Фраз на слух','Sätz no Gehéier'),s.built],[tx('Последний тест','Leschten Test'),lt?Math.round(lt.qok/lt.qn*100)+'%':'—'],[tx('Минут за 7 дней','Minutten a 7 Deeg'),mins]].forEach(([a,b])=>{const x=el('div','kpi');x.append(el('small','',a),el('b','',String(b)));k.appendChild(x);});box.appendChild(k);
+  if(pre&&pre.src)LTAB='play';box.appendChild(segRow([['play',tx('Слушать','Lauschteren')],['prog',tx('Прогресс','Fortschrëtt')],['help',tx('Справка','Hëllef')]],LTAB,v=>{LTAB=v;showListen();}));
+  if(LTAB==='prog')return lisProgress(box,L,s,wk,t0);if(LTAB==='help')return lisHelp(box);
   const sg=el('div','lstage');sg.append(el('b','',st.t),el('small','',st.w+'. '+st.x),el('small','gate',stageGate(st.s)));box.appendChild(sg);
+
+  /* episodes */
+  const w=dInfo(d).w,back=()=>showListen();box.appendChild(el('div','label',tx('Выпуски этой недели','Episode vun dëser Woch')));
+  const ep=el('div','eplist');weekEps(w).forEach(i=>ep.appendChild(epRow(POT[i],()=>showEp(i,back))));box.appendChild(ep);
+  const r1=el('div','row'),b1=el('button','btn primary',tx('Все подряд, для машины','All hannereneen, fir den Auto')),b2=el('button','btn',tx('Все выпуски','All Episoden'));b1.onclick=()=>startWeek(w,back);b2.onclick=showLib;r1.append(b1,b2);box.append(r1,epRow(POTEX,()=>showEp(POTEX,back)));
 
   /* dictation */
   box.appendChild(el('div','label',tx('Диктант живым голосом','Diktat mat richteger Stëmm')));
@@ -5342,6 +5754,19 @@ function showListen(pre){
   const bar=el('div','dbar');[['l3',s.wrote],['l2',s.built-s.wrote],['l1',s.seen-s.built]].forEach(([c,n])=>{if(n>0){const i=el('i',c);i.style.flex=n;bar.appendChild(i);}});const rest=el('i');rest.style.flex=LODS.length-s.seen;bar.appendChild(rest);
   const lg=el('div','cleg');[['l1',tx('понимаю смысл ','de Sënn ')+(s.seen-s.built)],['l2',tx('собираю ','zesummegesat ')+(s.built-s.wrote)],['l3',tx('пишу ','geschriwwen ')+s.wrote],['',tx('новые ','nei ')+(LODS.length-s.seen)]].forEach(([c,t])=>{const q=el('span'),i=el('i',c);q.append(i,document.createTextNode(t));lg.appendChild(q);});box.append(bar,lg);
 
+
+  /* numbers and short forms */
+  box.appendChild(el('div','label',tx('Тренажёры для уха','Übunge fir d\'Ouer')));
+  const na=numAcc(24),t1=el('button','eprow'),t2=el('button','eprow'),c1=el('span'),c2=el('span');c1.append(el('b','',tx('Числа на слух','Zuelen no Gehéier')),el('small','',tx('12 заданий: 47 или 74, номер телефона','12 Aufgaben: 47 oder 74, Telefonsnummer')));t1.append(c1,el('em',na?(na.p>=80?'l3':na.p>=50?'l2':'l1'):'',na?na.p+'%':'▶'));t1.onclick=startNums;
+  c2.append(el('b','',tx('Короткие формы','Kuerz Formen')),el('small','',tx('Почему mir звучит как mer, а wann как wa','Firwat mir wéi mer kléngt a wann wéi wa')));t2.append(c2,el('em','','▶'));t2.onclick=()=>showForms();const tl=el('div','eplist');tl.append(t1,t2);box.appendChild(tl);
+
+  /* recordings */
+  box.appendChild(el('div','label',tx('44 записи в формате экзамена','44 Opnamen am Examensformat')));
+  const T=store.trk||{},tg=el('div','trk');TRK.forEach(([i,t,n])=>{const r=T[i],pc=r&&r.l?r.l[0]/r.l[1]*100:null,b=el('button',(pc!=null?(pc>=80?'l3':pc>=50?'l2':'l1'):TESTONLY.has(i)&&!r?'hold':''));b.append(el('b','','P'+i),el('small','',pc!=null?r.l[0]+'/'+r.l[1]:r?tx('в тесте','am Test'):TESTONLY.has(i)?tx('тест','Test'):'·'));b.setAttribute('aria-label','P'+i+' '+t+(pc!=null?', '+r.l[0]+'/'+r.l[1]:''));
+    b.onclick=()=>{LSEL={src:'ex',tr:i};drawForm();$('trkMsg').textContent='P'+i+': '+t+', '+TRKM.get(i).s+tx(' сек',' Sek.')+(TESTONLY.has(i)&&!r?tx('. Не слушай заранее: она для воскресного теста.','. Net virdru lauschteren: se ass fir den Test vum Sonndeg.'):'.');};tg.appendChild(b);});box.appendChild(tg);
+  const lg2=el('div','cleg');[['l1',tx('меньше 50%','manner wéi 50%')],['l2','50–79%'],['l3',tx('80% и больше','80% a méi')],['hold',tx('для тестов','fir d\'Tester')]].forEach(([c,t])=>{const q=el('span'),i=el('i',c);q.append(i,document.createTextNode(t));lg2.appendChild(q);});
+  const tm=el('p','hint');tm.id='trkMsg';const al=el('a','alink',tx('Открыть записи на сайте Listening Exams ↗','Opnamen um Site Listening Exams opmaachen ↗'));al.href=LK.ex;al.target='_blank';al.rel='noopener';box.append(lg2,tm,al);
+
   /* record a result */
   const form=el('div','lform');box.append(el('div','label',tx('Записать результат','Resultat androen')),form);
   if(pre&&pre.src)LSEL={src:pre.src,tr:pre.tr||null};
@@ -5350,7 +5775,7 @@ function showListen(pre){
     const s1=el('label','',tx('Что слушал','Wat hues du gelauschtert')),se=el('select');['ex','slow','test','inll','rtl','pod'].forEach(v=>{const o=el('option','',N[v]);o.value=v;se.appendChild(o);});se.value=src;se.onchange=()=>{LSEL={src:se.value,tr:null};drawForm();};s1.appendChild(se);form.appendChild(s1);
     let n=0,title='';
     if(src==='ex'){const l2=el('label','',tx('Запись','Opnam')),s2=el('select');TRK.filter(t=>!TESTONLY.has(t[0])||(store.trk||{})[t[0]]).forEach(t=>{const o=el('option','','P'+t[0]+' · '+t[1]);o.value=t[0];s2.appendChild(o);});
-      if(!LSEL.tr){const x=dInfo(d);LSEL.tr=x.tr?x.tr[0]:TRAIN[0];}if(![...s2.options].some(o=>+o.value===LSEL.tr)){const t=TRKM.get(LSEL.tr),o=el('option','','P'+t.i+' · '+t.t);o.value=t.i;s2.appendChild(o);}s2.value=LSEL.tr;s2.onchange=()=>{LSEL.tr=+s2.value;drawForm();};l2.appendChild(s2);form.appendChild(l2);n=TRKM.get(LSEL.tr).n;title='P'+LSEL.tr;}
+      if(!LSEL.tr){const x=dInfo(d);LSEL.tr=x.tr?x.tr[0]:x.ex||TRAIN.find(i=>!(store.trk||{})[i])||TRAIN[0];}if(![...s2.options].some(o=>+o.value===LSEL.tr)){const t=TRKM.get(LSEL.tr),o=el('option','','P'+t.i+' · '+t.t);o.value=t.i;s2.appendChild(o);}s2.value=LSEL.tr;s2.onchange=()=>{LSEL.tr=+s2.value;drawForm();};l2.appendChild(s2);form.appendChild(l2);n=TRKM.get(LSEL.tr).n;title='P'+LSEL.tr;}
     else if(src==='test'){n=di.set.reduce((a,i)=>a+TRKM.get(i).n,0);title=di.set.map(i=>'P'+i).join(', ');form.appendChild(el('p','hint',title));}
     else if(src==='inll')n=16;
     const bx=el('div','nums'),pct=!n;(pct?[0,10,20,30,40,50,60,70,80,90,100]:Array.from({length:n+1},(_,i)=>i)).forEach(v=>{const b=el('button','',String(v)+(pct?'%':''));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{val=v;[...bx.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));sv.disabled=false;};bx.appendChild(b);});
@@ -5360,29 +5785,33 @@ function showListen(pre){
     const sv=el('button','btn primary',tx('Сохранить','Späicheren'));sv.disabled=true;sv.onclick=()=>{if(val==null)return;saveListen(src,{val,n,min,title:tin?tin.value.trim():title,di});};form.appendChild(sv);};
   drawForm();
 
-  /* recordings */
-  box.appendChild(el('div','label',tx('44 записи в формате экзамена','44 Opnamen am Examensformat')));
-  const T=store.trk||{},tg=el('div','trk');TRK.forEach(([i,t,n])=>{const r=T[i],pc=r&&r.l?r.l[0]/r.l[1]*100:null,b=el('button',(pc!=null?(pc>=80?'l3':pc>=50?'l2':'l1'):TESTONLY.has(i)&&!r?'hold':''));b.append(el('b','','P'+i),el('small','',pc!=null?r.l[0]+'/'+r.l[1]:r?tx('в тесте','am Test'):TESTONLY.has(i)?tx('тест','Test'):'·'));b.setAttribute('aria-label','P'+i+' '+t+(pc!=null?', '+r.l[0]+'/'+r.l[1]:''));
-    b.onclick=()=>{LSEL={src:'ex',tr:i};drawForm();$('trkMsg').textContent='P'+i+': '+t+', '+TRKM.get(i).s+tx(' сек',' Sek.')+(TESTONLY.has(i)&&!r?tx('. Не слушай заранее: она для воскресного теста.','. Net virdru lauschteren: se ass fir den Test vum Sonndeg.'):'.');};tg.appendChild(b);});box.appendChild(tg);
-  const lg2=el('div','cleg');[['l1',tx('меньше 50%','manner wéi 50%')],['l2','50–79%'],['l3',tx('80% и больше','80% a méi')],['hold',tx('для тестов','fir d\'Tester')]].forEach(([c,t])=>{const q=el('span'),i=el('i',c);q.append(i,document.createTextNode(t));lg2.appendChild(q);});
-  const tm=el('p','hint');tm.id='trkMsg';const al=el('a','alink',tx('Открыть записи на сайте Listening Exams ↗','Opnamen um Site Listening Exams opmaachen ↗'));al.href=LK.ex;al.target='_blank';al.rel='noopener';box.append(lg2,tm,al);
-
-  /* progress */
+  if(pre&&pre.src)form.scrollIntoView({block:'start'});else $('lisO').scrollTop=0;
+}
+function lisProgress(box,L,s,wk,t0){
+  const tests=L.filter(x=>x.bench&&x.qn),lt=tests[tests.length-1];
+  const mins=Math.round(L.filter(x=>x.t>=wk).reduce((a,x)=>a+(+x.min||0),0)+(store.log||[]).reduce((a,r)=>a+(r[0]<wk?0:/^аудио/.test(r[1])?.7:/^числа/.test(r[1])?.25:0),0));
+  const k=el('div','kpis');[[tx('Последний тест','Leschten Test'),lt?Math.round(lt.qok/lt.qn*100)+'%':'—'],[tx('Фраз на слух','Sätz no Gehéier'),s.built],[tx('Минут за 7 дней','Minutten a 7 Deeg'),mins]].forEach(([a,b])=>{const x=el('div','kpi');x.append(el('small','',a),el('b','',String(b)));k.appendChild(x);});box.appendChild(k);
   chartBlock(box,tx('Тесты на слух','Tester'),tests.map(x=>({v:x.qok/x.qn*100,g:x.goal,l:dShort(x.t),a:dShort(x.t)+': '+x.qok+' '+tx('из '+x.qn,vun(x.qn))+(x.goal?tx(', ориентир ',', Zil ')+x.goal+'%':'')})),tests.some(x=>x.goal)?tx('Черта показывает ориентир на эту неделю. Нажми на столбик, чтобы увидеть счёт.',"D'Linn weist d'Zil fir déi Woch. Tipp op eng Bar, fir d'Resultat ze gesinn."):tx('Один тест может случайно выйти хуже: смотри на направление, а не на точку.','Een Test kann zoufälleg méi schlecht sinn: kuck op d\'Richtung.'),true);
-  chartBlock(box,tx('RTL-термометр: сколько понял','RTL-Thermometer: wéi vill verstanen'),L.filter(x=>x.src==='rtl').map(x=>({v:x.u,l:dShort(x.t),a:dShort(x.t)+': '+x.u+'%'})),tx('На экзамене уровень B1, речь чёткая. RTL труднее, поэтому это термометр, а не цель.','Am Examen ass et B1, kloer geschwat. RTL ass méi schwéier: en Thermometer, net d\'Zil.'));
-  const by={};(store.log||[]).forEach(r=>{if(/^аудио/.test(r[1])&&r[0]>=t0-13*864e5){const q=isoDay(r[0]);(by[q]=by[q]||[0,0])[1]++;if(r[5])by[q][0]++;}});
-  chartBlock(box,tx('Диктант: верно с первого ответа, 14 дней','Diktat: richteg Äntwerten, 14 Deeg'),Object.keys(by).sort().map(q=>({v:by[q][0]/by[q][1]*100,l:dShort(q+'T12:00'),a:dShort(q+'T12:00')+': '+by[q][0]+'/'+by[q][1]})),tx('Держится около 80%? Значит, сложность подходящая.','Ëm 80%? Da passt de Schwieregkeetsgrad.'));
+  chartBlock(box,tx('Выпуски: верные ответы','Episoden: richteg Äntwerten'),L.filter(x=>x.src==='pot'&&x.qn).slice(-24).map(x=>({v:x.qok/x.qn*100,l:dShort(x.t),a:dShort(x.t)+', '+x.title+': '+x.qok+' '+tx('из '+x.qn,vun(x.qn))})),tx('Каждый столбик: один выпуск, 4 вопроса.','All Bar ass eng Episod mat 4 Froen.'));
+  const perDay=re=>{const by={};(store.log||[]).forEach(r=>{if(re.test(r[1])&&r[0]>=t0-13*864e5){const q=isoDay(r[0]);(by[q]=by[q]||[0,0])[1]++;if(r[5])by[q][0]++;}});return Object.keys(by).sort().map(q=>({v:by[q][0]/by[q][1]*100,l:dShort(q+'T12:00'),a:dShort(q+'T12:00')+': '+by[q][0]+'/'+by[q][1]}));};
+  chartBlock(box,tx('Диктант: верно с первого ответа, 14 дней','Diktat: richteg Äntwerten, 14 Deeg'),perDay(/^аудио/),tx('Держится около 80%? Значит, сложность подходящая.','Ëm 80%? Da passt de Schwieregkeetsgrad.'));
 
-  /* how-to */
-  const det=(t,items,ol)=>{const e=el('details','planhow');e.appendChild(el('summary','',t));const l=el(ol?'ol':'ul','lsteps');items.forEach(x=>{const li=el('li');if(Array.isArray(x)){li.append(x[0]+' ');x[1].forEach(([n,u],i)=>{if(i)li.append(' · ');const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';li.appendChild(a);});}else li.textContent=x;l.appendChild(li);});e.appendChild(l);box.appendChild(e);};
-  det(tx('Как работать с записью, 20–25 минут','Wéi schaffen ech mat enger Opnam, 20–25 Minutten'),[tx('Прочитай вопросы: они подсказывают, что ловить.',"Lies d'Froen: si weisen, wourop s de oppasse muss."),tx('Послушай 2 раза без текста и ответь. На экзамене каждую запись тоже включают дважды.','Lauschter zweemol ouni Text an äntwer. Am Examen héiers du all Opnam och zweemol.'),tx('Открой расшифровку («Transkript weisen») и найди фразу с ответом.',"Maach d'Transkript op („Transkript weisen“) a sich de Saz mat der Äntwert."),tx('Послушай с текстом, выпиши до 5 новых слов.','Lauschter mam Text a schreif héchstens 5 nei Wierder op.'),tx('Повтори 3 фразы вслух вместе с диктором.','Widderhuel 3 Sätz haart mat der Stëmm.'),tx('Послушай ещё раз без текста: теперь должно быть понятно почти всё.','Lauschter nach eng Kéier ouni Text: elo solls du bal alles verstoen.'),tx('На ступени 1 начинай с расшифровки, потом слушай.',"Op der Stuf 1 fänk mam Transkript un, da lauschter.")],true);
-  det(tx('Материалы с текстом','Material mat Text'),[tx('Диктант здесь: '+LODS.length+' фраз из словаря LOD, живые дикторы, текст и перевод.','Diktat hei: '+LODS.length+' Sätz aus dem LOD, richteg Stëmmen, Text an Iwwersetzung.'),[tx('44 записи по 34–110 секунд, 189 вопросов, расшифровка у каждой. Голос синтезированный:','44 Opname vu 34–110 Sekonnen, 189 Froen, all mat Transkript. Synthetesch Stëmm:'),[['Listening Exams',LK.ex]]],[tx('6 выпусков по 13–19 минут, полный текст на сайте, к первым двум есть список слов:',"6 Episode vun 13–19 Minutten, de ganzen Text um Site, bei deenen éischten zwou eng Lëscht mat Wierder:"),[['News in Slow',epUrl(0)],[tx('подкаст','Podcast'),LK.pod]]],[tx('Официальный пример экзамена, 28 минут, 16 вопросов, ответы:','Offiziellt Beispill, 28 Minutten, 16 Froen, Léisungen:'),[['INLL',LK.inll]]],[tx('Бесплатные курсы A1–B2 с видео и упражнениями:','Gratis Coursë vun A1 bis B2 mat Videoen an Übungen:'),[['LLO.lu',LK.llo]]],[tx('Живое радио, быстро и без текста. Только для термометра и коротких отрывков:','Richtege Radio, séier an ouni Text. Nëmme fir den Thermometer a kuerz Extraiten:'),[['RTL',LK.rtl],['100,7',LK.r100]]]]);
-  det(tx('Как получить текст любого подкаста','Wéi kréien ech den Text vun engem Podcast'),[tx('Возьми файл mp3 или m4a. Нет файла: включи подкаст на другом устройстве и запиши 1–2 минуты микрофоном.','Huel e Fichier mp3 oder m4a. Kee Fichier? Spill de Podcast op engem aneren Apparat an huel 1–2 Minutte mam Mikro op.'),[tx('LuxASR, сайт или приложение для iPhone: файл до 500 МБ или микрофон, на выходе текст или субтитры.','LuxASR, Site oder iPhone-App: Fichier bis 500 MB oder Mikro, eraus kënnt Text oder Ënnertitelen.'),[['LuxASR',LK.asr],[tx('приложение','App'),'https://apps.apple.com/lu/app/luxasr/id6746756505']]],[tx('Или Sproochmaschinn: скрепка для файла до 100 МБ, микрофон до 5 минут. В настройках включи «Normaliséieren», тогда текст будет в обычном написании.','Oder d\'Sproochmaschinn: Fichier bis 100 MB, Mikro bis 5 Minutten. An den Astellungen „Normaliséieren“ uschalten.'),[['sproochmaschinn.lu',LK.sm]]],tx('Программа ошибается примерно в одном слове из десяти. Странное слово проверь в LOD.','De Programm mécht ongeféier bei engem Wuert vun zéng e Feeler. Kuck komesch Wierder am LOD no.'),tx('Дальше работай с текстом, как с записью экзамена.','Da schaff mam Text, wéi mat enger Examensopnam.')],true);
+  chartBlock(box,tx('Числа: верно, 14 дней','Zuelen: richteg, 14 Deeg'),perDay(/^числа/),tx('Цель: 90%. Числа звучат в новостях, ценах и расписаниях.','Zil: 90%. Zuelen héiers du an Noriichten, bei Präisser an am Fuerplang.'));
+  chartBlock(box,tx('RTL-термометр: сколько понял','RTL-Thermometer: wéi vill verstanen'),L.filter(x=>x.src==='rtl').map(x=>({v:x.u,l:dShort(x.t),a:dShort(x.t)+': '+x.u+'%'})),tx('На экзамене уровень B1, речь чёткая. RTL труднее, поэтому это термометр, а не цель.','Am Examen ass et B1, kloer geschwat. RTL ass méi schwéier: en Thermometer, net d\'Zil.'));
   const hs=el('details','planhow');hs.appendChild(el('summary','',tx('История','Historique')));const hl=el('div','lhist');const NM=LSRC();
   if(!L.length)hl.appendChild(el('div','',tx('Записей пока нет.','Nach keng Entréeën.')));
   L.slice(-40).reverse().forEach(x=>{const r=el('div','hrow'),t=el('span');t.append(el('b','',dShort(x.t)+' · '+(NM[x.src]||x.src)+(x.title?' · '+x.title:'')),document.createTextNode(' · '+x.min+tx(' мин',' Min.')+(x.qn?' · '+x.qok+'/'+x.qn:'')+(x.u!=null?' · '+x.u+'%':'')));const del=el('button','iconbtn','×');del.setAttribute('aria-label',tx('Удалить запись','Entrée läschen'));del.onclick=()=>{if(!confirm(tx('Удалить эту запись?','Dës Entrée läschen?')))return;const i=lisLog().indexOf(x);if(i>=0)lisLog().splice(i,1);save();showListen();};r.append(t,del);hl.appendChild(r);});
   hs.appendChild(hl);box.appendChild(hs);
-  if(pre&&pre.src)form.scrollIntoView({block:'start'});else $('lisO').scrollTop=0;
+  $('lisO').scrollTop=0;
+}
+function lisHelp(box){
+  const det=(t,items,ol)=>{const e=el('details','planhow');e.appendChild(el('summary','',t));const l=el(ol?'ol':'ul','lsteps');items.forEach(x=>{const li=el('li');if(Array.isArray(x)){li.append(x[0]+' ');x[1].forEach(([n,u],i)=>{if(i)li.append(' · ');const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';li.appendChild(a);});}else li.textContent=x;l.appendChild(li);});e.appendChild(l);box.appendChild(e);};
+  const sl=el('div','lstage');sl.appendChild(el('b','',tx('Четыре ступени за 45 дней','Véier Stufen a 45 Deeg')));[1,2,3,4].forEach(i=>{const x=stageInfo(i);sl.append(el('small','gate',x.t+' · '+x.w),el('small','',x.x));});box.appendChild(sl);
+  box.appendChild(el('p','hint',tx('На экзамене: уровень B1, 35 минут, три записи (радионовость, бытовой разговор, беседа или доклад).','Am Examen: Niveau B1, 35 Minutten, dräi Opnamen (Radiosnoriicht, Gespréich aus dem Alldag, Austausch oder Presentatioun).')));
+  det(tx('Как работать с записью или выпуском, 20–25 минут','Wéi schaffen ech mat enger Opnam oder Episod, 20–25 Minutten'),[tx('Прочитай вопросы: они подсказывают, что ловить.',"Lies d'Froen: si weisen, wourop s de oppasse muss."),tx('Послушай 2 раза без текста и ответь. На экзамене каждую запись тоже включают дважды.','Lauschter zweemol ouni Text an äntwer. Am Examen héiers du all Opnam och zweemol.'),tx('Открой расшифровку («Transkript weisen») и найди фразу с ответом.',"Maach d'Transkript op („Transkript weisen“) a sich de Saz mat der Äntwert."),tx('Послушай с текстом, выпиши до 5 новых слов.','Lauschter mam Text a schreif héchstens 5 nei Wierder op.'),tx('Повтори 3 фразы вслух вместе с диктором.','Widderhuel 3 Sätz haart mat der Stëmm.'),tx('Послушай ещё раз без текста: теперь должно быть понятно почти всё.','Lauschter nach eng Kéier ouni Text: elo solls du bal alles verstoen.'),tx('На ступени 1 начинай с расшифровки, потом слушай.',"Op der Stuf 1 fänk mam Transkript un, da lauschter.")],true);
+  det(tx('Материалы с текстом','Material mat Text'),[[tx('Poterkëscht, подкаст INLL: живые голоса, уровни A1–B2, у большинства выпусков есть текст. 24 выпуска с вопросами уже в плане:','Poterkëscht, de Podcast vum INLL: richteg Stëmmen, Niveauen A1–B2, bei de meeschten Episoden ass den Text dobäi. 24 mat Froe sinn am Plang:'),[['Apple Podcasts',POTAPP]]],tx('Диктант здесь: '+LODS.length+' фраз из словаря LOD, живые дикторы, текст и перевод.','Diktat hei: '+LODS.length+' Sätz aus dem LOD, richteg Stëmmen, Text an Iwwersetzung.'),[tx('44 записи по 34–110 секунд, 189 вопросов, расшифровка у каждой. Голос синтезированный:','44 Opname vu 34–110 Sekonnen, 189 Froen, all mat Transkript. Synthetesch Stëmm:'),[['Listening Exams',LK.ex]]],[tx('Медленные новости: 6 выпусков по 13–19 минут, полный текст на сайте. Трудно, поэтому с третьей недели и только в максимуме:',"Lues Noriichten: 6 Episode vun 13–19 Minutten, de ganzen Text um Site. Schwéier, dofir eréischt vun der drëtter Woch un an nëmmen am Maximum:"),[['News in Slow',epUrl(0)],[tx('подкаст','Podcast'),LK.pod]]],[tx('Официальный пример экзамена, 28 минут, 16 вопросов, ответы:','Offiziellt Beispill, 28 Minutten, 16 Froen, Léisungen:'),[['INLL',LK.inll]]],[tx('Бесплатные курсы A1–B2 с видео и упражнениями:','Gratis Coursë vun A1 bis B2 mat Videoen an Übungen:'),[['LLO.lu',LK.llo]]],[tx('Живое радио, быстро и без текста. Только для термометра и коротких отрывков:','Richtege Radio, séier an ouni Text. Nëmme fir den Thermometer a kuerz Extraiten:'),[['RTL',LK.rtl],['100,7',LK.r100]]]]);
+  det(tx('Как получить текст любого подкаста','Wéi kréien ech den Text vun engem Podcast'),[tx('Возьми файл mp3 или m4a. Нет файла: включи подкаст на другом устройстве и запиши 1–2 минуты микрофоном.','Huel e Fichier mp3 oder m4a. Kee Fichier? Spill de Podcast op engem aneren Apparat an huel 1–2 Minutte mam Mikro op.'),[tx('LuxASR, сайт или приложение для iPhone: файл до 500 МБ или микрофон, на выходе текст или субтитры.','LuxASR, Site oder iPhone-App: Fichier bis 500 MB oder Mikro, eraus kënnt Text oder Ënnertitelen.'),[['LuxASR',LK.asr],[tx('приложение','App'),'https://apps.apple.com/lu/app/luxasr/id6746756505']]],[tx('Или Sproochmaschinn: скрепка для файла до 100 МБ, микрофон до 5 минут. В настройках включи «Normaliséieren», тогда текст будет в обычном написании.','Oder d\'Sproochmaschinn: Fichier bis 100 MB, Mikro bis 5 Minutten. An den Astellungen „Normaliséieren“ uschalten.'),[['sproochmaschinn.lu',LK.sm]]],tx('Программа ошибается примерно в одном слове из десяти. Странное слово проверь в LOD.','De Programm mécht ongeféier bei engem Wuert vun zéng e Feeler. Kuck komesch Wierder am LOD no.'),tx('Дальше работай с текстом, как с записью экзамена.','Da schaff mam Text, wéi mat enger Examensopnam.')],true);
+  $('lisO').scrollTop=0;
 }
 function saveListen(src,o){
   const r={t:Date.now(),src,title:o.title||'',min:o.min},N=LSRC();
@@ -5403,10 +5832,13 @@ function trackText(){
     return 'План: старт '+planStore().start+', сегодня день '+t+' из '+PLAN_DAYS+'\nУровни по дням (0 пропуск, 1 минимум, 2 норма, 3 максимум): '+lv.join(' ')+
       '\nТесты на слух: '+(L.filter(x=>x.bench).map(f).join('; ')||'нет')+'\nRTL-термометр: '+(L.filter(x=>x.src==='rtl').map(f).join('; ')||'нет')+
       '\nЗаписи экзамена (первый → последний результат): '+(Object.keys(T).filter(i=>T[i].l).map(i=>'P'+i+' '+T[i].f.join('/')+' → '+T[i].l.join('/')).join('; ')||'нет')+
-      '\nДиктант: начато '+s.seen+', собрал '+s.built+', написал '+s.wrote+' из '+LODS.length+(a?'; точность '+a.p+'% за последние '+a.n:'')+'\n';
+      '\nДиктант: начато '+s.seen+', собрал '+s.built+', написал '+s.wrote+' из '+LODS.length+(a?'; точность '+a.p+'% за последние '+a.n:'')+
+      '\nВыпуски INLL (первый → последний результат): '+(POT.filter(p=>potRes(p.id)).map(p=>{const x=potStore()[p.id];return p.t+' '+x.f.join('/')+(x.c>1?' → '+x.l.join('/'):'');}).join('; ')||'нет')+
+      '\nЧисла на слух: '+(numAcc(60)?numAcc(60).p+'% за последние '+numAcc(60).n+'; трудные: '+(Object.keys(numStore()).filter(n=>numStore()[n].w>0).join(', ')||'нет'):'нет')+'\n';
   }catch(e){return '';}
 }
 try{planProgress();}catch(e){}
+
 
 /* ================= UI LANGUAGE: Russian or Luxembourgish ================= */
 /* The interface is written in Russian; in Luxembourgish mode known UI strings are swapped as they appear.
