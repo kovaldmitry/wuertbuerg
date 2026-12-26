@@ -7,14 +7,6 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   // sound is streamed by the browser itself: Safari asks for byte ranges, which this cache cannot answer
   if(e.request.destination==='audio'||/(^|\.)lod\.lu$/.test(new URL(e.request.url).hostname))return;
-  // sound is streamed by the browser itself: Safari asks for byte ranges, which this cache cannot answer
-  if(e.request.destination==='audio'||/(^|\.)lod\.lu$/.test(new URL(e.request.url).hostname))return;
-  // sound is streamed by the browser itself: Safari asks for byte ranges, which this cache cannot answer
-  if(e.request.destination==='audio'||/(^|\.)lod\.lu$/.test(new URL(e.request.url).hostname))return;
-  // sound is streamed by the browser itself: Safari asks for byte ranges, which this cache cannot answer
-  if(e.request.destination==='audio'||/(^|\.)lod\.lu$/.test(new URL(e.request.url).hostname))return;
-  // sound is streamed by the browser itself: Safari asks for byte ranges, which this cache cannot answer
-  if(e.request.destination==='audio'||/(^|\.)lod\.lu$/.test(new URL(e.request.url).hostname))return;
   // the page itself: network first so updates arrive, cache when offline
   if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('index.html',c));return r;}).catch(()=>caches.match('index.html')));return;}
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(r=>{
