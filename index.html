@@ -5902,8 +5902,11 @@ function epList(box){
 
 /* ================= PHRASES FROM THE EPISODES: a real voice, one word missing, four words that sound alike ================= */
 const sA=new Audio();sA.preload='auto';try{sA.preservesPitch=true;sA.webkitPreservesPitch=true;}catch(e){}
-let sU='',sTok=0;
-sA.addEventListener('error',()=>{sU='';const m=$('dErr');if(m)m.hidden=false;});
+let sU='',sTok=0,sOpen=false;
+/* an iPhone lets a sound start by itself only after a tap has started it once: a short silence does that */
+const SILENCE='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function unlockSeg(){if(sOpen||sU)return;sOpen=true;sA.src=SILENCE;const r=sA.play();if(r&&r.catch)r.catch(()=>{});}
+sA.addEventListener('error',()=>{if(!sU)return;sU='';const m=$('dErr');if(m)m.hidden=false;});
 sA.addEventListener('playing',()=>{const m=$('dErr');if(m)m.hidden=true;});
 /* plays exactly one phrase out of the long recording */
 function segPlay(u,slow){
@@ -5911,14 +5914,17 @@ function segPlay(u,slow){
   sA.defaultPlaybackRate=sA.playbackRate=slow?.7:1;const go=()=>{if(sTok===my)try{sA.currentTime=from;}catch(e){}};
   if(sA.readyState>0)go();else sA.addEventListener('loadedmetadata',go,{once:true});
   const r=sA.play();if(r&&r.catch)r.catch(()=>{});
-  const iv=setInterval(()=>{if(sTok!==my)return clearInterval(iv);if(sA.currentTime>=to){clearInterval(iv);sA.pause();}},40);
+  /* the end counts only once the voice is inside the phrase; a jump that the phone ignored is asked for again */
+  let inside=false,k=0;const iv=setInterval(()=>{if(sTok!==my)return clearInterval(iv);const t=sA.currentTime;
+    if(!inside){if(sA.readyState>0&&!sA.seeking){if(t>=from-.6&&t<=to)inside=true;else if(++k%6===0)go();}return;}
+    if(t>=to){clearInterval(iv);sA.pause();}},40);
 }
 function stopSeg(){sTok++;try{sA.pause();}catch(e){}}
 const flatN=w=>flat(w).replace(/n$/,''); // maachen and maache are one word
 let LEXW=null;const lexw=()=>LEXW||(LEXW=new Set([...DTOK,...ALLW.flatMap(x=>bwords(x.w)),...POT.flatMap(p=>p.w.flatMap(x=>bwords(x[0])))].map(x=>x.toLowerCase()))); // words that are surely not names
-function soundAlikes(w,pool,n){
+function soundAlikes(w,pool,n,gap){
   const f=flat(w),cap=/^[A-ZÀ-Ý]/.test(w),c=[],out=[];
-  pool.forEach(x=>{if(/^[A-ZÀ-Ý]/.test(x)!==cap)return;const g=flat(x);if(g.length<3||flatN(x)===flatN(w)||Math.abs(g.length-f.length)>2)return;c.push([lev(g,f)/Math.max(g.length,f.length)*4+(g[0]===f[0]?0:.9)-(g.slice(-2)===f.slice(-2)?.4:0)+Math.random()*.5,x]);});
+  pool.forEach(x=>{if(/^[A-ZÀ-Ý]/.test(x)!==cap)return;const g=flat(x);if(g.length<3||flatN(x)===flatN(w)||Math.abs(g.length-f.length)>(gap||2))return;c.push([lev(g,f)/Math.max(g.length,f.length)*4+(g[0]===f[0]?0:.9)-(g.slice(-2)===f.slice(-2)?.4:0)+Math.random()*.5,x]);});
   c.sort((a,b)=>a[0]-b[0]).forEach(([,x])=>{if(out.length<n&&!out.some(y=>flatN(y)===flatN(x)))out.push(x);});return out;
 }
 /* tasks from one episode; the missing word is never the first one, and names are left alone */
@@ -5930,9 +5936,12 @@ async function epTasks(p,n){
     const g=tk.map((x,k)=>{const m=x.match(/^([„“"(]*(?:[dzs]['’])?)([A-Za-zÀ-ÿ-]+)(.*)$/);return m?{k,pre:m[1],w:m[2],post:m[3]}:null;}).filter(x=>x&&x.k>0&&x.w.length>=4&&!STOP.has(x.w.toLowerCase())&&!names.has(x.w.toLowerCase())&&!(/^[A-ZÀ-Ý]/.test(x.w)&&!L.has(x.w.toLowerCase())));
     if(g.length)c.push({p,i,s:u.s,who:u.who,a:u.a,d:u.d,g});});
   const fresh=c.filter(x=>!done.has(x.i));if(fresh.length<n)D[p.id]=[];
-  return shuffle(fresh.length>=n?fresh:c).slice(0,n).map(u=>{const half=u.g.filter(x=>x.k>=u.s.split(/\s+/).length/2),g=rnd(half.length?half:u.g);return {m:'pick',u:{...u,g,opts:shuffle([g.w,...soundAlikes(g.w,pool,3)])}};});
+  return shuffle(fresh.length>=n?fresh:c).slice(0,n).map(u=>{const half=u.g.filter(x=>x.k>=u.s.split(/\s+/).length/2),ord=[...shuffle(half),...shuffle(u.g)];
+    let g=null,o=[];for(g of ord){o=soundAlikes(g.w,pool,3);if(o.length===3)break;}if(o.length<3)o=soundAlikes(g.w,pool,3,20);
+    return {m:'pick',u:{...u,g,opts:shuffle([g.w,...o])}};});
 }
 function startPhrases(p){
+  unlockSeg();
   const back=PP&&PP.back||(()=>showListen());hideAll();DQ={q:[],i:0,ok:0,bad:[],c:null,n:6,ep:p,back,again:()=>showEp(p,back)};const my=DQ;
   $('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Фразы из выпуска','Sätz aus der Episod');$('tqTitleLb').textContent=p.t;$('tqProg').style.width='0';$('tqCount').textContent='';
   const b=$('tqBody');b.innerHTML='';b.appendChild(el('p','hint',tx('Загружаю текст…','Den Text gëtt gelueden…')));
@@ -6058,7 +6067,7 @@ function startDict(th){
   shuffle(fresh.slice(0,n*2)).slice(0,n).forEach((p,i)=>q.splice(Math.min(q.length,i*2),0,{p,m:'mean'}));
   due.slice(6).forEach(p=>q.push({p,m:dMode(b(p))}));
   if(q.length<DROUND)shuffle(all.filter(p=>!q.some(x=>x.p===p)&&b(p)>=2)).slice(0,DROUND-q.length).forEach(p=>q.push({p,m:'gap'}));
-  hideAll();DQ={q,i:0,ok:0,bad:[],c:null};
+  hideAll();unlockSeg();DQ={q,i:0,ok:0,bad:[],c:null};
   $('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Задания на слух','Übunge fir d\'Ouer');$('tqTitleLb').textContent=DTH==null?dToday():tx(LTH[DTH][0],LTH[DTH][1]);
   dictNext();
   const my=DQ;if(DTH==null)dayPhrases(4).then(l=>{if(DQ===my)l.forEach((t,k)=>DQ.q.splice(Math.min(DQ.q.length,1+k*2),0,t));}).catch(()=>{});
