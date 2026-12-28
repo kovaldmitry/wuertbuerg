@@ -5924,7 +5924,7 @@ function soundAlikes(w,pool,n){
 /* tasks from one episode; the missing word is never the first one, and names are left alone */
 async function epTasks(p,n){
   const U=epPhrases(p,notesLines(await potNotes(p)).l),sync=U.some(u=>u.a!=null),names=new Set(U.flatMap(u=>u.who.split(/\s+/)).map(x=>x.toLowerCase()));
-  const L=lexw(),pool=[...new Set([...DTOK,...U.flatMap(u=>bwords(u.s))])].filter(w=>/^[A-Za-zÀ-ÿ'’-]{3,}$/.test(w)&&!names.has(w.toLowerCase()));
+  const L=lexw(),pool=[...new Set([...DTOK,...U.flatMap(u=>bwords(u.s))].map(w=>w.replace(/^[dzs]['’]/i,'')))].filter(w=>/^[A-Za-zÀ-ÿ-]{3,}$/.test(w)&&!names.has(w.toLowerCase()));
   const D=store.phr||(store.phr={}),done=new Set(D[p.id]||[]),c=[];
   U.forEach((u,i)=>{if(sync&&(u.a==null||u.d>8||u.d<.7))return;const tk=u.s.split(/\s+/);if(tk.length<4||tk.length>16)return;
     const g=tk.map((x,k)=>{const m=x.match(/^([„“"(]*(?:[dzs]['’])?)([A-Za-zÀ-ÿ-]+)(.*)$/);return m?{k,pre:m[1],w:m[2],post:m[3]}:null;}).filter(x=>x&&x.k>0&&x.w.length>=4&&!STOP.has(x.w.toLowerCase())&&!names.has(x.w.toLowerCase())&&!(/^[A-ZÀ-Ý]/.test(x.w)&&!L.has(x.w.toLowerCase())));
