@@ -4641,7 +4641,7 @@ const ruSec=n=>n+' секунд'+(n%10===1&&n%100!==11?'а':n%10>1&&n%10<5&&(n%1
 const isoDay=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 function planStore(){if(!store.plan||!store.plan.start){store.plan={start:isoDay(Date.now()),done:{},ear:1,my:1,lw:1};save();}return store.plan;}
 /* from the day of this update on there are 36 tasks for the ear a day; earlier days keep the list they were done with */
-function planUpgrade(){const p=planStore();if(!p.my){p.my=PLAN_DAYS+1;try{const t=planToday(),L=dayCalc(t).L;p.my=t+(L>=2?1:0);save();}catch(e){delete p.my;throw e;}}if(!p.lw){p.lw=planToday()+1;save();}if(p.ear)return;p.ear=planToday();if((dayStat().dict||0)<36){delete p.done[p.ear+':dict1'];delete p.done[p.ear+':dict2'];}save();}
+function planUpgrade(){const p=planStore();if(!p.my){p.my=PLAN_DAYS+1;try{const t=planToday(),L=dayCalc(t).L;p.my=t+(L>=2?1:0);save();}catch(e){delete p.my;throw e;}}if(!p.lw){p.lw=PLAN_DAYS+1;try{const t=planToday();p.lw=t+(new Date().getHours()>=17||dayCalc(t).L>=1?1:0);save();}catch(e){delete p.lw;throw e;}}if(p.ear)return;p.ear=planToday();if((dayStat().dict||0)<36){delete p.done[p.ear+':dict1'];delete p.done[p.ear+':dict2'];}save();}
 function planToday(){const p=planStore(),a=new Date(p.start+'T00:00'),b=new Date(isoDay(Date.now())+'T00:00');return Math.min(PLAN_DAYS,Math.max(1,Math.round((b-a)/864e5)+1));}
 const findT=(arr,id)=>arr.find(t=>t.id===id);
 const dDate=d=>{const x=new Date(planStore().start+'T12:00');x.setDate(x.getDate()+d-1);return x;};
@@ -8935,7 +8935,7 @@ wo|w|y4-1ZMCPORNLbRSh_-plmg|Meng Eltere wunne scho laang getrennt|Мои род�
 18e|d|tJuYiCLgNm3oghhLFlha_g|Ech hunn haut Gebuertsdag|У меня сегодня день рождения.
 11s|o|5hWVsHXxo2Qm637Ub3gdxw|Dat do ass näischt Neies|В этом нет ничего нового.
 v6|o|4ap1Lvg9zO5oSgNTceBLlQ|Ech drénke mäi Kaffi net gär am Stoen|Я не люблю пить кофе стоя.
-ut|a|97gh07HOZrJ_ZkDSWsGExw|De Patron soll seng Leit anstänneg bezuelen|Начальник должен достойно платить своим людям.
+ut|o|97gh07HOZrJ_ZkDSWsGExw|De Patron soll seng Leit anstänneg bezuelen|Начальник должен достойно платить своим людям.
 51|f|Osp998bCJPVWqclzd-z6kQ|Hie war vu Klengem u mäi beschte Frënd|Он с детства был моим лучшим другом.
 rq|o|hbuLdPnxDMP13cGHjZD1vQ|De Papp huet de Bouf mat der Hand geholl|Папа взял мальчика за руку.
 wk|o|ZvypieYkd4mV64ef1M_HUQ|Ech wéilt, et wier scho Vakanz!|Скорее бы уже каникулы!
@@ -8986,7 +8986,7 @@ yc|f|IqLEgVN_9CTRHNqlU3-y3w|An dëser Famill sinn se all al ginn|В этой с�
 26|f|32uR2QIcPVCt6zps7m-8mQ|Du bass ewéi e Brudder fir mech|Ты мне как брат.
 bx|d|mkmByLW1QcozGLmhZfbHAA|Gudden Owend, wéi geet et Iech?|Добрый вечер, как у вас дела?
 cm|t|3I8Z2RVu4pYdpLYa83TC8A|Et gëtt vill schéi Plaze laanscht d'Musel|Вдоль Мозеля много красивых мест.
-12k|g|wRzq4el1hniqQzj4xwlTPA|Wat hues du schéin Zänn!|Какие у тебя красивые зубы!
+12k|f|wRzq4el1hniqQzj4xwlTPA|Wat hues du schéin Zänn!|Какие у тебя красивые зубы!
 27|s|WLkfGJ5oyDO3p6paahp3pw|Dat Buch huet bal 500 Säiten|В этой книге почти 500 страниц.
 3q|f|rA6_PE4jWoJePtQJVy85xQ|Hie wunnt nach bei sengen Elteren|Он всё ещё живёт у родителей.
 g3|t|p--KdHZcUBlj-s8dECU_sw|D'Strooss ass wéinst Aarbechte gespaart|Улица закрыта из-за работ.
@@ -9003,7 +9003,7 @@ p9|o|RVRnf8dR3Zq93yOqtmnI1A|Bleif, wéi s de bass!|Оставайся таким
 5g|t|kS41eyZk7B127s_Sb9aF7Q|Zu Lëtzebuerg gëtt et iwwer honnert Gemengen|В Люксембурге больше ста коммун.
 6n|v|8j5rdmqJRE9XXUs8gAk5Sg|D'Hënn hunn déi ganz Nuecht gebillt|Собаки лаяли всю ночь.
 wj|o|cZI-tgj0gs3Hqu_X2WgwHw|Weis emol, wat s de kanns!|Покажи-ка, что ты умеешь!
-uq|a|xhZF_rpXaSaESH4dEhRXYA|Fir dëse Poste gëtt en Akadeemiker gesicht|На эту должность ищут человека с высшим образованием.
+uq|o|xhZF_rpXaSaESH4dEhRXYA|Fir dëse Poste gëtt en Akadeemiker gesicht|На эту должность ищут человека с высшим образованием.
 113|o|6mDhxzAy46C3YyNEQN9BJg|Meng Schong si mer ze kleng|Мои туфли мне малы.
 sl|z|x6-fAnhBfg0vLgb3a0Relg|Du kanns méi séier lafen ewéi ech|Ты умеешь бегать быстрее меня.
 pv|i|jvFXLjqXFiEdWgCqTR7KXw|Ech drénke just e Glas Waasser|Я пью только стакан воды.
@@ -9203,7 +9203,7 @@ h6|d|3r6GaiYql-S3FgfxezIXSQ|Mir hunn eis vun Ufank u geduuzt|Мы с самог�
 25|i|ZidcPQXjGah9l94OzrOOoQ|Ech hunn dat schwaarzt Brout am léifsten|Больше всего я люблю чёрный хлеб.
 dd|s|yfJC2KZFYOeIjmQCnKq2FA|D'Journalistin huet eng eege Sendung um Radio|У журналистки своя передача на радио.
 in|i|uq4xBgpRyGjmKftpN2D-Iw|Mir haten alle béid eng Zopp als Entrée|Мы оба взяли на закуску суп.
-10v|a|EDFyJwTXKbdbNLvHZq1PIg|Ech hunn e ganz interessante Beruff|У меня очень интересная профессия.
+10v|o|EDFyJwTXKbdbNLvHZq1PIg|Ech hunn e ganz interessante Beruff|У меня очень интересная профессия.
 8a|z|QDVcDf5OtIVuim1vm0fP2g|Nom Kino si mer een huele gaangen|После кино мы пошли пропустить по стаканчику.
 102|f|Pf16SjbiArFF1EBgtzvDcQ|D'Gebuertsdagskand war frou iwwer de Kaddo|Именинник обрадовался подарку.
 v3|o|pkSmHlcjiuSCnKIc-MZzNw|D'Gesetz gouf vun der Majoritéit gestëmmt|За закон проголосовало большинство.
@@ -9626,7 +9626,7 @@ yh|v|dd9Czhub79QtWs3UmI90Ew|Et ass bedeckt, géi net ouni Prabbeli eraus!|Пас
 ao|a|gmRRZ7kblnXSNeDNGX_qlQ|An der Mëttespaus iessen ech dacks nëmmen e Bréitchen|В обеденный перерыв я часто съедаю только булочку.
 o3|a|7iAL3Akyh_Kt8FmVqq2KPA|D'Gemeng huet dem Bierger deen néidege Certificat ausgestallt|Коммуна выдала гражданину нужную справку.
 1fc|f|JrkqQQPI6Ghqjbsm11iE0A|Mat senger arroganter Binnett war dee Kärel mer vun Ufank un onsympathesch|Из-за надменного лица этот тип сразу был мне несимпатичен.
-1fg|w|bW_H7lSdWtNMr7XbqFSsbA|Eis Frënn wunnen an engem schicke Quartier|Наши друзья живут в шикарном районе.
+1fg|k|bW_H7lSdWtNMr7XbqFSsbA|Eis Frënn wunnen an engem schicke Quartier|Наши друзья живут в шикарном районе.
 1g3|a|1wJwWyaNh3rFZ2n36vzCyA|Bei engem Feier an der Fabrick gouf eng Aarbechterin blesséiert|При пожаре на фабрике пострадала работница.
 1gb|z|jbceHTWN2UKlE7lkhylYlQ|Um Fest huet en Orchester fir Animatioun gesuergt|На празднике веселье обеспечивал оркестр.
 1gh|a|_XxcupNV0ulhp8_dFpkL-w|Meng Mamm huet eng Architektin engagéiert, fir den Ëmbau vun hirem Haus ze plangen|Моя мама наняла архитектора, чтобы спланировать перестройку своего дома.
@@ -9733,7 +9733,7 @@ e|k|hXHSFJnuJZ635eVKyzbKBQ|Ech hat meng Akafslëscht doheem leie gelooss, hoffen
 st|o|ClKH562yMrjZ5ALum44PwQ|Kanns de mer d'Buch bis muer loossen?|Можешь оставить мне книгу до завтра?
 ri|o|I8p99rc8WhmRKi3NQWfC7A|Hält wannechgelift ee mer d'Leeder?|Подержит мне кто-нибудь лестницу, пожалуйста?
 rb|o|HKF0Mmh9ssWeP21r5iK_FA|Hat kee vun iech dee Problem gesinn?|Никто из вас не заметил этой проблемы?
-11p|t|8GO_v4kHFSNwL_72tjRGHA|Fuer déi nächst Strooss lénks eran!|На следующей улице сверни налево!
+11p|d|8GO_v4kHFSNwL_72tjRGHA|Fuer déi nächst Strooss lénks eran!|На следующей улице сверни налево!
 us|s|uHJ5wqrPpfQlNLejoIyXCg|So deng Iddi haart, se ass gutt!|Скажи свою идею вслух, она хорошая!
 28e|o|ogN_nJic8Yw_7uS_T1_A-A|All Mënsch ka sech emol ieren|Каждый может ошибиться.
 288|v|dGZqh8TYp9hJhNEPWxVmxQ|Dëse Wanter ass de Buedem dacks gefruer|Этой зимой земля часто промерзала.
@@ -9742,7 +9742,7 @@ qp|v|lv1FMHCvKNR2pe6rWqztnw|Hënt ass Schnéi gefall|Этой ночью вып�
 s2|f|BLGyp73Z56kBmUS-lBt90A|Mir kennen eis zënter e puer Joer|Мы знакомы уже несколько лет.
 17n|o|c18yzYKxb45DLz5dfd0_Mg|Wéini bass de erëm?|Когда ты вернёшься?
 13i|o|R7d5l6z51VFV2MJJiq2JHg|Verschidde Leit sinn ze spéit komm|Некоторые пришли слишком поздно.
-uo|a|OU46xMGqXmrARETUXfaILQ|Soll ech däin Numm mat op d'Lëscht setzen?|Внести и твоё имя в список?
+uo|o|OU46xMGqXmrARETUXfaILQ|Soll ech däin Numm mat op d'Lëscht setzen?|Внести и твоё имя в список?
 17z|d|rwX_8o44FlbIQzmHMPjB5g|D'Leit soen, fréier wier alles besser gewiescht|Люди говорят, что раньше всё было лучше.
 1co|d|ED4elOqVA4ZTbjcilnH_9w|Et soll een sech dräimol den Dag d'Zänn wäschen|Зубы надо чистить три раза в день.
 dj|v|FCcVhwCBgdRZ2pm8xomlcA|Wou geet d'Rees hin?|Куда направляетесь?
@@ -9750,9 +9750,9 @@ r7|o|9hymRdqjobWAB87-YZNjIA|Dat ass e Film, deen dir bestëmmt gefält|Этот 
 tq|o|rLDse8_t0Sv3vN3sbjlaHw|Dee Stopp passt perfekt op dës Fläsch!|Эта пробка идеально подходит к бутылке!
 15h|o|JzAmSpki9RLLzCZk10a1LQ|Mäi klenge Brudder ass scho bal esou grouss ewéi ech|Мой младший брат уже почти такой же высокий, как я.
 z3|o|Xrtr0lfIBjrJKCV5lq_rBA|D'Schoul ass direkt niewent der Kierch|Школа прямо рядом с церковью.
-1a2|v|BwE2BRFT6u8xzIi9qRqAgw|Wat huet dat hënt nees gereent!|Какой же сегодня ночью опять был дождь!
-up|g|Ivh3Nw8GieT3ULvy5rk9eA|Et sëtzen nach zwou Persounen am Wartesall|В зале ожидания сидят ещё два человека.
-v2|s|_sCO88IJYE3hjXeTiYqS4Q|Déi Fro gëtt dacks gestallt|Этот вопрос часто задают.
+1a2|o|BwE2BRFT6u8xzIi9qRqAgw|Wat huet dat hënt nees gereent!|Какой же сегодня ночью опять был дождь!
+up|w|Ivh3Nw8GieT3ULvy5rk9eA|Et sëtzen nach zwou Persounen am Wartesall|В зале ожидания сидят ещё два человека.
+v2|o|_sCO88IJYE3hjXeTiYqS4Q|Déi Fro gëtt dacks gestallt|Этот вопрос часто задают.
 so|w|l8UXKFtX2nMSUmW9n-vnuA|Mir mussen am Buedzëmmer nei Plättercher leeën|Нам надо положить в ванной новую плитку.
 1a6|o|xTqPjEL2AdNMBitG35mDUA|Dat ass ni wouer!|Этого не может быть!
 dp|s|Op37IJ5XsJtfAVAJaUte6Q|D'Kanner maachen eng Rei am Schoulhaff|Дети строятся в ряд на школьном дворе.
@@ -9762,7 +9762,7 @@ vx|f|YDsCxW95Vm9Ap2zoYZvn-Q|Ech hu meng Eltere fréi verluer|Я рано пот�
 i7|s|oPyHvAqMrQ__nRoiGUUhFQ|Setz e Bindestréch tëschent déi zwee Wierder|Поставь между этими словами дефис.
 d4|v|38WSlTf8AZ7plnLKOfSOBQ|Wat sinn Är Projete fir déi nächst Vakanz?|Какие у вас планы на следующий отпуск?
 11f|d|G59hd2T7YLgCQYy-n6gBRQ|Eis Büroe sinn um leschte Stack|Наши офисы на последнем этаже.
-12s|t|g-TryoHpksbEqgyV-fFDGw|De Camion war schwéier gelueden|Грузовик был тяжело нагружен.
+12s|o|g-TryoHpksbEqgyV-fFDGw|De Camion war schwéier gelueden|Грузовик был тяжело нагружен.
 ag|g|MyoYmaB1l3gM3SPgvUz-Vg|Proppert Drénkwaasser ass fir de Mënsch liewensnoutwendeg|Чистая питьевая вода жизненно необходима человеку.
 60|g|Pt9UFSik35Lns9jv0EFCkg|Mäi Papp schreift mat der lénkser Hand|Мой папа пишет левой рукой.
 1vd|w|5ZXIHXfGsulYGE2oRPpTJw|Deng Planz huet net genuch Buedem|Твоему растению не хватает земли.
@@ -9774,12 +9774,12 @@ i2|k|DGmOPk22QcsR269yRx9qPA|Esou en Apparat kascht net d'Welt|Такой при�
 zb|d|BBV_PozTvFc0dTNK--bkTQ|Mir hunn den éischten Dënschdeg am Mount Versammlung|В первый вторник месяца у нас собрание.
 20b|f|wxO85KKh8-xWELOrE7czWA|Ech muss mer dee Kärel emol plécken!|Надо мне как-нибудь разобраться с этим типом!
 22p|k|LAxGE3Tfz_jSNW6AwX1Wig|Un dengem Paltong hänkt nach de Präis!|На твоём пальто ещё висит ценник!
-1b4|i|imWv1mZ4rFZMvRhXWAaXig|Dëse Marmerkuch hunn ech selwer gebak|Этот мраморный кекс я испёк сам.
+1b4|o|imWv1mZ4rFZMvRhXWAaXig|Dëse Marmerkuch hunn ech selwer gebak|Этот мраморный кекс я испёк сам.
 25j|s|l6BuyJpcO_JuMSsRs5Ooxg|Ech verstinn de Sënn vun deem Text net|Я не понимаю смысла этого текста.
 10p|w|npXCGKohgMJ_5ZsvZ3t8wg|Wat ass dat en héicht Haus!|Какой же это высокий дом!
-14r|t|xg6Zt_XwmOxAQTooWFDNPw|Deen Auto huet e staarke Motor|У этой машины мощный мотор.
+14r|o|xg6Zt_XwmOxAQTooWFDNPw|Deen Auto huet e staarke Motor|У этой машины мощный мотор.
 3o|z|CQJZ4qPWjOD1vQIcgLgArw|Op eiser Rees hu mer eng ganz Ekipp Lëtzebuerger begéint|В поездке мы встретили целую компанию люксембуржцев.
-12m|s|ufavyFLFPTtVMMLtLAz-Yg|Ech war ëmmer schlecht am Kapprechnen|Я всегда плохо считал в уме.
+12m|o|ufavyFLFPTtVMMLtLAz-Yg|Ech war ëmmer schlecht am Kapprechnen|Я всегда плохо считал в уме.
 rc|z|kEgW_6RPLtDVdwsJ2Q7Xqw|Ech hunn nach ni den éischte Präis gewonnen|Я ещё никогда не выигрывал первый приз.
 w4|s|XTOJtx4RwY4WDP22jrHgcA|Ech versti keen Englesch|Я не понимаю по-английски.
 1dm|t|nJlG0HoCZVlHbacWGLzbzg|Vir op der Enveloppe steet d'Adress|Спереди на конверте стоит адрес.
@@ -9789,7 +9789,7 @@ nc|t|JZifsxPz22vOOXHQXIfwcA|Nom Stuerm louch e Bam um Wee|После бури н
 132|d|b56FyXGsBIdMAKD7ZobrUQ|Eise Béifchen huet eréischt spéit geléiert goen|Наш малыш поздно научился ходить.
 a5|a|X61IAJRD3VYh-zr6AsSptQ|Freides no der Aarbecht geet d'Cheffin alt emol mat hire Mataarbechter een huelen|По пятницам после работы начальница иногда идёт с сотрудниками пропустить по стаканчику.
 qb|s|jIWllZxn9FPXcTxv7GEbwQ|Erklär eis dat emol an aller Rou!|Объясни нам это спокойно!
-tw|g|E9L4JQioCLVjz51sxJIsvQ|Probéier emol en anert Medikament!|Попробуй-ка другое лекарство!
+tw|o|E9L4JQioCLVjz51sxJIsvQ|Probéier emol en anert Medikament!|Попробуй-ка другое лекарство!
 13w|o|Uv7td6GF1FepE1PUKZdwsw|Ech wier eragaangen, mee d'Dier war zou|Я бы зашёл, но дверь была закрыта.
 f8|o|xXPYSHfsIA6C7qYaFFie1Q|Versetz dech emol a meng Situatioun!|Поставь себя на моё место!
 er|k|20SFC0d-UDHfSwZa_t1DrA|Meng nei Schong drécken|Мои новые туфли жмут.
@@ -9802,7 +9802,7 @@ pn|o|xFfodnE_HTdThrK4Tm2FZA|Ech ka vu Middegkeet net méi kloer denken|Я так
 ks|k|LGsNfvIKXj5Ov-8wQWykOg|D'Geschäfter maachen haut schonn ëm fënnef Auer zou|Магазины сегодня закрываются уже в пять.
 to|a|L-UvrtTEqOXPejUTbGD47w|Dir musst Äre Betrib besser organiséieren!|Вам надо лучше организовать своё предприятие!
 u0|d|5gK2JWXE8OjQufDz-1CkyA|Wie vun iech Kanner ka gutt rechnen?|Кто из вас, дети, хорошо считает?
-pg|w|ek0HpY-d8-CwzvPZlfrjVw|D'Kanner hu beim Spillen eng Vas gebrach|Дети во время игры разбили вазу.
+pg|o|ek0HpY-d8-CwzvPZlfrjVw|D'Kanner hu beim Spillen eng Vas gebrach|Дети во время игры разбили вазу.
 100|o|jAE4q8f6i3zgyb8pSSFy6w|Déi Koppel ass frësch bestuet|Эта пара недавно поженилась.
 142|o|cQ6BqnW3LzioORfAS7NfgA|Déi Ausso kënnt mir bekannt vir|Это высказывание кажется мне знакомым.
 1wy|z|gV40n8uQOuP-wPijS6hrlQ|Chrëschtdag an Ouschtere si grouss Fester|Рождество и Пасха большие праздники.
@@ -9810,7 +9810,7 @@ pg|w|ek0HpY-d8-CwzvPZlfrjVw|D'Kanner hu beim Spillen eng Vas gebrach|Дети в
 4g|w|onRIA-279lvCxGd2jr_gpQ|Haut ginn d'Fënstere gewäsch|Сегодня моют окна.
 1wx|z|YXYwAQ98zAlLiEPZNz7maQ|Fir den neie Fändel anzeweien, huet d'Harmonie eng Feier organiséiert|Чтобы освятить новое знамя, оркестр устроил праздник.
 23|k|0hWg-rBCITigz4v1l5RgNg|Stiech däin Hiem an d'Box!|Заправь рубашку в брюки!
-pt|f|jY7xz8HBYGHwf8mhr9m10w|De Papp dréckt d'Kand fest un sech|Папа крепко прижимает ребёнка к себе.
+pt|o|jY7xz8HBYGHwf8mhr9m10w|De Papp dréckt d'Kand fest un sech|Папа крепко прижимает ребёнка к себе.
 ss|o|CerObM22sGmvwiqIKRzKaA|Hei lieft et sech gutt!|Здесь хорошо живётся!
 20r|w|amVbADDJ3tLP1eK-KtWwWA|Eis Noperen hunn eng Mauer ëm hire Virgäertche gebaut|Наши соседи построили вокруг палисадника стену.
 jm|g|zfmkKHRqA4HuelI3jsSyEA|Vill Leit hunn ee Bee méi kuerz ewéi dat anert|У многих людей одна нога короче другой.
@@ -9822,12 +9822,12 @@ r|s|UKe_oTYjNz5f4BX7zxRU2Q|Kanns de wannechgelift am Wierderbuch den Artikel „
 1e8|o|jvDFSFrg5FwWHENBYfUB_g|Eise Klenge ka schonn eleng goen|Наш малыш уже ходит сам.
 8w|g|sTiVdiVnHhohlQRmerKjGw|Eng Rei Krankheete kënnen duerch eng Impfung verhënnert ginn|Ряд болезней можно предотвратить прививкой.
 p2|s|ukdeyt4VO-9yu28p9iP7SA|Dat Wuert gëtt bal ni benotzt|Это слово почти не употребляется.
-tp|a|PwTsir-7SIUFA06Eij6-MQ|De Rescht vun der Aarbecht packen ech eleng|С остатком работы я справлюсь сам.
-104|t|CcD-hLVp0WbUW5mU_JsP-Q|Wat ass da futti un dengem Auto?|Что же сломалось в твоей машине?
+tp|o|PwTsir-7SIUFA06Eij6-MQ|De Rescht vun der Aarbecht packen ech eleng|С остатком работы я справлюсь сам.
+104|o|CcD-hLVp0WbUW5mU_JsP-Q|Wat ass da futti un dengem Auto?|Что же сломалось в твоей машине?
 me|w|52ysBbhGXHAZJfTi1FP8Lw|Et gëtt Schief vu verschiddenen Déiften|Есть шкафы разной глубины.
 13k|k|vYoQaljkvMIgUJIHpZ22mw|Meng Schwëster huet d'Schong voll Bulli|У моей сестры все туфли в грязи.
 29q|o|wetRfpFijtI8OObnchctzw|Du réits ni, wiem ech an der Stad begéint sinn!|Ни за что не угадаешь, кого я встретил в городе!
-19n|i|LDiSByajB-xWjNQ9-7ourg|Iess manner, wann s de wëlls ofhuelen!|Ешь меньше, если хочешь похудеть!
+19n|o|LDiSByajB-xWjNQ9-7ourg|Iess manner, wann s de wëlls ofhuelen!|Ешь меньше, если хочешь похудеть!
 23b|s|k2iPf7C3QkhO09rOBJAXcQ|D'Resultater vun den Exame si gutt ausgefall|Результаты экзаменов оказались хорошими.
 h9|g|9EaVAr8PmEwFRKKdR09VDA|Ech gouf mat engem allergesche Schock an d'Urgence bruecht|Меня привезли в скорую с аллергическим шоком.
 xf|o|HOiXS9pTIAZptEmZX2Qtjw|D'Bouwe sinn iwwer d'Mauer geklommen|Мальчики перелезли через стену.
@@ -9837,7 +9837,7 @@ u8|o|j69NbzLXBu7OGz1kpA30rQ|Ruff mech, wann d'Iesse fäerdeg ass!|Позови �
 1xn|t|WUWSEL5i8QZn357uVA9Wbw|Dëst Gebai gouf vun engem bekannten Architekt entworf|Это здание спроектировал известный архитектор.
 j6|g|UzU9xPH83DXtmF6CxzBGcg|Huel mech an deng Äerm!|Обними меня!
 1xw|g|-y0X84o1bzEFcIvVOZWbLQ|Dat Kand huet e schéint Gesiicht|У этого ребёнка красивое лицо.
-120|f|UteIv0BSbJhZiAEcJN2A4Q|Kee Mënsch ass perfekt!|Никто не идеален!
+120|o|UteIv0BSbJhZiAEcJN2A4Q|Kee Mënsch ass perfekt!|Никто не идеален!
 jy|t|TJzxBj2gJJV5t6f_q0wT8A|Duerch d'E-Maile ginn ëmmer manner Bréiwer geschriwwen|Из-за электронной почты пишут всё меньше писем.
 1uz|z|Z6DVHK_SQ5MH7Y9JR6LmLw|Am neie Musée si vill schéi Biller ausgestallt|В новом музее выставлено много красивых картин.
 jx|t|bF8f3McXFUn-6touuKRK1w|Ier déi Bréck gebaut gouf, huet ee missen e groussen Ëmwee maachen|Пока не построили этот мост, приходилось делать большой крюк.
@@ -9845,21 +9845,21 @@ jx|t|bF8f3McXFUn-6touuKRK1w|Ier déi Bréck gebaut gouf, huet ee missen e grouss
 1zr|w|2i7SbDO49DHd69FcWWf16g|Mir hunn en Haus mat engem verwëllefte Keller|У нас дом со сводчатым подвалом.
 4c|g|lRh6AKo9nBM0M5mZn0OVZA|Et weist een net mam Fanger op d'Leit!|На людей не показывают пальцем!
 qo|f|BiqUrhyzjGIeSF4DmbkvmA|D'Kanner fäerten den Houseker|Дети боятся Хаузекера.
-tl|i|8av1lgHIQt0qOXhEsFB7ow|Soll ech nach eng Fläsch Wäin opmaachen?|Открыть ещё бутылку вина?
+tl|o|8av1lgHIQt0qOXhEsFB7ow|Soll ech nach eng Fläsch Wäin opmaachen?|Открыть ещё бутылку вина?
 16h|v|4sjQT9wqz1cGZ9y1OW938A|Do dech waarm un, et ass äiskal dobaussen!|Оденься тепло, на улице ледяной холод!
 df|a|ChK0Lqh3E9Dabhs0U5MgTg|Dat Gesetz ass am Aklang mam europäesche Recht|Этот закон соответствует европейскому праву.
 24q|v|Ahxc2XkmS_Ce8j_17fcBMQ|Bei eis sinn déi meescht Kräizer um Kierfecht aus Steen|У нас большинство крестов на кладбище каменные.
 vw|g|SoGHXxdR0kfpeOPQdaXXuw|Ech verdroen dat fettegt Iessen net|Я не переношу такую жирную еду.
 13|z|IHXW71lFIc-ZNyCynGQtxg|Meng Schwëster ka mat dräi Bäll jongléieren|Моя сестра умеет жонглировать тремя мячами.
 13s|o|0ZPFiJe-181n2hvdBQFRVA|War dat do wierklech néideg?|Это было правда необходимо?
-qw|w|ChFAMjYkGYzygefU2SdCQQ|Hei fille mir eis ewéi doheem!|Здесь мы чувствуем себя как дома!
+qw|f|ChFAMjYkGYzygefU2SdCQQ|Hei fille mir eis ewéi doheem!|Здесь мы чувствуем себя как дома!
 uc|z|aJd4tzTjuB3Z43oW6td_Nw|Ech schenke gäre Bicher|Я люблю дарить книги.
 212|g|naqFtLy78Pr7lEclPoMvCg|Wann ech ze vill Kaffi drénken, kréien ech de Mo wéi|Если я пью слишком много кофе, у меня болит желудок.
 12h|o|JnYcWvV4qz7JYU0jXHppIA|Sief dach endlech roueg!|Да успокойся же ты наконец!
 14h|o|BLvWf1eqrg-jOLrb17FRYA|D'Brout ass haart ewéi Steen!|Хлеб твёрдый как камень!
-1e5|k|515DaKBumgD4-GP0FOgtyA|Pass op, däi Stréckel ass lass!|Осторожно, у тебя шнурок развязался!
+1e5|o|515DaKBumgD4-GP0FOgtyA|Pass op, däi Stréckel ass lass!|Осторожно, у тебя шнурок развязался!
 d2|z|BSqJ8hnuTUE6O4TpidCVxQ|Wat hues du haut um Programm?|Что у тебя сегодня в программе?
-oc|s|QWW5h9NPsLqVxFhNVRVzXw|Deen Text ass schonn zweemol geännert ginn|Этот текст меняли уже два раза.
+oc|o|QWW5h9NPsLqVxFhNVRVzXw|Deen Text ass schonn zweemol geännert ginn|Этот текст меняли уже два раза.
 241|t|f83n56FtqnVT4LwF-w6drg|Dat halleft Schëff war séikrank|Полкорабля страдало морской болезнью.
 83|w|__elAEA2TzK4ulOMNyyoKQ|Mir iessen all Dag an der Kichen|Мы каждый день едим на кухне.
 aj|w|M7xYQxmH_Sgi1-Omf56nBw|Déi Mauer ass véier Meter héich|Эта стена высотой четыре метра.
@@ -9869,12 +9869,12 @@ ir|d|BSvPqf4VhOWaO_yOoKcdXQ|Vill Leit mengen, d'Zuel 13 géif Ongléck bréngen|
 e7|o|MjsikU_tH8GYhCJkfBRdew|Deng Meenung spillt keng Roll!|Твоё мнение не играет роли!
 11l|o|KMp8jMZZqosRuDhwZM550Q|Komm wa méiglech direkt heem!|Если можно, приходи сразу домой!
 qx|t|UNrlBTYc6yZMK-TYyTLBPQ|Ech fléien net gären|Я не люблю летать.
-12u|k|8AyXvNZB_rtKQRFsAswq2g|D'Koppel wëllt hir Sue sécher uleeën|Пара хочет надёжно вложить деньги.
+12u|o|8AyXvNZB_rtKQRFsAswq2g|D'Koppel wëllt hir Sue sécher uleeën|Пара хочет надёжно вложить деньги.
 21n|g|Rmmxld4O7BaASr_r_j3v-w|Bei der Operatioun krut d'Patientin eng nei Nier agesat|Во время операции пациентке пересадили новую почку.
 7z|w|6ItEr_xR4ksu8Kdj2h2kVA|Um Späicher sti Këschte voll Bicher|На чердаке стоят коробки, полные книг.
 cj|t|eNGmwAbEeBFO3j9E8mlrgg|Ech fannen d'Haltestell net um Plang|Я не нахожу эту остановку на плане.
 go|s|HpkCIzA74mi9imUumcjAdw|Dat ass hei net den Theema!|Сейчас речь не об этом!
-vm|g|oeTO-YpOQDmOX7mfUxcfNg|Doheem dinn ech mäin Hörapparat ni un|Дома я никогда не надеваю слуховой аппарат.
+vm|k|oeTO-YpOQDmOX7mfUxcfNg|Doheem dinn ech mäin Hörapparat ni un|Дома я никогда не надеваю слуховой аппарат.
 wr|a|2xl88QGdxofWxhsW3_ntMA|Ënnerschreif dat op kee Fall!|Ни в коем случае это не подписывай!
 177|d|COu5RQWjjhXZYRcVlpHoiw|Wat éischter, wat besser!|Чем раньше, тем лучше!
 1ww|o|o4btDp8LrgAENU0ijnea5A|All Mënsch mécht Feeler|Каждый человек совершает ошибки.
@@ -9885,14 +9885,14 @@ r3|z|UAjLlcs2AOTgULz45GrVTg|D'Kanner freeë sech op Niklosdag|Дети раду�
 sj|o|JEUwe0QJRrCx5MaXBIQ7Yw|De ganze Sall huet iwwer de Witz gelaacht|Весь зал смеялся над шуткой.
 vk|v|wkuMcPNRMtE1rbZbM2vf4Q|Mir sinn nomëttes an eisem Hotel ukomm|Мы приехали в отель после обеда.
 wa|a|Beizdqxd7pfvx5hT4z3YTA|D'Ministesch wëllt dee Projet selwer virstellen|Министр хочет сама представить этот проект.
-12x|f|CiloE6AopPezbtUnyOR39A|Et ass awer ëmmer dat selwecht mat dir!|С тобой всегда одно и то же!
+12x|o|CiloE6AopPezbtUnyOR39A|Et ass awer ëmmer dat selwecht mat dir!|С тобой всегда одно и то же!
 27h|f|DJgKs_64ih93wI-u4P8dGw|Mir ginn d'nächst Woch bestuet|Мы поженимся на следующей неделе.
 65|g|1M7Wu5a0RdMvEW8bTdH5og|Ausdauersport ass gutt fir d'Häerz|Спорт на выносливость полезен для сердца.
 ld|s|0H-3nFBo1k2a73fvcOMuPA|Déi iewescht Klasse ginn de Mëtteg schwammen|Старшие классы сегодня после обеда идут плавать.
-1tr|v|-4S0D0_sfOIGEj2bV_pCOQ|Haut ass zimmlech vill Loft dobaussen|Сегодня на улице довольно ветрено.
+1tr|o|-4S0D0_sfOIGEj2bV_pCOQ|Haut ass zimmlech vill Loft dobaussen|Сегодня на улице довольно ветрено.
 27o|s|bs-TSNHVpoobX0lXPwJHCA|Haut gëtt dat neit Gesetz an der Chamber diskutéiert|Сегодня в парламенте обсуждают новый закон.
 8c|k|py4snYa9pHxzIHsICYxcoQ|Ech kafe meng Kleeder ëmmer nëmmen an de Solden|Я всегда покупаю одежду только на распродаже.
-19e|v|rbu7td-mHapBqPeZ2nkm4g|An der Vakanz hate mer leider keng Chance mam Wieder|В отпуске нам, к сожалению, не повезло с погодой.
+19e|o|rbu7td-mHapBqPeZ2nkm4g|An der Vakanz hate mer leider keng Chance mam Wieder|В отпуске нам, к сожалению, не повезло с погодой.
 1cn|d|i6-sLbapsP-fQ-swVpZlmQ|Dat do loossen ech mer net zweemol soen|Мне не надо повторять это дважды.
 1yf|k|0hWg-rBCITigz4v1l5RgNg|Stiech däin Hiem an d'Box!|Заправь рубашку в брюки!
 26b|v|e0t9LbAVSvBPxwFrAVQ1Mg|Säit de Moie bléist en äiskale Wand|С утра дует ледяной ветер.
@@ -9902,12 +9902,12 @@ ld|s|0H-3nFBo1k2a73fvcOMuPA|Déi iewescht Klasse ginn de Mëtteg schwammen|Ст�
 dz|a|3h0Y25SUJLNyjYhxvQ2roQ|De President huet an deene leschten zwou Reunioune vum Kommitee gefeelt|Председатель пропустил два последних собрания комитета.
 uu|w|ygu4k2mjEI_K9rTSoAuWrg|Hien hat d'Dier vu banne gespaart|Он запер дверь изнутри.
 mi|v|P87cnH8cBm1T8LrWGTNFzA|Ech fäerten, et gëtt hënt Schnéi|Боюсь, ночью пойдёт снег.
-114|v|hoAhNwRDLnHPktstHQHjRg|Am Summer gëtt et scho fréi kloer dobaussen|Летом на улице рано светает.
-19m|v|bW8UgnOuOZK-iNujxqrzFg|Mir fuere meeschtens an d'Bierger an d'Vakanz|В отпуск мы чаще всего ездим в горы.
+114|o|hoAhNwRDLnHPktstHQHjRg|Am Summer gëtt et scho fréi kloer dobaussen|Летом на улице рано светает.
+19m|d|bW8UgnOuOZK-iNujxqrzFg|Mir fuere meeschtens an d'Bierger an d'Vakanz|В отпуск мы чаще всего ездим в горы.
 23q|s|gRl2iC8d-lHArPHw0Ciexw|Dee Riedner ass bekannt fir seng laang Sätz|Этот оратор известен своими длинными фразами.
 289|g|aiAiUbB8G5bc8gF1pT3mWg|Mäi Bop fëmmt d'Päif|Мой дедушка курит трубку.
 pd|w|5Xa98xUgU5QgnBjfu7W9lg|Meng Mamm huet gëschter dat ganzt Haus gebotzt|Моя мама вчера убрала весь дом.
-vf|v|1_zhsZQruSkq2tjZbpUFtg|Dee schéinen ale Bam gouf vum Blëtz getraff|В красивое старое дерево попала молния.
+vf|o|1_zhsZQruSkq2tjZbpUFtg|Dee schéinen ale Bam gouf vum Blëtz getraff|В красивое старое дерево попала молния.
 1tg|o|AGk7xZ32HOlDURijbdVEqg|Mäin Auto huet hannen eng Téitsch|У моей машины сзади вмятина.
 1zx|g|2LE3MkTJKOKaRKqtxRsv3A|Mäi Monni gëtt mam Knéi operéiert|Моему дяде оперируют колено.
 kg|a|9CX3T83hlh9boJkJqm47jw|Ech schaffen an enger Entreprise, déi Brécke baut|Я работаю на предприятии, которое строит мосты.
@@ -9923,10 +9923,10 @@ sw|v|9tm6mVDIz4HyaT7a62WZkw|Bréngs de mer eppes aus der Vakanz mat?|Приве�
 1tq|t|aQPBhkmTupo3r86Pyp4Qig|Firwat weist dee Feil no uewen?|Почему эта стрелка показывает вверх?
 2as|a|fgfPQI7N3AESM910x3B7BQ|Eisen Eedem gouf an de Gemengerot gewielt|Нашего зятя избрали в коммунальный совет.
 rj|w|PL2NUZbUHYn7mPg1iHAY3w|Hie kënnt net méi heem|Он больше не придёт домой.
-t1|t|FKuAGFzO09eY7r43L41NmA|Den Zuch gëtt mat zéng Minutte Verspéidung gemellt|Поезд, как сообщают, опаздывает на десять минут.
-2au|s|tTp7dQtMQW_k798lxh29xg|Looss mer emol d'Theema wiesselen|Давайте сменим тему.
+t1|o|FKuAGFzO09eY7r43L41NmA|Den Zuch gëtt mat zéng Minutte Verspéidung gemellt|Поезд, как сообщают, опаздывает на десять минут.
+2au|o|tTp7dQtMQW_k798lxh29xg|Looss mer emol d'Theema wiesselen|Давайте сменим тему.
 ts|z|Vt_PC8DdkYJd-3IZOfsRAA|Wat hutt dir fir den Owend geplangt?|Что вы запланировали на вечер?
-2ad|t|oaGxsplNR5tDUgd5rKNa8g|Et ass verbueden, ouni Helm mam Moto ze fueren|Ездить на мотоцикле без шлема запрещено.
+2ad|a|oaGxsplNR5tDUgd5rKNa8g|Et ass verbueden, ouni Helm mam Moto ze fueren|Ездить на мотоцикле без шлема запрещено.
 85|g|YQSWGkMITm-urU2gOGQnsw|Hien huet um ganze Kierper geziddert|Он дрожал всем телом.
 9a|o|9JirUePhO0nCTptuGFIV0w|Kommt, mir sichen zesummen no enger Léisung!|Давайте вместе искать решение!
 cs|k|tCt-ySFZGy9wf7szQXdItg|Ech hunn e sëllege Gefaacher a mengem neie Portmonni|В моём новом кошельке много отделений.
@@ -9939,16 +9939,16 @@ p|w|FJMaYzS4PLlhD0nbK617Ow|Mir wunnen an engem Appartement|Мы живём в к
 2k|o|rI7sIN13HaUoYIO5wNxEDw|Elo hate mer alt erëm eng Kéier Chance!|На этот раз нам опять повезло!
 gl|w|4VrxGKk9KVynne7TVipzoQ|Am Summer sëtze mir dacks hannenaus op der Terrass|Летом мы часто сидим за домом на террасе.
 mz|w|KyjOEmISINX-S50xb4eMJQ|Eis Kaz läit am léifsten an der Stuff beim Uewen|Наша кошка больше всего любит лежать в гостиной у печки.
-z1|g|x9lS-nEnedcUK1XwDsUcdQ|Déi déif Wonn heelt einfach net|Эта глубокая рана никак не заживает.
+z1|o|x9lS-nEnedcUK1XwDsUcdQ|Déi déif Wonn heelt einfach net|Эта глубокая рана никак не заживает.
 d8|k|XTKtlVaBx6Q6tqGM5Kuq9Q|Wann et der kal ass, kanns de méi en décke Pullover undinn|Если тебе холодно, можешь надеть свитер потолще.
 s1|f|JFtJX7rTQkUHN01cSuPPsw|D'Elteren hu sech vill ëm hir Kanner gekëmmert|Родители много заботились о своих детях.
-11x|g|FsGvakN_WC0zfWUHgb9oRQ|Du muss mat denger Allergie onbedéngt bei den Dokter goen|С такой аллергией тебе обязательно надо к врачу.
+11x|o|FsGvakN_WC0zfWUHgb9oRQ|Du muss mat denger Allergie onbedéngt bei den Dokter goen|С такой аллергией тебе обязательно надо к врачу.
 15a|o|gzpKq5XMxn4TR6A6U6Ly9Q|D'Leit hu fréier anescht gelieft ewéi haut|Раньше люди жили иначе, чем сегодня.
 1uf|s|yvcH3KBME-8QnoSkbJs6Qg|Et kréckelt am Apparat|В телефоне что-то трещит.
 297|v|JnG0twBEAynXmef2mOMUVQ|D'Sonn geet geschwënn op|Скоро взойдёт солнце.
 ar|v|UIPYArjx2e41mFqeKSt4dQ|Mir maachen dëst Joer Vakanz um Mier|В этом году мы отдыхаем на море.
 mg|w|JAi-zJEl-VLiFvm0Bu11ag|Du brauchs en anere Schlëssel, fir dës Schrauwen unzezéien|Чтобы затянуть эти винты, нужен другой ключ.
-qh|s|JRrw9oMd8Xb6MgeKSreHHA|Dee Kärel ass ni ze erreechen!|До этого типа никогда не дозвониться!
+qh|o|JRrw9oMd8Xb6MgeKSreHHA|Dee Kärel ass ni ze erreechen!|До этого типа никогда не дозвониться!
 20w|o|WLhPmKDtsCj6puC3CUzFuw|Bei deene kritt ee kee Merci!|От них спасибо не дождёшься!
 25g|i|Lnp0jZIXJ33SikO8tJJRRQ|Wëllt nach een en Teller Zopp?|Кто-нибудь хочет ещё тарелку супа?
 29d|v|l5Sos5dL7AFkxlshu7Ozkw|Hues de deng Wallis scho gepaakt?|Ты уже собрал чемодан?
@@ -9964,10 +9964,10 @@ de|a|8lDnv8odrGnUUxz7cP7Fww|Am leschte Bulletin steet de Rapport vun der General
 8p|a|2iZZPgeJ2Z-bM0KL0OlqvQ|Mir hunn de Kontrakt haut ënnerschriwwen a fortgeschéckt|Мы сегодня подписали договор и отправили его.
 hw|w|QRa2xZynMdUN407mKa1MHQ|Hëllefs de mer d'Wäsch falen?|Поможешь мне сложить бельё?
 pl|f|um8gpQMPE51aO2wsiPmIiA|Dat Klengt huet säi Schockela mat senge Frëndinne gedeelt|Малышка поделилась шоколадом с подругами.
-xa|z|flb2nwHeOSPuksN86wAW_A|D'Fotograféieren ass am Musée net erlaabt|Фотографировать в музее не разрешается.
+xa|o|flb2nwHeOSPuksN86wAW_A|D'Fotograféieren ass am Musée net erlaabt|Фотографировать в музее не разрешается.
 26g|z|UMkvKN01tcn17Yzx27W-bA|Verziel emol e Witz!|Расскажи-ка анекдот!
 a4|w|XKyF_ikgUSdRHYwat_siVw|Si hunn déi zwou al Maschinnen ersat|Две старые машины заменили.
-134|a|V8tNTLpveO28pKnMP8BFow|Um Büro war haut näischt Spezielles lass|Сегодня в офисе ничего особенного не происходило.
+134|o|V8tNTLpveO28pKnMP8BFow|Um Büro war haut näischt Spezielles lass|Сегодня в офисе ничего особенного не происходило.
 24k|w|ur1cqOqG46v0WrtsJbQIwg|Um Späicher reent et zu enger Liicht eran|На чердаке через слуховое окно льётся дождь.
 29p|f|ASJzKztURsqm16TjC0H1Hg|Seng Mamm ze richen, berouegt e Puppelchen|Запах мамы успокаивает младенца.
 g|i|J8rYGG5y7tnzMCc9KC6_fw|Meng Frëndin drénkt guer keen Alkohol|Моя подруга совсем не пьёт алкоголь.
@@ -9985,7 +9985,7 @@ xk|g|jKFgVPzGw1-UW0cnNyg1xQ|Ech ginn d'nächst Woch operéiert|На следую
 1xk|i|klj9DnCcp_Dq6AM0gu_ByQ|Mir hunn deem feine Garçon e schéint Drénkgeld ginn|Мы оставили любезному официанту хорошие чаевые.
 28y|w|EyhCZLG5fZkYwL-yEoicnA|Mooss emol, wéi grouss dat Zëmmer ass!|Измерь-ка, какого размера эта комната!
 2ac|w|Burw1pR549siFaQJ3jmgSQ|Leet iech net widder d'Mauer, se ass frësch ugestrach!|Не прислоняйтесь к стене, она свежевыкрашена!
-wl|i|gHGsUDyRuWhfg_k41AySfA|Ech wënschen Iech e gudden Appetit!|Желаю вам приятного аппетита!
+wl|o|gHGsUDyRuWhfg_k41AySfA|Ech wënschen Iech e gudden Appetit!|Желаю вам приятного аппетита!
 23k|s|L3huY0Mg5K0Z301EIzisGw|An deem neie Lycée gëtt et 50 Säll|В новом лицее 50 классов.
 26n|k|Drhdbsz4pgwlDlzQw9GGag|Meng Aktien hunn d'lescht Woch vill u Wäert verluer|Мои акции за прошлую неделю сильно упали в цене.
 293|t|FzKyX9wY7zZOMuaW4mXdqQ|Hëls de mech op der Gare of?|Заберёшь меня с вокзала?
@@ -10000,7 +10000,7 @@ gs|w|GicAv8nuBWCWzB-UaODzWA|De Brëll vun der Toilette ass lass|Сиденье �
 27w|o|NNSMoZOZ0HHxtY86bq60kg|Entschëllegt den Derangement, wannechgelift!|Извините, пожалуйста, за беспокойство!
 a8|o|caLoKrQsCBZ9k71HSyYXug|Koffer ass en deiert Material|Медь дорогой материал.
 xd|z|uwNrFZrV0tH9LOlWeU68_w|Dee Film interesséiert kee Mënsch|Этот фильм никому не интересен.
-z9|t|WiPns9X9WJ1MkjZD73bBBw|Op Neijoerschdag waren d'Stroosse richteg eidel|В Новый год улицы были совсем пустые.
+z9|o|WiPns9X9WJ1MkjZD73bBBw|Op Neijoerschdag waren d'Stroosse richteg eidel|В Новый год улицы были совсем пустые.
 12g|f|SOJJV3A_S3RqacN394BJzw|Engem rosenen Hond geet ee besser aus de Féiss!|Злую собаку лучше обойти стороной!
 1t7|a|txBYzgVmgfh4hdHMZlQuzw|Hien ass fir d'Logistik vum Betrib zoustänneg|Он отвечает за логистику предприятия.
 1xf|t|b37lskXKK0AFtMrmYv92UA|Ech hunn de Fürerschäin net gepackt|Я не сдал на права.
@@ -10008,8 +10008,8 @@ z9|t|WiPns9X9WJ1MkjZD73bBBw|Op Neijoerschdag waren d'Stroosse richteg eidel|В �
 28z|z|I88N9oGRH2JL15o9Mo9ZBg|Du däerfs nokucken, wa mir Keele spillen|Можешь посмотреть, как мы играем в кегли.
 ij|v|yfMAyggCFivfWKjAjvDFjw|Ech hunn en Zëmmer an engem flotten Hotel reservéiert|Я забронировал номер в классном отеле.
 t0|o|5N8bSWSvP2UA6kdOGRzmAg|Déi Tricken do maachen ech net mat!|В этих трюках я не участвую!
-tx|v|4MOeCFMSCQArue9Pn4Bnig|Dat Joer am Ausland huet mir vill profitéiert|Год за границей мне очень много дал.
-12n|a|1Oaoi-EbCcfbAulebRFP5A|Haut ass mir op der Aarbecht eppes Schlëmmes geschitt|Сегодня на работе со мной случилась беда.
+tx|o|4MOeCFMSCQArue9Pn4Bnig|Dat Joer am Ausland huet mir vill profitéiert|Год за границей мне очень много дал.
+12n|o|1Oaoi-EbCcfbAulebRFP5A|Haut ass mir op der Aarbecht eppes Schlëmmes geschitt|Сегодня на работе со мной случилась беда.
 202|k|pkpxejAuP6L63TGrycALeQ|Deng Krawatt passt absolut net bei däi Kostüm!|Твой галстук совсем не подходит к костюму!
 20s|v|8r7lRpSgOLdFShh8prgckw|Mir hu Mais am Keller|У нас в подвале мыши.
 25t|k|MPuZMzUzxE2Hax2SxRrLow|Ech kafe meeschtens Hiemer mat enger Täsch|Я чаще покупаю рубашки с карманом.
@@ -10027,7 +10027,7 @@ tz|w|msS0HohpPfrEzM_81GiAcQ|Raum d'Dossiere wannechgelift an de Schaf!|Убер�
 1rg|a|MpwQ4Ujb8z5FmmJ8hLrF6w|Verschidde Froe mussen international gereegelt ginn|Некоторые вопросы надо решать на международном уровне.
 1tj|t|WgSMPSO8RqGiAsLsxou4LA|Ier een iwwer d'Strooss geet, kuckt ee fir d'éischt no lénks an dann no riets|Прежде чем перейти улицу, смотрят сначала налево, потом направо.
 235|v|NbrW_CTCyp474sW-CyXgRg|Ech hunn d'Schlëssele vu mengem Zëmmer an der Receptioun ofginn|Ключи от номера я сдал на ресепшен.
-29g|i|E8WqAZR4gOzWhfY-QuGeRg|Dës Molkerei produzéiert verschidden Zorte Kéis|Эта молочная фабрика делает разные сорта сыра.
+29g|o|E8WqAZR4gOzWhfY-QuGeRg|Dës Molkerei produzéiert verschidden Zorte Kéis|Эта молочная фабрика делает разные сорта сыра.
 2ae|w|d4WiA7eoOSAcqRQUXaR8JQ|Ech hunn déi eidel Këschten am Gaart verbrannt|Я сжёг пустые ящики в саду.
 pb|v|_Xh7AAzJ6JdG33mqoNgbRw|Gëschter huet e staarke Wand geblosen|Вчера дул сильный ветер.
 qc|o|4hbJnip_QJCdXvTqwHKPng|Erënner dech emol gutt!|Вспомни-ка хорошенько!
@@ -10090,7 +10090,7 @@ rt|s|D9nparvdaDYMdQUkB3ZFmw|Et huet keen eis informéiert, datt d'Strooss gespaa
 1un|g|9U91BKfAs1ks6vlM6wvUrA|Dem Kand sinn d'Tréinen d'Baken erofgelaf|У ребёнка по щекам катились слёзы.
 u2|d|JE2MzQM4U5LkzuAVX-OPZg|Zweemol d'Joer gëtt d'Auer geréckelt|Два раза в год часы переводят.
 ws|a|VfpJMhhwILOboLKII1yl1A|De Laborant huet d'Buedemprouwen ënnersicht|Лаборант исследовал пробы почвы.
-yj|i|2KlKb2laIwmtduzDL_O6-g|Schampes ass e beléiften Aperitif|Шампанское популярный аперитив.
+yj|o|2KlKb2laIwmtduzDL_O6-g|Schampes ass e beléiften Aperitif|Шампанское популярный аперитив.
 1sr|s|m7fp354D6Tglq1CojSqT7A|Eise Schoulmeeschter war streng, awer gerecht|Наш учитель был строгим, но справедливым.
 25h|w|s2XNYP91Kzm0HRH5TR7Qrw|Eisen neien Teppech verléiert scho seng Fränjelen|С нашего нового ковра уже осыпается бахрома.
 5t|k|Q3Mk0nUD0axXJv3IdWcvgg|Am Turne stellen d'Kanner sech der Gréisst no op|На физкультуре дети строятся по росту.
@@ -10112,7 +10112,7 @@ yg|w|ZbHeVO3CSVGwp_gbTGDgLw|D'Dier geet automatesch op an zou|Дверь отк�
 25i|s|cFuOITFHTlmHrLftGjfoew|Fir d'Intelligenz ze moossen, gëtt et vill verschidden Tester|Есть много разных тестов, чтобы измерить интеллект.
 26t|v|9dZKGHX6eqP7f7wD60O9YQ|Mir waren haut mat der Klass an den Zoo|Мы сегодня всем классом были в зоопарке.
 2ao|z|-a6eaXJAZWS8E7KCGAmelw|Gees de am Summer mat an d'Bierger wanderen?|Пойдёшь летом с нами в поход в горы?
-2b3|k|trSOCDl4_cfyxNfT8XmAjA|Maach deng Jackett zou, soss gëss de kal!|Застегни куртку, а то простудишься!
+2b3|o|trSOCDl4_cfyxNfT8XmAjA|Maach deng Jackett zou, soss gëss de kal!|Застегни куртку, а то простудишься!
 29|w|hYBw_DVj5bIZpb0nYUqc4g|Mir hunn doheem d'Plättercher am Buedzëmmer nei gemaach|Мы дома положили в ванной новую плитку.
 4t|a|Xy6lRTTz9x4EA8efxrC-FA|Fir e Pass ze kréien, muss een eng Rei vu Formulairen ausfëllen|Чтобы получить паспорт, надо заполнить ряд бланков.
 bm|k|DwjOxJsTRpj2uN072ZrmAQ|Mir kruten eng interessant Offer fir eist Haus gemaach|Нам сделали интересное предложение за наш дом.
@@ -10138,8 +10138,8 @@ u6|f|P4_nubF28PqENQKA-Y7TwQ|Eeler Leit soll ee respektéieren|Пожилых л�
 1z0|g|WFoQEpU7GajhX_o1N5i9XA|D'Chirurge schaffe mat sterillen Instrumenter|Хирурги работают стерильными инструментами.
 23f|f|nxQQHsz0H0xx7VlWsR6oDg|Ech hu meng Elteren ëm Rot gefrot|Я спросил совета у родителей.
 27a|a|_cEo8dPvGkcCcKZ-RAgveg|De Personalchef schreift all Dag d'Absencen an|Начальник отдела кадров каждый день записывает, кого нет.
-tj|w|Hkcv9mmZOcqAyYEf9m8oqQ|Hief déi Këscht op a stell se an d'Regal!|Подними этот ящик и поставь на полку!
-1ah|k|4k7D_ZUbeJVqHUQ7D4hicA|Een Euro entsprécht ongeféier 40 ale Lëtzebuerger Frang|Один евро — это примерно 40 старых люксембургских франков.
+tj|o|Hkcv9mmZOcqAyYEf9m8oqQ|Hief déi Këscht op a stell se an d'Regal!|Подними этот ящик и поставь на полку!
+1ah|o|4k7D_ZUbeJVqHUQ7D4hicA|Een Euro entsprécht ongeféier 40 ale Lëtzebuerger Frang|Один евро — это примерно 40 старых люксембургских франков.
 1qp|w|z-51K3gtXKtModI9LHy28A|Eist neit Appartement ass e bëssen enk|Наша новая квартира немного тесная.
 1si|w|_9zCetS6ATLX83Qc5PCxVw|Eisen neie Kichendësch ass ronn|Наш новый кухонный стол круглый.
 1vi|z|ljVe9vVTTPaX0g3i0-RfnQ|Ech stoung nach ni op enger Bün|Я ещё никогда не стоял на сцене.
@@ -10156,7 +10156,7 @@ g7|f|aFmx0kV8dpyPWwpQ4DPCJQ|Denk net un deng Suergen, haut gëtt gefeiert!|Не 
 p6|g|U5okr5-ZEAQ3Gp-f84PJ2Q|Nom Accident konnt mäi Papp säi rietst Been net méi beweegen|После аварии мой папа не мог двигать правой ногой.
 v7|w|2-64KjX3rMn-ohLCc_rAQQ|Mäi Brudder wäscht a streckt seng Kleeder selwer|Мой брат сам стирает и гладит свою одежду.
 1q8|i|bY7tweave2XtPRF8puc1jg|Dat ass déi batter Wouerecht!|Это горькая правда!
-1ti|v|OxsjUzGeQWtj3h1GwpFJFg|Hoffentlech gëtt et um Ausfluch kee Reen!|Надеюсь, на экскурсии не будет дождя!
+1ti|o|OxsjUzGeQWtj3h1GwpFJFg|Hoffentlech gëtt et um Ausfluch kee Reen!|Надеюсь, на экскурсии не будет дождя!
 20f|w|km-pfL4iXot9cyk9e5l70Q|Mäi Brudder ass vun der Leeder gefall, wéi en op de Bam wollt klammen|Мой брат упал с лестницы, когда хотел залезть на дерево.
 21b|i|1q2VtWOkVZFVegA0OjKaiA|Stell d'Iessen an de Frigo, soss kommen d'Mécken!|Поставь еду в холодильник, а то налетят мухи!
 244|z|xIqKQrcVtaxfiArzEvJyoQ|An der Paus sinn d'Kanner am Seel gesprongen|На перемене дети прыгали через скакалку.
@@ -10173,7 +10173,7 @@ k9|a|SKlCHkQieQfQlhlFIuCTsA|Mäi Brudder huet eis scho vill Déngschter geleesch
 lj|w|RR37BcEHxeprOHsyhW5jWg|Ech fäerten, fir mam Lift ze fueren|Я боюсь ездить на лифте.
 lq|w|l0rT8_JGNFRM2aAOhbfy0A|Mir hunn d'Miwwelen ëmgestallt|Мы переставили мебель.
 oh|d|TcSUCteb8DamKDk8bbw2yA|No deem ganzen Dag an der frëscher Loft sinn d'Kanner owes direkt ageschlof|После целого дня на свежем воздухе дети вечером сразу уснули.
-zn|s|xw81HaY-t_2_FW_tyTuhHg|D'Schüler hunn de Panno faarweg ugestrach|Ученики раскрасили щит в разные цвета.
+zn|o|xw81HaY-t_2_FW_tyTuhHg|D'Schüler hunn de Panno faarweg ugestrach|Ученики раскрасили щит в разные цвета.
 1bt|o|uo54q5h-j0bPtTWCOTH4AQ|Hues du vläicht en Nuesschnappech?|У тебя случайно нет носового платка?
 1sb|d|0l4NUV0cJtoXeyDPLj3InQ|De Fournisseur konnt mir keng prezis Zäit soen, wéini e kéint liwweren|Поставщик не смог назвать мне точное время доставки.
 1sk|g|xSfYugYo1GCej1MbfELuMw|Ouni Brëll gesinn ech net schaarf|Без очков я вижу нечётко.
@@ -10181,7 +10181,7 @@ zn|s|xw81HaY-t_2_FW_tyTuhHg|D'Schüler hunn de Panno faarweg ugestrach|Учен�
 22a|w|hdAL0Hqb5X1gZmgNJnsi2A|De Gips bréckelt scho vum Plaffong|С потолка уже сыплется штукатурка.
 27f|s|HFtaWYTwzPvwnDxlKdCtxg|D'Charaktere sinn an dësem Roman gutt beschriwwen|Герои в этом романе хорошо описаны.
 29e|t|RL4bEF5EYdsC7Z2q_yMEMQ|Mäin Auto ass net wäit ewech geparkt|Моя машина припаркована недалеко.
-29k|f|FmOK28qFwjDDhJGfG7AWBQ|Jidderee versicht alt, seng Dreem ze realiséieren|Каждый старается осуществить свои мечты.
+29k|o|FmOK28qFwjDDhJGfG7AWBQ|Jidderee versicht alt, seng Dreem ze realiséieren|Каждый старается осуществить свои мечты.
 2ab|g|3VoR4QoGD-Zr8trQhAGc2Q|Mäi Brudder huet mech mat der Gripp ugestach|Мой брат заразил меня гриппом.
 2ay|o|gv7pND_sScG9D__oXu7hoQ|Ech hunn eppes am Auto vergiess, ech muss nach eng Kéier zeréckgoen|Я забыл что-то в машине, мне надо ещё раз вернуться.
 k|g|T_1eGkoS8d2vA5kD-6v50A|Huet schonn een eng Ambulanz geruff?|Кто-нибудь уже вызвал скорую?
@@ -10191,7 +10191,7 @@ hy|w|lACPFxez440Uqnsr9bUzvw|De Filter vun eiser Wäschmaschinn ass verstoppt|У 
 vr|s|D_iQqRjUm851gobm2Y4eBA|Riffs de vun doheem aus un oder bass de ënnerwee?|Ты звонишь из дома или ты в дороге?
 11t|f|ypKR8biG0AwDSpMirT7ZJA|Mäi Kolleeg ass e ganz nervöse Mënsch|Мой коллега очень нервный человек.
 125|i|FtEfc4lzZi8OADMO_qgRKQ|Ass d'Iesse scho prett?|Еда уже готова?
-12p|v|LT4cYOKU5NIO1WT8SG4TyA|Ech freeë mech schrecklech op d'Vakanz|Я ужасно рад отпуску.
+12p|o|LT4cYOKU5NIO1WT8SG4TyA|Ech freeë mech schrecklech op d'Vakanz|Я ужасно рад отпуску.
 174|o|JA3blTo6qx9S5mFUWp3Y8Q|Du bass mir egal!|Ты мне безразличен!
 1u7|a|BmnKP8A24Aa273RtE7M5Pw|Mir maachen eng detailléiert Analys vun der Situatioun|Мы делаем подробный анализ ситуации.
 1x6|z|0QIPBDEiCTPsjtPgVkIeTg|Op der Foire ginn déi neiste Wäschmaschinnen ausgestallt|На ярмарке показывают новейшие стиральные машины.
@@ -10221,13 +10221,13 @@ gy|t|UAj55TGAWA0Gonuvti7X2w|Wéi laang dauert et, bis den nächsten Tram kënnt?
 hz|d|wDOFO290CwSiB-c2wpna0w|De Moien hunn ech de Wecker net héieren|Сегодня утром я не услышал будильник.
 nk|s|YnEX5J62qUTTFMAM5fwjbw|An deem Beräich hunn ech keng Übung|В этом у меня нет опыта.
 r9|f|4k-TghCH18kqUgMfx3JTZA|Mäi Papp genéisst seng Pensioun a Spuenien|Мой папа наслаждается пенсией в Испании.
-u3|g|22Q4kF7z9Fb2K4tfr8bAgg|Ech kann Iech deen Dokter nëmme recommandéieren!|Могу вам только порекомендовать этого врача!
-v8|s|o3QEpCxgwer52ktmoz0ypg|Fréier hunn d'Meedercher an der Schoul geléiert strécken|Раньше девочки в школе учились вязать.
+u3|o|22Q4kF7z9Fb2K4tfr8bAgg|Ech kann Iech deen Dokter nëmme recommandéieren!|Могу вам только порекомендовать этого врача!
+v8|z|o3QEpCxgwer52ktmoz0ypg|Fréier hunn d'Meedercher an der Schoul geléiert strécken|Раньше девочки в школе учились вязать.
 y0|f|U_N2iueXhbuWvwtGddYRHQ|Op eng schlecht Nouvelle ass een ni richteg virbereet|К плохой новости никогда по-настоящему не готов.
-11v|v|9G3nQdDAlBE7yXVD8SyNxg|Et ass net normal, datt am Oktober Schnéi fält|Это ненормально, что в октябре идёт снег.
+11v|o|9G3nQdDAlBE7yXVD8SyNxg|Et ass net normal, datt am Oktober Schnéi fält|Это ненормально, что в октябре идёт снег.
 122|f|bnHDA_OaMvuU6vb0ggJqXQ|Du muss elo positiv denken!|Теперь надо думать о хорошем!
 13v|o|q_430DhEeG1sMKlWS7tqQQ|Wéi ëmmer huet alles wonnerbar geklappt|Как всегда, всё прошло чудесно.
-13y|k|25bSSyt1svlfinTd5rJOpw|Ech fanne mäin zweete Schong net erëm|Не могу найти второй ботинок.
+13y|d|25bSSyt1svlfinTd5rJOpw|Ech fanne mäin zweete Schong net erëm|Не могу найти второй ботинок.
 1q2|f|biwjylkQeeirz46OMNvlvg|Vum Alkohol gëtt hien onheemlech aggressiv|От алкоголя он становится страшно агрессивным.
 1rz|v|tA0jCd7dYNXuA5jEv6HhfQ|Dëst Joer hate mer en naasse Summer|В этом году у нас было мокрое лето.
 1td|t|koMPAA3nbk1fXbE_PTN81Q|Mam Auto brauch een ongeféier zwou Stonne bis dohin|На машине туда ехать примерно два часа.
@@ -10278,8 +10278,8 @@ su|w|E0Iu5bJb843zVgqCid4EqQ|Déi jonk Koppel iwwerleet, ob si en Appartement sol
 8r|a|uyZBQMWBv9vdUeZHzX8oIw|Ech krut eng Kopie vum Bréif an d'Fach geluecht|Мне в ящик положили копию письма.
 sk|o|or_otB_zBiOXmy05vUZ_Zw|Ech kommen den Owend nach laanscht|Я ещё зайду сегодня вечером.
 1q0|f|_iJprbM59wtwcU0vZSZZfA|Komm a meng Äerm, mäin aarme Jong!|Иди ко мне, бедный мой мальчик!
-1qy|i|-9YAz-tCTCUx-sbsf7ESMg|Déi Zooss schmaacht friem|У этого соуса странный вкус.
-1ru|v|tLdQNyg5dYSYgvLq06KSig|Haut ginn et maximal 30 Grad|Сегодня максимум 30 градусов.
+1qy|o|-9YAz-tCTCUx-sbsf7ESMg|Déi Zooss schmaacht friem|У этого соуса странный вкус.
+1ru|o|tLdQNyg5dYSYgvLq06KSig|Haut ginn et maximal 30 Grad|Сегодня максимум 30 градусов.
 1sj|k|s2na8Yesnl2V_HX5g2sr6g|Vum Schaffen ass nach kee räich ginn!|От работы ещё никто не разбогател!
 1t3|z|CSSDeDJsWHQ7h3qfs3Ackw|Déi Kapell ass wonnerschéin ausgemoolt|Эта часовня прекрасно расписана.
 1u3|g|IUJ8Gij3Ui7ryefP2azvzg|Hien huet eng Allergie op Nëss|У него аллергия на орехи.
@@ -10318,7 +10318,7 @@ p1|g|gyQoNCy5nLJEWGBlf0ldUw|Du muss de Kapp bécken, fir duerch d'Dier ze kommen
 om|a|MRCPdjGmBsj91wf69tHQcQ|Et brauch ee just fënnef Minutten, fir de Questionnaire auszefëllen|Чтобы заполнить анкету, нужно всего пять минут.
 po|g|_tLc13DB2ZQMrx2xKRKS-Q|De Chirurg desinfizéiert seng Hänn, ier en operéiert|Хирург дезинфицирует руки перед операцией.
 107|f|rjn4lzYCJGgUHKe4mdpwQg|Dee Schrëftsteller gouf am Alter geckeg|Этот писатель в старости сошёл с ума.
-13e|g|0fltZV3araraCRr8IvNOkA|Wéi ech owes heemkoum, war ech total erleedegt|Когда я вечером пришёл домой, я был совсем без сил.
+13e|o|0fltZV3araraCRr8IvNOkA|Wéi ech owes heemkoum, war ech total erleedegt|Когда я вечером пришёл домой, я был совсем без сил.
 1qw|f|JvmOowDm_iCRzyqtQpgttw|Ech hu fläisseg notéiert, wat ech héieren hunn|Я старательно записал всё, что услышал.
 1rx|v|oZYwedkj6aTp4ChxaBFf9g|Dat lescht Joer hate mer e mëlle Wanter|Прошлой зимой у нас было тепло.
 1uu|s|QIHuzDyXxL9M6NBZI5r1oA|Eise Schoulmeeschter huet vill rout Bicken|У нашего учителя много красных ручек.
@@ -10334,7 +10334,7 @@ po|g|_tLc13DB2ZQMrx2xKRKS-Q|De Chirurg desinfizéiert seng Hänn, ier en operéi
 27z|o|iTIT6GkeIjGgx-7tQL-Y2w|Komm, mer ginn nach hei eran!|Пойдём зайдём ещё сюда!
 28o|g|Uydshkm7F8wthemiFf6aqg|Ech kämme mäin Hond all Dag|Я каждый день расчёсываю свою собаку.
 29c|w|QoX4-am1tsVrQoBkmghu7A|De Gardien huet eis d'Dier opgespaart|Сторож отпер нам дверь.
-29x|g|E3OWQUWTPcedeF8V71QHoA|Dat Gëft gëtt laang am Organismus gespäichert|Этот яд надолго накапливается в организме.
+29x|s|E3OWQUWTPcedeF8V71QHoA|Dat Gëft gëtt laang am Organismus gespäichert|Этот яд надолго накапливается в организме.
 2ah|k|cn3HcdLhJNauihRZUdbEKg|Um Internet kann ee kamoud d'Präisser (mateneen) vergläichen|В интернете удобно сравнивать цены.
 4q|t|6bsBAsOnTgSMCAUtk0zCew|Wéi laang dauert däi Fluch?|Сколько длится твой полёт?
 ol|k|qG7SB-pk4cl4TuiuYXEe7A|Ditt är knaschteg Schong aus, wannechgelift!|Снимите, пожалуйста, грязные ботинки!
@@ -10368,7 +10368,7 @@ ph|v|TZCdoJzimuRUM5CJIjB3gw|Mir hunn eis Rees dräi Méint am Viraus gebucht|М�
 za|f|PUeIikZs-WSJKYStHBCpyw|Éierlech, Dir hutt mech enttäuscht!|Честно говоря, вы меня разочаровали!
 1r2|o|F8dEUootVApSgdvNQbBSuw|Mir hunn alleguer e gemeinsaamt Zil|У всех нас общая цель.
 1rj|g|GAePiw9cSXlLA8_JJmhWcw|Dëst ass en Heem fir Leit mat enger kierperlecher Behënnerung|Это дом для людей с физической инвалидностью.
-1s1|t|Ml2kz_NNyvsFwKhjDqV1wA|Glécklecherweis hat de Camionschauffer den obligatoresche Mindestofstand agehalen|К счастью, водитель грузовика соблюдал обязательную дистанцию.
+1s1|o|Ml2kz_NNyvsFwKhjDqV1wA|Glécklecherweis hat de Camionschauffer den obligatoresche Mindestofstand agehalen|К счастью, водитель грузовика соблюдал обязательную дистанцию.
 1sa|t|wOTpDUDVyCw46XGIVSKjlw|Gitt Dir vir, ech sinn net presséiert!|Проходите вперёд, я не тороплюсь!
 1tx|s|nXPNj354iIvgEsTJe5Jg6g|„sech“ gëtt ouni Accent geschriwwen|«Sech» пишется без знака ударения.
 1u2|z|z8HDkp6FjH11h1RerjbP9Q|Sportlech Aktivitéite maache Spaass a si gesond|Спортивные занятия приносят радость и полезны.
@@ -10423,7 +10423,7 @@ zq|f|S5NkY7q8UbilEwC0thRvjQ|Hien ass e feine Jong|Он славный парен
 10h|g|4us6Z353xD65gTKyFJCFIQ|Mäi Papp krut scho ganz jonk gro Hoer|Мой папа рано поседел.
 10l|f|pNNaqOyiEbZYm9Y1xzcEAw|Mir goufen häerzlech empfaangen|Нас сердечно приняли.
 131|z|UXfdFWIw5Y4z_M04NYsXsQ|Deen Auteur ka spannend erzielen|Этот автор умеет увлекательно рассказывать.
-1b2|z|9dvOKeYxNbQLgXDyC8fC5g|Ech fannen et schued, datt d'Party ofgesot ass|Жаль, что вечеринку отменили.
+1b2|o|9dvOKeYxNbQLgXDyC8fC5g|Ech fannen et schued, datt d'Party ofgesot ass|Жаль, что вечеринку отменили.
 1qu|z|r-7JtAPC2YghuM2YI9jyOw|D'Sängerin huet eng fantastesch Stëmm|У певицы фантастический голос.
 1u0|v|ArSfMrAPZynNqX66E2ZPBA|Kuck emol, wéi deen Af seng Banann esou geschécklech schielt!|Смотри, как ловко эта обезьяна чистит банан!
 1vj|a|8zdCJpLXI3VY8vTy_geMLg|D'Affekotin huet fënnef Leit an hirem Cabinet schaffen|В конторе у этого адвоката работают пять человек.
@@ -10482,7 +10482,7 @@ zt|z|r0B8AmHFgSqMoJ25RuXHYQ|No hirem Accident ass d'Sportlerin endlech nees fit|
 1r5|k|feajLseH2FLkBxFCYO5U-w|D'Kächen huet e blo a wäiss gesträift Schiertech un|На кухарке фартук в сине-белую полоску.
 1r7|f|a84KYo59fM34ECAM8-0-Ag|Du gëss vu Woch zu Woch méi granzeg!|С каждой неделей ты всё ворчливее!
 1so|g|8d9gEG6Hnqojap3fFnKwjg|Ech wousst scho virum Test, datt ech schwanger wier|Я ещё до теста знала, что беременна.
-1sy|v|uUwx9hZlucmsEZMXvu4DWA|Esou en treien Hond fënnt een net dacks|Такую верную собаку не часто встретишь.
+1sy|f|uUwx9hZlucmsEZMXvu4DWA|Esou en treien Hond fënnt een net dacks|Такую верную собаку не часто встретишь.
 1t4|o|h7fvFKcl5sVqJ8kZhfYw5w|Wann dat alt wouer ass!|Если это вообще правда!
 1tb|w|Giqh5PH36V7h9YPFvlxdhw|De Papp ass dobannen|Папа в доме.
 1tp|o|y1wSaFXAe3n7S-LXGz3LZg|Dee Rendez-vous hat ech tatsächlech vergiess!|Об этой встрече я и правда забыл!
@@ -10542,9 +10542,9 @@ uf|g|T1_7bAoXS8VFvnnIKgT75w|Schnäiz emol fest, da kriss de besser Loft!|Выс�
 23c|w|JENeQccysIn19Zk-vH5Fyg|An de meeschten Haiser sinn d'Kichen an d'Stuff um Rez-de-chaussée|В большинстве домов кухня и гостиная на первом этаже.
 24a|z|-mr6dBZvCVVwWcX5yB6nwQ|Wann däi Skateboard jiipst, da schmier d'Achsen!|Если скейтборд скрипит, смажь оси!
 26d|v|jzdtlS57iSuPFThiYTuHag|D'Weid an eisem Gaart hat dëst Joer vill Kätzercher|На иве в нашем саду в этом году много серёжек.
-284|k|hu3IMcOazZD2lUatUtwYgw|Dëse Steiersystem favoriséiert déi Leit, déi net vill verdéngen|Эта налоговая система выгодна тем, кто мало зарабатывает.
+284|o|hu3IMcOazZD2lUatUtwYgw|Dëse Steiersystem favoriséiert déi Leit, déi net vill verdéngen|Эта налоговая система выгодна тем, кто мало зарабатывает.
 28c|g|kXNud2jEbykMbIYN9krcdQ|Wann ech muer nach ëmmer esou vill muss houschten, da ginn ech bei den Dokter|Если завтра всё ещё буду так сильно кашлять, пойду к врачу.
-28f|i|grTEOf8ynaTOX4hNfJVCxQ|Well eis Käche krank gi war, hu mir missen improviséieren|Наш повар заболел, и нам пришлось импровизировать.
+28f|o|grTEOf8ynaTOX4hNfJVCxQ|Well eis Käche krank gi war, hu mir missen improviséieren|Наш повар заболел, и нам пришлось импровизировать.
 29n|k|sS7Fru8aNZ0waURItm7YNA|Du kanns net wéinst all Dommheet reklaméieren!|Нельзя жаловаться из-за каждой глупости!
 29u|z|24wBk1oX--GjOAHK9a2pRg|D'Joffer huet d'Kanner virum Fuesbal geschminkt|Учительница перед карнавалом раскрасила детей.
 2a5|t|DFEGEqye8plcjbx7GX1tXQ|Tommel dech, soss kriss de de Bus net!|Поторопись, а то не успеешь на автобус!
@@ -10561,7 +10561,7 @@ je|t|-5y17gkLHz6sBJ1R6BOi-A|Den Zuch mécht zu Miersch nëmmen e kuerzen Arrêt|
 oq|s|8agBG7C0cZzPqqUuzrrLwg|Ech hu mer e Buch an der Bibliothéik ausgeléint|Я взял в библиотеке книгу.
 q3|w|httTI97-qbN5BNUZUz2puQ|D'Abriecher sinn duerch d'Kichefënster erageklommen|Взломщики влезли через кухонное окно.
 115|o|79ReOXh7ghKofSHRah-YLw|Hei richt et komesch|Здесь странно пахнет.
-12y|k|_0Q6PyrSblvGNX-Xnm6HzA|Mäi Mann an ech hu separat Konten|У нас с мужем отдельные счета.
+12y|o|_0Q6PyrSblvGNX-Xnm6HzA|Mäi Mann an ech hu separat Konten|У нас с мужем отдельные счета.
 1bb|o|F4-KIBAiFZNgT-9qd8hSmg|Mir brauchen net ze diskutéieren, ech ännere meng Meenung souwisou net!|Нечего обсуждать, я всё равно не изменю своё мнение!
 1ef|w|t_roJ0toEp5HqxBuRUvtdQ|Mir hunn eis Toilette mof ugestrach|Мы покрасили наш туалет в сиреневый цвет.
 1q5|f|dYkQL1bfhDjGGMzGEzN5Gw|Hien huet sech relativ arrogant beholl|Он вёл себя довольно высокомерно.
@@ -10571,9 +10571,9 @@ q3|w|httTI97-qbN5BNUZUz2puQ|D'Abriecher sinn duerch d'Kichefënster erageklommen
 1r1|f|rGyqXyVtMaexe8Pqww1WQw|Meng Frëndin ass ëmmer gutt gelaunt|Моя подруга всегда в хорошем настроении.
 1rd|f|HpeSp0o4nhZMqhXqnZB-Tg|Ech hu ganz hëllefsbereet Noperen, op déi ech ëmmer kann zielen|У меня очень отзывчивые соседи, на которых я всегда могу положиться.
 1rf|f|T6Aq5BH2DYJg1EOc6gGgaQ|Si menge sech mat hiren intelligente Kanner|Они гордятся своими умными детьми.
-1s2|s|A4L3kPeugefZKFccTGCZ8w|D'Kanner waren haut ganz onroueg an der Schoul|Дети сегодня в школе были очень беспокойными.
+1s2|f|A4L3kPeugefZKFccTGCZ8w|D'Kanner waren haut ganz onroueg an der Schoul|Дети сегодня в школе были очень беспокойными.
 1ss|f|_9A-I_0N73XNu6eNdyAysg|Hie bleift stuer bei senger Meenung|Он упрямо стоит на своём.
-1tm|k|o9tr5IsW9qsKl0WlG3J-OA|Ass hei eng Bank nobäi?|Здесь есть поблизости банк?
+1tm|t|o9tr5IsW9qsKl0WlG3J-OA|Ass hei eng Bank nobäi?|Здесь есть поблизости банк?
 1u1|d|zxnweYNszT9Ocjr8S9YiBg|Ech schreiwen deen Datum direkt a mäin Agenda|Я сразу запишу эту дату в ежедневник.
 1ue|g|zVUrGO7wlOOXj0dCi2Tlmw|Dee Politiker huet dach esou déck, zesummegewuessen Aperhoer|У этого политика такие густые, сросшиеся брови!
 1vc|w|yRgyGzbmsf5oU0ZT6xAzeg|D'Mamm huet d'Kanner an der Buedbidde gewäsch|Мама помыла детей в ванне.
@@ -10597,11 +10597,11 @@ q3|w|httTI97-qbN5BNUZUz2puQ|D'Abriecher sinn duerch d'Kichefënster erageklommen
 27n|s|gPsAxD8ZpurdFCB5N_gNKg|Déi vill Datzen hunn d'Schüler depriméiert|Множество плохих оценок угнетало учеников.
 27p|v|LgU8CFWlRnZB0U1RclT-OQ|Et donnert an et blëtzt dobaussen|На улице гремит гром и сверкает молния.
 282|o|Aa9XWUhTx2p2VOMUiSDyfw|Mäi Brudder huet säin ale Vëlo ewechginn|Мой брат отдал свой старый велосипед.
-28l|g|mwf6sj7g8w6U9oazeoktLw|Munch Antibiotiquë soll een net mat Mëllechprodukter kombinéieren|Некоторые антибиотики не стоит сочетать с молочными продуктами.
+28l|o|mwf6sj7g8w6U9oazeoktLw|Munch Antibiotiquë soll een net mat Mëllechprodukter kombinéieren|Некоторые антибиотики не стоит сочетать с молочными продуктами.
 294|g|lkJscvSH2AuE9C_ImjbO9w|D'Doktesch huet mech ofgelauschtert|Врач меня послушала.
 2a6|g|FSvbXTzZTP8uRdFiEqRF6g|Bass du op béiden Äerm tätowéiert?|У тебя татуировки на обеих руках?
 2ak|d|O2YQxXmpwI4kMpCy8-zHKg|Ech muss eise Rendez-vous verréckelen, well ech d'nächst Woch am Ausland sinn|Мне надо перенести нашу встречу: на следующей неделе я за границей.
-2aq|z|dbIIiTIH6A7qCQFbrGD41Q|E Gläichspill hëlleft eiser Ekipp net weider|Ничья нашей команде не поможет.
+2aq|o|dbIIiTIH6A7qCQFbrGD41Q|E Gläichspill hëlleft eiser Ekipp net weider|Ничья нашей команде не поможет.
 2b4|w|7PBNxV2RC1ukTAbFpNl7BA|Spär d'Viischt Dier zou, wann s de schlofe gees!|Запри входную дверь, когда пойдёшь спать!
 95|t|yMPJtxBig9xEbXZnBimOrQ|D'Gemeng sicht eng roueg Lag, fir dat neit Altersheem ze bauen|Коммуна ищет тихое место для нового дома престарелых.
 98|w|wFwIs9-c9EV3-FGEHSA92Q|Dee Pullover wäschen ech léiwer am Lavabo op der Hand|Этот свитер я лучше постираю руками в раковине.
@@ -10617,7 +10617,7 @@ yt|f|jIIr3klxTY84pMWUJ0IBLQ|Häls du mech fir blöd?|Ты меня за дура
 1q1|f|_kpnEbDa7a3MUp54vxqV7A|Deen agebilte Mënsch huet eis net emol bekuckt!|Этот зазнайка на нас даже не посмотрел!
 1qa|w|QLGdChMnEHm1hZAUUdzTjQ|Op där Matrass läit ee bequeem|На этом матрасе удобно лежать.
 1qr|f|-tp546tY4YE1pB_Fjq9Cjw|All erwuesse Persoun kann um Concours deelhuelen|В конкурсе может участвовать любой взрослый.
-1qs|v|WPRp4OD0oTQN750GchFB5w|Den Hotelier huet eng exigent Clientèle|У хозяина отеля требовательные гости.
+1qs|f|WPRp4OD0oTQN750GchFB5w|Den Hotelier huet eng exigent Clientèle|У хозяина отеля требовательные гости.
 1qx|a|6b8C72d-CjxkRGgLrE7nlQ|Hien huet mir formell ze verstoe ginn, hie wier anerer Meenung|Он официально дал мне понять, что у него другое мнение.
 1r4|s|GKz9NalCrEC1O7F1k8EzZQ|Si menge sech wéinst hire gescheite Kanner|Они гордятся своими умными детьми.
 1rk|v|SKl4xgwtPb0sYlny-MDW8A|Géint der Owend gëtt et kill|К вечеру становится прохладно.
@@ -10669,7 +10669,7 @@ zv|o|n7N5d6O6_6uTMMNiSdSnAw|Gummi ass e flexibelt Material|Резина — ги
 13a|a|_TpjuznI_7KKqSYdsQTaYg|Op der Bourse schaffen, ass e stressege Beruff|Работа на бирже — нервная профессия.
 13b|o|7wTjJnrWf4wveslyK_Cprw|Dat ass eng super Iddi|Это супер-идея.
 1bd|d|-EC5g9O5T15ffc9YhRkEAQ|Ech muss spéitstens ëm siwen Auer fortfueren, fir matzäit op der Aarbecht ze sinn|Мне надо выехать самое позднее в семь, чтобы вовремя быть на работе.
-1c1|z|RidIdD9JNaZ2QpoX52aapQ|Warscheinlech kréie mer alt erëm kee wäisse Chrëschtdag|Наверное, снежного Рождества у нас опять не будет.
+1c1|o|RidIdD9JNaZ2QpoX52aapQ|Warscheinlech kréie mer alt erëm kee wäisse Chrëschtdag|Наверное, снежного Рождества у нас опять не будет.
 1qd|f|qPhIabUf-FVgN2r_Bu7-IQ|Si huet eng charmant Manéier, fir mat de Leit ëmzegoen|Она очень обаятельно общается с людьми.
 1qm|f|6_MLH5w_-OhVScNfRnfNrw|Si ass eng egoistesch Persoun|Она эгоистичный человек.
 1r3|f|cCmm7UeDaPN0TPmc_7YxVQ|Ëm Chrëschtdag sinn d'Leit méi generéis mat hiren Donen|Под Рождество люди щедрее на пожертвования.
@@ -10681,7 +10681,7 @@ zv|o|n7N5d6O6_6uTMMNiSdSnAw|Gummi ass e flexibelt Material|Резина — ги
 1ry|i|yLIf1uZqisI4RFaj8GC0pA|D'Qualitéit vum Iesse war mëttelméisseg|Еда была так себе.
 1se|d|4BdsGAUjnWp6TF1pfuVI1A|Dee kann awer och ni pünktlech sinn!|Этот никогда не может прийти вовремя!
 1sm|g|7HYcpcSeWonpwcp2twCvnw|Ech iesse keng Séissegkeeten, fir schlank ze bleiwen|Я не ем сладкого, чтобы оставаться стройной.
-1t8|v|wwItCrcGt_UnDDXwr7sIcw|D'Wiederprevisioune sinn net ëmmer zouverlässeg|Прогнозы погоды не всегда надёжны.
+1t8|f|wwItCrcGt_UnDDXwr7sIcw|D'Wiederprevisioune sinn net ëmmer zouverlässeg|Прогнозы погоды не всегда надёжны.
 1to|t|sXkuIX6IXzqs8sk6LPFHFA|Fuer nach e Stéck riichtaus an dann op der nächster Kräizung no riets!|Проезжай ещё немного прямо, а на следующем перекрёстке направо!
 1tw|a|Qp8SlFi1Zxi7IEA79lIAfg|Ech hu mat mengen Aarbechtskolleegen Abschid gefeiert|Мы с коллегами отметили моё прощание.
 1u6|f|j0IePRh4D_C4jN8s3j112w|Hien huet absolut keng Ambitiounen am Liewen|У него нет никаких амбиций в жизни.
@@ -10735,7 +10735,7 @@ ex|k|yzkaaYwgN80llNSNOeBIdw|Hien huet seng Schwammbox an der Kabinn leie gelooss
 1s6|k|nzVEPHFC_TscUtb2tinphQ|Hir Coiffure passt gutt bei hiert ovaalt Gesiicht|Её причёска подходит к овальному лицу.
 1sf|f|GGkcUO7q0DYRzBRh85nnrw|Eise Bouf war an der Pubertéit ganz rebellesch|В подростковом возрасте наш мальчик был настоящим бунтарём.
 1st|v|2TbawqqZadMRgsWOO75nAg|Fir muer si summerlech Temperature gemellt|На завтра обещают летнюю температуру.
-1sv|v|1PopTnwT6vX_0aBGGNtGWA|Esou en temperamentvollt Päerd ass näischt fir Ufänger!|Такая норовистая лошадь не для начинающих!
+1sv|f|1PopTnwT6vX_0aBGGNtGWA|Esou en temperamentvollt Päerd ass näischt fir Ufänger!|Такая норовистая лошадь не для начинающих!
 1sz|k|7Y4OoYlCnjGw1JtcXjZRRA|Bei déi geblummelegt Blus hues de besser, eng unis Box unzedoen|К блузке в цветочек лучше надень однотонные брюки.
 1t0|g|o4bM-VBlBocPV1W1MbeonA|Vum laange Sëtze virum Computer hunn ech mäi Genéck total verspaant|От долгого сидения за компьютером у меня совсем затекла шея.
 1t9|f|uz70gy6Acd4pB1Msfgoqog|Fir et am Liewen zu eppes ze bréngen, muss een éiergäizeg sinn|Чтобы чего-то добиться в жизни, надо быть честолюбивым.
@@ -10785,7 +10785,7 @@ ex|k|yzkaaYwgN80llNSNOeBIdw|Hien huet seng Schwammbox an der Kabinn leie gelooss
 29t|w|_W2M3Qc1E2FgYveCkm0O4A|Eist neit Gelänner gouf vun engem jonke Schlässer geschmitt|Наши новые перила выковал молодой слесарь.
 2a8|s|WAh4M988Hw-GPy_RMV9bLQ|Du muss d'Ikon zweemol uklicken, fir dat Dokument opzemaachen|Чтобы открыть документ, надо кликнуть по значку два раза.
 2b6|t|SHOKlonrfGcLCjyzv1xmqQ|Wann ech mam Bus op d'Aarbecht fueren, muss ech zweemol ëmklammen|Когда я еду на работу на автобусе, мне надо два раза пересаживаться.
-qn|v|QMHNs3puvaZs1hX0NGoZCg|Lee d'Landkaarten ewech bis déi nächst Grouss Vakanz|Убери карты до следующих летних каникул.
+qn|w|QMHNs3puvaZs1hX0NGoZCg|Lee d'Landkaarten ewech bis déi nächst Grouss Vakanz|Убери карты до следующих летних каникул.
 10d|k|ZtiW4-xLzM5sWt8UkjfVKQ|Déi getëppelt Blus geet der richteg gutt!|Эта блузка в горошек тебе очень идёт!
 15f|o|oTjAIG9aZMiO9blW_udi5A|Ech hu keng Zäit fir z'iessen, ausserdeem sinn ech net hongereg|У меня нет времени на еду, к тому же я не голоден.
 1q6|s|6GvwbwR8-n1yhUaLNk6ANQ|D'Televisioun an de Kino sinn audiovisuell Medien|Телевидение и кино — аудиовизуальные медиа.
@@ -10857,22 +10857,22 @@ qn|v|QMHNs3puvaZs1hX0NGoZCg|Lee d'Landkaarten ewech bis déi nächst Grouss Vaka
 28p|f|RfPDP8BrkaOSWm4DmuY4qQ|Dee Mënsch deet mer wierklech leed!|Мне правда жаль этого человека!
 2b2|g|FEJHjUGGzc1BEPiC_zJNlw|Hie kritt de Mond net zou|У него рот не закрывается.
 #3
-pq|a|LEMo2Nl9JN4FqP8glubGtw|Mir hunn nach genuch ze doen|Нам ещё есть чем заняться.
-12v|z|0BhNOb0hR1B6awEM4vlZ5Q|Fir Kanner dréit dat Päerderchersspill ze séier|Для детей эта карусель крутится слишком быстро.
-r8|k|XffsQTGJ9ptNsB9rYPo3_g|Wiem gehéiert dës Jackett?|Чья это куртка?
-144|f|WWR-0_yE4ML9QqWauwMgVg|Esouguer déi bescht Mënsche maache Feeler|Даже лучшие люди ошибаются.
+pq|o|LEMo2Nl9JN4FqP8glubGtw|Mir hunn nach genuch ze doen|Нам ещё есть чем заняться.
+12v|o|0BhNOb0hR1B6awEM4vlZ5Q|Fir Kanner dréit dat Päerderchersspill ze séier|Для детей эта карусель крутится слишком быстро.
+r8|o|XffsQTGJ9ptNsB9rYPo3_g|Wiem gehéiert dës Jackett?|Чья это куртка?
+144|o|WWR-0_yE4ML9QqWauwMgVg|Esouguer déi bescht Mënsche maache Feeler|Даже лучшие люди ошибаются.
 qt|a|JXN3Q7BB6EHN6VLejqCCrQ|Et hu misse laang Verhandlunge geféiert ginn|Пришлось вести долгие переговоры.
 y1|t|QuIJm4z6pVJen8UsSqcdaA|Dee laangen Zuch gouf vun zwou Lokomotive gezunn|Длинный поезд тянули два локомотива.
-x2|f|ig1T1mlSiA8wtoS5aBexVw|Deen do bessert sech ni!|Этот никогда не исправится!
-yn|g|3I10J1wOqax4nMMg5vt5VQ|Et geet der Patientin haut bedeitend besser|Пациентке сегодня гораздо лучше.
+x2|o|ig1T1mlSiA8wtoS5aBexVw|Deen do bessert sech ni!|Этот никогда не исправится!
+yn|o|3I10J1wOqax4nMMg5vt5VQ|Et geet der Patientin haut bedeitend besser|Пациентке сегодня гораздо лучше.
 jb|d|3LwXLH8dWVpvS4HllxuVgw|De Schoulmeeschter kann all Ament kommen|Учитель может прийти в любой момент.
-ye|d|HiBDBqCp2jTwHA4P4_sKng|Ech muss déi aner Woch mat eisem Camper an de Contrôle technique|На следующей неделе мне надо с нашим кемпером на техосмотр.
+ye|o|HiBDBqCp2jTwHA4P4_sKng|Ech muss déi aner Woch mat eisem Camper an de Contrôle technique|На следующей неделе мне надо с нашим кемпером на техосмотр.
 dn|s|8qydO2EapA9vyn1SYV8dHw|Déi nei Regierung gouf gëschter vereedegt|Новое правительство вчера привели к присяге.
 kt|a|z5Spu-W5WK0yBYZldJKWBQ|Dat Gesetz besteet aus 15 Artikelen|Этот закон состоит из 15 статей.
 pu|w|S1JATukBqXJgvA6JOrNp7g|Ech kréien de Schlëssel net méi am Schlass gedréit|У меня ключ в замке больше не поворачивается.
 1dh|t|PyB9AVbcrxyDJhm4Fpdz9w|Kommt, mer waarden een Ament, bis deen Trapp Touriste laanscht ass!|Подождём минутку, пока пройдёт эта толпа туристов!
 5j|s|U9VemBuK3ZBh15ESgPw0Cw|Eist Land huet eng turbulent Geschicht|У нашей страны бурная история.
-16s|a|o4fXPIOQlYKFtxn3ogwK4Q|Hien huet drop an derwidder geschafft|Он работал не покладая рук.
+16s|o|o4fXPIOQlYKFtxn3ogwK4Q|Hien huet drop an derwidder geschafft|Он работал не покладая рук.
 x0|t|w5ixynbH4pMGHOLGv7FyqA|Wéini ass déi Bréck gebaut ginn?|Когда построили этот мост?
 lp|a|QIjkt5iACzqeT4qvurzAUg|De Mëtteg gouf de Gesetzesprojet vum Minister an der Chamber deponéiert|Сегодня после обеда министр внёс законопроект в парламент.
 d1|s|_H6I0k6rOhoUwvZP6k9kTw|Dee jonke Professer ass bei all senge Studente beléift|Молодого профессора любят все студенты.
@@ -10885,9 +10885,9 @@ mj|s|7r7mXJK8QfBHxOJzX7r6Qw|De Schoulmeeschter huet de Schüler fir seng gutt Pr
 32|o|_C2ynFR2efa3-ajf2IqAKw|Ech kann dir deng Decisiounen net ofhuelen|Я не могу принимать решения за тебя.
 129|s|WKxdNxtHkfs4aefx-KLwrA|Wat hues du eng schéin, reegelméisseg Schrëft!|Какой у тебя красивый ровный почерк!
 og|w|o773Cq3cP9Jf2O5DtqHh8A|Brauchs de Hëllef, fir déi nei Fënster anzesetzen?|Нужна помощь, чтобы вставить новые окна?
-16t|z|TLc4WpmKrfkHcLxzqyT7Cw|Wien ass elo drun?|Чья сейчас очередь?
+16t|o|TLc4WpmKrfkHcLxzqyT7Cw|Wien ass elo drun?|Чья сейчас очередь?
 1dj|d|n7KGtRkqWnUNMEat7ph9aw|Dës Verwaltung ass nëmme mueres op|Это учреждение открыто только по утрам.
-zr|g|Rc5EtLXPme_oBCr157jteQ|Ass de Verband net ze vill fest?|Повязка не слишком тугая?
+zr|o|Rc5EtLXPme_oBCr157jteQ|Ass de Verband net ze vill fest?|Повязка не слишком тугая?
 jo|a|UVZUtPrTiElIejAUmFy49A|An engem Staat huet all Bierger Rechter a Flichten|В государстве у каждого гражданина есть права и обязанности.
 mf|w|lmco23TsZMSUVgRj790Hig|Ech krut mäi Vëlo mam Schlass geklaut!|У меня украли велосипед вместе с замком!
 155|d|XDk0m1R_6fFuXaMFKo5B0Q|Mir ginn alt (schonn), dir kënnt jo nokommen!|Мы пока пойдём, а вы догоняйте!
@@ -10897,7 +10897,7 @@ kr|a|jcUQ4ejtyNRklyXYHo8vuA|Den Zeien huet misse viru Geriicht aussoen|Свид�
 n7|a|9206KkR9FbHod1_llJlJxQ|Den Ugeklote gouf fräigesprach|Обвиняемого оправдали.
 i9|g|0MkE0gl-HyY_XYD6YoGgyg|Esou eng Wonn muss gebutt ginn|Такую рану надо зашить.
 jz|a|6vS2QtqYe5fvuTyb1RjRgA|D'Buergermeeschtere vum ganze Land kommen eemol am Joer zesummen|Бургомистры всей страны собираются раз в год.
-15l|f|dkqcJqGntXhDydED70zDDw|Meng Jugend war eng besonnesch glécklech Zäit|Моя молодость была особенно счастливым временем.
+15l|o|dkqcJqGntXhDydED70zDDw|Meng Jugend war eng besonnesch glécklech Zäit|Моя молодость была особенно счастливым временем.
 39|k|JVG8awmPNl84MnuKXhmyQQ|Wéinst de Suen hu si dacks Diskussiounen|Из-за денег у них часто бывают споры.
 g0|f|YcDviZycYJUEjsimCPXzdg|Si hu scho jorelaang Sträit mateneen|Они в ссоре уже много лет.
 js|f|yHbN7v6HWKAxu9iVVYyd6g|Op der Terrass souzen e puer Bopen zesummen, eng Taass Kaffi ze drénken|На террасе сидели несколько дедушек и пили кофе.
@@ -10919,7 +10919,7 @@ k0|t|Fx209lRg3poJv7IVa281qg|D'Schläichspuer ass fir Camione geduecht|Полос
 vv|a|NSu41SpJwyzdcvm-YSQFFQ|Déi maschinell Produktioun muss nach verbessert ginn|Машинное производство ещё надо улучшить.
 dc|t|c_mLstWwt9l-q-wtURGsWw|An deem Quartier wunne vill jonk Leit|В этом районе живёт много молодёжи.
 m6|t|D4eDFUGEU57Oj2Pqk9QjhQ|Esoubal den Alarm geet, fueren d'Pompjeeën eraus|Как только звучит тревога, пожарные выезжают.
-x4|t|I5uJD7bcJoBPVNQPlNtjEQ|Et huet hënt am Duerf gebrannt|Ночью в деревне был пожар.
+x4|o|I5uJD7bcJoBPVNQPlNtjEQ|Et huet hënt am Duerf gebrannt|Ночью в деревне был пожар.
 yo|o|ttbIjOtRwu_sZ50kJfa4mA|Hues du un eppes Bestëmmtes geduecht?|Ты имел в виду что-то конкретное?
 ps|i|VHQtdgY-ts-P52OUG3sFSA|Mäi Metzler huet gutt gedréchent Ham|У моего мясника хорошая вяленая ветчина.
 1df|d|Qzscdlz2D5ICmw3fov8nFA|Ech wäert hënt keen A zoumaachen!|Этой ночью я глаз не сомкну!
@@ -10927,20 +10927,20 @@ m7|a|tIrU_1006Y9SvRVua5DNnQ|Op deem Verbrieche stinn zéng Joer Prisong|За э�
 vn|f|jofHvJPrIRQxCx1EbI_ikA|Si hëlt alles un, wat hir Eltere soen|Она верит всему, что говорят её родители.
 e9|f|BGXWBjr53fmm8Jh_pfQVlw|Däi séiert Handelen huet eis vill Roserei erspuert|Ты действовал быстро и избавил нас от многих неприятностей.
 8l|k|vltgf3ES2wxA4jwlBntISw|Mir ginn eis Kommissiounen an de Supermarché maachen|Мы едем за покупками в супермаркет.
-ro|s|7liRYWkH9Htk78Lr5uRyHQ|Wien derfir ass, soll d'Hand hiewen!|Кто за, поднимите руку!
+ro|o|7liRYWkH9Htk78Lr5uRyHQ|Wien derfir ass, soll d'Hand hiewen!|Кто за, поднимите руку!
 vy|f|vPQFxolggg5aComJQyVJSg|Hien huet Fra a Kanner verlooss|Он бросил жену и детей.
-z5|s|A3Oq4fmxfLt5b__XPOpVTg|Jiddereen hat seng eegen Interpretatioun vum Tëschefall|Каждый толковал этот случай по-своему.
-1c8|s|nFOao0ckHv5azwrvDDnh_A|Säi Geschwätz interesséiert mech häerzlech wéineg|Его болтовня меня мало интересует.
+z5|o|A3Oq4fmxfLt5b__XPOpVTg|Jiddereen hat seng eegen Interpretatioun vum Tëschefall|Каждый толковал этот случай по-своему.
+1c8|o|nFOao0ckHv5azwrvDDnh_A|Säi Geschwätz interesséiert mech häerzlech wéineg|Его болтовня меня мало интересует.
 ne|k|tBBvdO12zYUI3hemu_xpNQ|De Client huet d'Wuer boer bezuelt|Клиент заплатил за товар наличными.
 q6|o|R9DrNG8TpY4AnopZOj9DTg|Firwat kënnt do schwaarzen Damp eraus?|Почему отсюда выходит чёрный дым?
-175|s|L0_XAd9qNswfgBhjzIpNVg|Dat Buch misst eigentlech scho laang eraus sinn|Эта книга, вообще-то, давно должна была выйти.
+175|o|L0_XAd9qNswfgBhjzIpNVg|Dat Buch misst eigentlech scho laang eraus sinn|Эта книга, вообще-то, давно должна была выйти.
 lo|a|rIs9XFMsBa0rb77ORbpOQQ|D'Entreprise huet d'lescht Joer en Ëmsaz vu ronn dräi Milliounen Euro gemaach|В прошлом году оборот предприятия был около трёх миллионов евро.
 90|a|TtVbXsYOmqP_pg8yPLsi5A|De Betrib stécht an enger finanzieller Kris|Предприятие переживает финансовый кризис.
 m1|a|X9_sCoDo8ci2qid8iWSfpg|Ech hu schonn zéng Joer d'Pensioun|Я уже десять лет на пенсии.
-qk|z|IYUcsuPicBIWNwQ_W2_5fg|Mir erwaarde fir den Owend léiwe Besuch|Сегодня вечером мы ждём дорогих гостей.
+qk|o|IYUcsuPicBIWNwQ_W2_5fg|Mir erwaarde fir den Owend léiwe Besuch|Сегодня вечером мы ждём дорогих гостей.
 y7|i|l9PTGjNq_4QOJHZ0a_0QpA|Schëtt d'Gréiwen op d'Gromperen!|Высыпь шкварки на картошку!
-qv|v|NBL8bNbte53xNNLtyzlQfw|De Bauer fëllt d'Gromperen a Säck|Крестьянин насыпает картошку в мешки.
-r6|w|vcLBj9u75pr4IavxZdhtgQ|De Vendeur huet eis erkläert, wéi d'Wäschmaschinn funktionéiert|Продавец объяснил нам, как работает стиральная машина.
+qv|o|NBL8bNbte53xNNLtyzlQfw|De Bauer fëllt d'Gromperen a Säck|Крестьянин насыпает картошку в мешки.
+r6|o|vcLBj9u75pr4IavxZdhtgQ|De Vendeur huet eis erkläert, wéi d'Wäschmaschinn funktionéiert|Продавец объяснил нам, как работает стиральная машина.
 t|a|GvemdhcP3dlxWkQ9vhL78A|D'Associatioun huet de Kommitee ofgewielt|Объединение переизбрало комитет.
 cb|g|mBKgrqRqPwMxyyZgJd2dZA|D'Patientin kritt staark Medikamenter géint d'Péng|Пациентка получает сильные лекарства от боли.
 mn|a|LaW5j_9c4_o5GQsf1QjsNQ|E Schräiner huet d'Brieder op d'Mooss geschnidden|Столяр распилил доски по размеру.
@@ -10952,13 +10952,13 @@ nd|v|xePK9IH-hdNo-_jZTKlF_w|Mir hunn hannen am Gaart e klenge Weier ugeluecht|В
 w5|i|nwbLR2fOFO-rECmUb5yCrA|Mir hunn de Kanner e Stéck Taart versuergt|Мы припасли детям по куску пирога.
 d5|w|6qPfwM5CbaPHkBPrfHdkAg|Den neie Proprietär huet d'Schëff frësch lackéiert|Новый владелец заново покрасил корабль.
 is|f|mYo9PtzlPcim8B6EYHScsQ|Et ass mir net baang ëm meng Zukunft|Я не боюсь за своё будущее.
-z7|s|Xa5UFXQZG4SP2MJho5zTKg|De Schoulmeeschter freet d'Schüler eenzel op|Учитель спрашивает учеников по одному.
+z7|o|Xa5UFXQZG4SP2MJho5zTKg|De Schoulmeeschter freet d'Schüler eenzel op|Учитель спрашивает учеников по одному.
 1a|a|UB4Y8M8K1kV_EDKrcKo7bQ|Dee Patron war bekannt fir eng schlecht Behandlung vu senge Leit|Этот начальник был известен плохим обращением с людьми.
 3t|g|hoAwwhrRJOot6_sw7T6wvw|Iess e Stéck Schockela, dat gëtt der erëm Energie!|Съешь кусочек шоколада, это вернёт тебе силы!
 8n|k|yRHIs9vIj4GkQWsEX4_nmQ|Hien huet säi Kont kräfteg iwwerzunn|Он ушёл в большой минус по счёту.
 h0|t|7x9epn8FdMfLGc7WNb7h-A|Beim Transport gouf d'Wuer beschiedegt|При перевозке товар повредили.
 ny|i|uXU8EqPFDDlezEcBftUQRw|De Fong vum Dëppen ass aus Metall|Дно кастрюли из металла.
-12e|s|1QBHXxL2ZsZc8sZnaNKqfA|Bei de Wale stëmmt hie riets|На выборах он голосует за правых.
+12e|t|1QBHXxL2ZsZc8sZnaNKqfA|Bei de Wale stëmmt hie riets|На выборах он голосует за правых.
 1be|d|RcpZCUfVU_9XtIwv8Xvg2Q|Eist Klengt kann sech stonnelaang mat klengen Autoen ameséieren|Наш малыш может часами играть с машинками.
 9b|v|Gv40xH3cSx3v_lSl-YhiTg|Maach emol eng Lëscht mat deene Saachen, déi mer fir d'Vakanz brauchen!|Составь-ка список вещей, которые нам нужны в отпуск!
 ip|a|NoUwwCkA_RsAmhR8nMSfgA|An där Verwaltung si chaotesch Zoustänn|В этом управлении полный беспорядок.
@@ -10970,41 +10970,41 @@ w2|f|xEJ2g_K0y8CoXUDLp-nbYA|Verspriech näischt, wat s de net kanns halen!|Не 
 1eh|o|AjHtOT3Okuh0TFM_Yv-0zg|Hier kommen ech net méi erëm|Сюда я больше не приду.
 47|s|k-855ZZVeKjStKvJDaqhKw|Ech hu meng Etüden am Ausland gemaach|Я учился за границей.
 c1|w|zqvyGZxNpQ0nRCXiir36yg|Zënter enger Stonn hu mer eng elektresch Pann|Уже час у нас нет света.
-u4|k|vaeqyA79Ta24RnLJPxSNdg|D'Regierung huet d'Ausgabe vum Staat reduzéiert|Правительство сократило государственные расходы.
+u4|o|vaeqyA79Ta24RnLJPxSNdg|D'Regierung huet d'Ausgabe vum Staat reduzéiert|Правительство сократило государственные расходы.
 5e|t|skxSGHb2snf8hue-zhKccw|Ech hat haut nach keng Geleeënheet, fir op d'Post ze goen|У меня сегодня ещё не было возможности сходить на почту.
 kx|f|0T5PV1X6UJ2QZhTnuQIZbQ|Ech war eng Grimmel enttäuscht iwwer mäi Resultat|Я чуть-чуть разочарован своим результатом.
 tr|v|d-FePMQOk3-boZxjbC1zCA|Mir hunn eis al Kaz picke gelooss|Мы усыпили нашу старую кошку.
 xc|w|l6oP-o91NMHg-MP004bN9w|Si hunn eis nei Wäschmaschinn installéiert|Они установили нашу новую стиральную машину.
-xu|z|InCL-RomtX0pB7eIv-kX3g|Um Nationalfeierdag huet d'Buergermeeschtesch Gielercher verdeelt|В национальный праздник бургомистр раздавала бокальчики.
+xu|o|InCL-RomtX0pB7eIv-kX3g|Um Nationalfeierdag huet d'Buergermeeschtesch Gielercher verdeelt|В национальный праздник бургомистр раздавала бокальчики.
 mu|v|EANZ80ZhZuqmTnlH26qX0Q|De Bauer huet d'Kéi an de Stall gedriwwen|Крестьянин загнал коров в хлев.
 2a|i|E8D5K4LsTU9Fotyd_IgfRQ|De Buffet gëschter Owend war excellent|Фуршет вчера вечером был отличный.
 mm|w|US1ysdT6sODjJ6gW7f_VVA|Zéi d'Schrauf mat engem Tournevis un!|Затяни винт отвёрткой!
 pa|g|Gnh24Lgqf2dPKn8sMzKC7Q|Blesséier dech net mat deem schaarfe Messer!|Не поранься этим острым ножом!
 tg|o|-_hekDCDib2aPAY8KlbZ9g|Dat Theema ass ofgeschloss fir mech!|Эта тема для меня закрыта!
 uw|v|qL7l2bESuXqqNxD5EDoKEw|Verschidden Déiere spieren, wann en Äerdbiewe kënnt|Некоторые животные чувствуют, когда будет землетрясение.
-xl|t|e9EWYgM9gVET2Jl6kGMncQ|Ech hu vergiess, en Timber op de Bréif ze pechen|Я забыл наклеить на письмо марку.
+xl|o|e9EWYgM9gVET2Jl6kGMncQ|Ech hu vergiess, en Timber op de Bréif ze pechen|Я забыл наклеить на письмо марку.
 y4|t|tZIw8w4pn1TDkrrvjNMmZw|De Camion gëtt muer eréischt gelueden|Грузовик загрузят только завтра.
 z6|d|3z_eWd-fzRExwiqMJydmjQ|Et war keng eenzeg Wollek um Himmel|На небе не было ни единого облачка.
 5m|g|8PFXfL0RO1vaVsX4sKVinQ|Den Dokter huet mech gekuckt an direkt no mengem Gewiicht gefrot|Врач посмотрел на меня и сразу спросил о моём весе.
 m8|d|qNM3OEcNwZQZaL772RL3CA|D'Walresultater sinn op dëser Tabell a Prozenter ausgedréckt|Результаты выборов в этой таблице даны в процентах.
-uj|k|fXgthybFveIE4vH2i52kLA|Dat neit Gesetz schützt de Konsument besser|Новый закон лучше защищает потребителя.
-wx|i|xoB0Q9LD-KJ6FrDYhviFPg|Bei eis fält d'Nuechtiessen haut aus|У нас сегодня ужин отменяется.
+uj|o|fXgthybFveIE4vH2i52kLA|Dat neit Gesetz schützt de Konsument besser|Новый закон лучше защищает потребителя.
+wx|o|xoB0Q9LD-KJ6FrDYhviFPg|Bei eis fält d'Nuechtiessen haut aus|У нас сегодня ужин отменяется.
 17o|d|z-0mCB0D2hnSUsl0i3enOg|Elo ass d'Woch scho bal eriwwer|Вот неделя уже почти и прошла.
-19a|s|ODN-crBOu0p8aGgyHBQ18w|Et huet een de Riedner kaum héieren|Оратора было еле слышно.
+19a|o|ODN-crBOu0p8aGgyHBQ18w|Et huet een de Riedner kaum héieren|Оратора было еле слышно.
 92|w|S5DBD5XQKcVOtP8muhRIMg|Wéini hues de wëlles, deng Kummer ze raumen?|Когда ты собираешься убрать свою комнату?
 mx|a|WWNqZkwXLqaRPcc_RJeIQQ|Am Appell gouf dem Verurteelte seng Strof confirméiert|Апелляция оставила приговор осуждённому в силе.
-q0|z|AXMLc3GJiXZ1tr5JUsw9Cw|Bei Stëmmegläichheet entscheet de President vun der Jury|При равенстве голосов решает председатель жюри.
+q0|o|AXMLc3GJiXZ1tr5JUsw9Cw|Bei Stëmmegläichheet entscheet de President vun der Jury|При равенстве голосов решает председатель жюри.
 z8|f|V816M-QjjEGmnu_XPWHTEQ|Kuck net esou eescht dran!|Не смотри так серьёзно!
 fx|i|01RMEN4yxbQjdXwg4CrzHA|An dësem Café ass ëmmer eng gemittlech Stëmmung|В этом кафе всегда уютная атмосфера.
 s4|a|oDkFk-AFg0Eg4uMWwU5rqA|Si hunn dem Léierbouf gekënnegt|Ученика уволили.
-s8|z|QbpCNiVQxAkAQfp9fn1aHg|Et huet een d'Suen aus dem Afferstack geklaut!|Кто-то украл деньги из кружки для пожертвований!
+s8|k|QbpCNiVQxAkAQfp9fn1aHg|Et huet een d'Suen aus dem Afferstack geklaut!|Кто-то украл деньги из кружки для пожертвований!
 yl|o|5T3ENvL0w3LWCFD1ucn7ag|Ech si bereet, fir bei där Aktioun matzemaachen!|Я готов участвовать в этой акции!
-192|d|E9JZkK-pEFQWVNxTcNOYew|Ech hunn haut iwwerhaapt keng Zäit!|У меня сегодня вообще нет времени!
+192|o|E9JZkK-pEFQWVNxTcNOYew|Ech hunn haut iwwerhaapt keng Zäit!|У меня сегодня вообще нет времени!
 a6|a|wRaN1nREXCT8RzxEQdSylA|Ech ka mer déi nächst Woch net fräihuelen, well meng Mataarbechterin scho Congé huet|На следующей неделе я не могу взять выходной: сотрудница уже в отпуске.
 do|s|P-AUAkpaZa6nxQMgDAP3iw|Verschidde Géigner vum politesche Regimm goufe festgeholl|Некоторых противников политического режима арестовали.
 ik|o|qg-Ot5uOlzCUnM69DFCgPw|Mir hunn alleguer ee gemeinsaamt Zil|У всех нас одна общая цель.
 ou|w|xaMZ0C4TI9YDeYL7kBm45g|Schëtt de Krou aus!|Вылей кувшин!
-p7|i|j1GgGZSLPSlMQgSIuBNuwA|Beweis mir, datt s du dee Kuch eleng gebak hues!|Докажи, что ты сам испёк этот пирог!
+p7|o|j1GgGZSLPSlMQgSIuBNuwA|Beweis mir, datt s du dee Kuch eleng gebak hues!|Докажи, что ты сам испёк этот пирог!
 13g|f|g6OhT0DQVePi7onpJeyxLQ|Kanner mat uergen Eltere sinn net ze beneiden|Детям со строгими родителями не позавидуешь.
 5b|f|hwpfKeS7akoQtQHaWfioXQ|Angscht ass e Gefill, dat dee Mann net kennt!|Страх — чувство, которого этот мужчина не знает!
 8h|k|VvW1bw5zYNBiu5UhrliLXw|Kanns de mir de Knapp ubitzen, wannechgelift?|Пришьёшь мне пуговицу, пожалуйста?
@@ -11012,15 +11012,15 @@ p7|i|j1GgGZSLPSlMQgSIuBNuwA|Beweis mir, datt s du dee Kuch eleng gebak hues!|Д�
 bd|d|xXGhwFyHsM-Pa2ZA_UKGKQ|Ech kommen am fréien Nomëtteg bei der laanscht|Я зайду к тебе сразу после обеда.
 k2|z|00RN2LG9Ng50TibrT4O0Kg|D'Chorale huet en neien Dirigent kritt|У хора новый дирижёр.
 rd|f|m9IvCwJ7x9AkB66-kc1v4w|Et gewinnt een sech un alles!|Ко всему привыкаешь!
-vh|i|dVRvD8f5uBKExYtCc0np0w|Däerf ech Iech eng Taass Kaffi ubidden?|Можно предложить вам чашку кофе?
-vq|v|19L3T8w3p6-ddip6p9gCNw|Du kanns meng Kaz roueg upaken, se kraazt net|Можешь спокойно трогать мою кошку, она не царапается.
+vh|o|dVRvD8f5uBKExYtCc0np0w|Däerf ech Iech eng Taass Kaffi ubidden?|Можно предложить вам чашку кофе?
+vq|o|19L3T8w3p6-ddip6p9gCNw|Du kanns meng Kaz roueg upaken, se kraazt net|Можешь спокойно трогать мою кошку, она не царапается.
 130|s|Jgmn4_lmLRGZJZFR8W0bTA|Mir setzen eis fir de soziale Fridden an|Мы выступаем за социальный мир.
 s7|a|eGS2KpMMN2jMfASB4xuWOg|D'Dossiere sinn dem Alphabet no klasséiert|Папки разложены по алфавиту.
 xn|o|KbUJCxZq1arux6ThtOiksA|Hëllef mer, déi al Fässer an den Haff ze rullen!|Помоги мне закатить старые бочки во двор!
 ze|a|jNGqb3s7-cpPxKcqmcweZQ|Et gouf ëffentlech doriwwer ofgestëmmt|Об этом голосовали открыто.
-15b|z|f4EJyL1KgsnOWZ-7DWWnyA|Mäi Pätter huet anscheinend am Lotto gewonnen|Мой крёстный, похоже, выиграл в лото.
-16r|z|KSJA5qheO_AtjvYQO9G6TQ|Wéinst där schlechter Organisatioun ass et um Fest drënner an driwwer gaangen|Из-за плохой организации на празднике всё шло вверх дном.
-17r|a|AVpkEO1uF3xnb4O8LZbOPA|Esouguer mäi lidderege Kolleeg war prett fir matzegoen!|Даже мой ленивый коллега был готов пойти с нами!
+15b|o|f4EJyL1KgsnOWZ-7DWWnyA|Mäi Pätter huet anscheinend am Lotto gewonnen|Мой крёстный, похоже, выиграл в лото.
+16r|o|KSJA5qheO_AtjvYQO9G6TQ|Wéinst där schlechter Organisatioun ass et um Fest drënner an driwwer gaangen|Из-за плохой организации на празднике всё шло вверх дном.
+17r|o|AVpkEO1uF3xnb4O8LZbOPA|Esouguer mäi lidderege Kolleeg war prett fir matzegoen!|Даже мой ленивый коллега был готов пойти с нами!
 7x|s|iSZx0zbZTnFIBeWS3N4J5g|Et wier eng Katastroph, wann ech den Examen net géif packen!|Если я не сдам экзамен, это будет катастрофа!
 d7|t|HruCucAVUY7VwkiEHepNRA|Deen Deel vum Gebai ass fir de Public net zougänglech|Эта часть здания закрыта для публики.
 en|d|foDtj7BrQX-vcEzEkk9bZQ|D'Kand ass nach hallef am Schlof|Ребёнок ещё наполовину спит.
@@ -11032,7 +11032,7 @@ sm|w|iaMP1XFrHTORcMHRC3b19A|Wéinst der Fiichtegkeet geet d'Tapéit lass|От с
 f7|t|fqldmry3A6Lm-pUeGkTsKQ|Ech sinn op der Sich no engem sécheren Auto fir eise Jéngsten|Я ищу безопасную машину для нашего младшего.
 oa|z|UZVX5pOxOY7MMPnt8w7ohw|Deen Owend war ech bei Bekannten agelueden|В тот вечер я был в гостях у знакомых.
 oi|w|cAgxwmMFZZmmeouVeLF2wQ|Zënter si d'Mauer agebrach hunn, ass hire Salon vill méi grouss|С тех пор как они снесли стену, их гостиная стала гораздо больше.
-p0|s|AUfL3ZQlvJZSZSPkjnB-wA|D'Initiativ ass vun alle Bierger begréisst ginn|Инициативу одобрили все граждане.
+p0|f|AUfL3ZQlvJZSZSPkjnB-wA|D'Initiativ ass vun alle Bierger begréisst ginn|Инициативу одобрили все граждане.
 u7|g|tQ8xzobwx3n9WLiatwePnQ|De Verwonnte war net méi ze retten|Раненого уже нельзя было спасти.
 yq|o|pU_JNdxueXp-HfccV_4oHg|Ech si ganz bewosst net dohigaangen|Я намеренно не пошёл туда.
 19w|d|GqLxMrPpYIJsy3xFg74Xow|3 mol 3 ass 9|3 умножить на 3 будет 9.
@@ -11043,15 +11043,15 @@ jv|k|hqd5R4fWqjE843sf21hhVQ|Op de Braderië kann ee gutt Geschäfter maachen|Н�
 lh|s|fipbkg_jfIT-wWhKl8iWQQ|Virun der Stonn huet d'Léierin d'Hefter verdeelt|Перед уроком учительница раздала тетради.
 s9|z|crwOw-7x942Lo4c9RMFybA|Déi Melodie kléngt mer nach am Ouer|Эта мелодия всё ещё звучит у меня в ушах.
 vd|a|Cn8zO8cNYYnds46DJ8g6Pw|Beim Concours gëtt de Kandidaten hir Allgemengbildung getest|На конкурсе проверяют общие знания кандидатов.
-wt|i|tgH4rAoZ2Qyw_Us5Vfft2Q|D'Fläsch ass ëmgefall an ausgelaf|Бутылка упала и вытекла.
+wt|o|tgH4rAoZ2Qyw_Us5Vfft2Q|D'Fläsch ass ëmgefall an ausgelaf|Бутылка упала и вытекла.
 xp|w|tqGMkvGci-XcaXWZFZln-g|Ech hunn de ganze Mëtteg Plënnerkëschte geschleeft|Я полдня таскал коробки с вещами для переезда.
-13q|i|kJQKGKKO1zN0AddOjfrbNQ|Dës Mark Nuddele fënnt ee mëttlerweil weltwäit|Макароны этой марки теперь есть по всему миру.
+13q|o|kJQKGKKO1zN0AddOjfrbNQ|Dës Mark Nuddele fënnt ee mëttlerweil weltwäit|Макароны этой марки теперь есть по всему миру.
 2p|k|NyCjhZbDrAczRFB7S5xuaA|Dëse Bicherbuttek huet e grousse Choix|В этом книжном большой выбор.
 46|v|BK5e2m5V7H-xig_t-2jGpQ|Mir hu muer eng grouss Etapp virun eis|Завтра нам предстоит большой этап.
 jq|f|FwxeXAIXjS4sprbxiP_69g|Op der Terrass souzen e puer Bomen zesummen, eng Taass Kaffi ze drénken|На террасе сидели несколько бабушек и пили кофе.
 mo|v|VCZhBsub2Vej7lGzmzRMCw|Ech war schonn dräimol an der Schwäiz|Я уже три раза был в Швейцарии.
 xt|a|VjIW2CyfEiojjHOy3e7h3g|De Mecanicien huet déi labber Schrauwen ugezunn|Механик подтянул разболтавшиеся винты.
-194|f|9qAfToUUu7nGCfF33sXdfQ|Hunn ech dech jee am Stach gelooss?|Я тебя когда-нибудь подводил?
+194|d|9qAfToUUu7nGCfF33sXdfQ|Hunn ech dech jee am Stach gelooss?|Я тебя когда-нибудь подводил?
 44|z|MF4UgvpsbknmFj2EjIXWAQ|Deen Acteur huet vill Erfolleg|У этого актёра большой успех.
 76|z|kgOcVOT2xBEDHc7LxxbFRA|D'Hallschent vun den Invitéen ass ze spéit op d'Feier komm|Половина приглашённых опоздала на праздник.
 bb|v|MJ5KL1Iymml2tDFXoblwlQ|Den Niwwel ass amgaang ze falen|Ложится туман.
@@ -11068,9 +11068,9 @@ j5|t|nLPcPUC5qrKCvQP3i8JyUQ|Déi hënnescht Achs vu mengem Auto ass gebrach|У �
 jc|s|k1V2jELmDU9EPLRrn1F5JA|Beim Appell hunn zwou Schülerinne gefeelt|На перекличке не было двух учениц.
 wg|g|5ugrf0IqoAPsraQ6VTx9tQ|D'Kand kräischt, well et sech wéigedoen huet|Ребёнок плачет, потому что ушибся.
 xr|v|A_zYWc0-OUe9eDILTnzNCQ|D'Mëllechkéi ginn zweemol am Dag gestrach|Молочных коров доят два раза в день.
-12t|z|SRpNBgDSi0svPuq7kog-iw|An deem Parcours sinn e puer schwiereg Passagen|На этой трассе есть несколько трудных мест.
-133|a|IWgxjh5eA2dqTI41BI0jzQ|Hie wëllt spéider gär Banker ginn|Позже он хочет стать банкиром.
-16i|f|xvJ92ZQa8PQ8WNQDm0bR-g|Hien ass aggressiv ginn, dobäi ass et awer esou e rouege Kärel|Он стал агрессивным, а ведь он такой спокойный парень.
+12t|o|SRpNBgDSi0svPuq7kog-iw|An deem Parcours sinn e puer schwiereg Passagen|На этой трассе есть несколько трудных мест.
+133|d|IWgxjh5eA2dqTI41BI0jzQ|Hie wëllt spéider gär Banker ginn|Позже он хочет стать банкиром.
+16i|o|xvJ92ZQa8PQ8WNQDm0bR-g|Hien ass aggressiv ginn, dobäi ass et awer esou e rouege Kärel|Он стал агрессивным, а ведь он такой спокойный парень.
 gv|v|Sr7nEcRqmfeS9YYwEWfj0Q|Déi ganz Géigend lieft vum Tourismus|Вся округа живёт туризмом.
 lf|a|C_8CbwfHPsb2z6vixJm84w|Ënner deene Konditioune kann ech net schaffen!|На таких условиях я работать не могу!
 mh|a|jdF9ZRYeRIST_P6fPl5I6Q|Mäi Papp huet 40 Joer laang op der Schmelz geschafft|Мой папа 40 лет проработал на металлургическом заводе.
@@ -11088,16 +11088,16 @@ np|s|IDrAC3Rmi-ZJgeOVxqY1xA|Wou hues du geléiert, esou gutt Englesch ze schwät
 qe|o|nALDHG1UCl0WC84BuvV0oQ|Esou eppes hunn ech nach ni erlieft!|Такого со мной ещё не бывало!
 ua|d|NUPNITUE0ToaY-RX4PBUXA|Graff geschat sinn dat do 100 Meter|На глаз тут метров сто.
 vs|a|ebma8RrJ_hmvycRYTyDrjA|Dee Knaschtert ass mech bei de Patron uschmiere gaangen!|Этот гад наябедничал на меня начальнику!
-12b|k|XmoZOl6rkDNJsAIdtL-kqA|De Präis ass net ëmmer relativ zur Qualitéit|Цена не всегда соответствует качеству.
+12b|o|XmoZOl6rkDNJsAIdtL-kqA|De Präis ass net ëmmer relativ zur Qualitéit|Цена не всегда соответствует качеству.
 13t|s|6B1l4tbxxSlCmteMNwQm0g|Déi Entdeckung ass eng wëssenschaftlech Sensatioun|Это открытие — научная сенсация.
 3a|t|i2f6gDDzIDDmHuMGqO8Kig|Aus där Distanz kann een dat guer net erkennen!|С такого расстояния этого совсем не разглядеть!
 ci|a|ro6RqEXEhLkKmr2nmWHgxg|D'Fra huet all d'Plaintë géint hire Mann nees zeréckgezunn|Женщина забрала все жалобы на своего мужа.
 he|a|4Lf3TL_BvfX71BxUx8c6Tw|Als Erzéier huet een eng grouss Verantwortung|На воспитателе лежит большая ответственность.
 it|g|xr_i3PVpVgtO1slO9vwBNA|Eis Associatioun bitt de Betraffenen eng (moralesch) Ënnerstëtzung an der Krankheet|Наше объединение поддерживает больных в их болезни.
 l4|v|Q_rhi6WW2V0V5hm4b_y6zQ|Am Hannergrond huet een d'Alpe gesinn|На заднем плане были видны Альпы.
-x5|v|GhgSDX7_Ir4FuInhEzeSUA|Mir mussen eis Reservatioun nach confirméieren|Нам ещё надо подтвердить нашу бронь.
+x5|o|GhgSDX7_Ir4FuInhEzeSUA|Mir mussen eis Reservatioun nach confirméieren|Нам ещё надо подтвердить нашу бронь.
 y3|z|2yhUsvQHatHseTan3lCskA|Ech ënnerhuelen dëse Weekend eppes mat menge Kolleegen|В эти выходные я чем-нибудь займусь с друзьями.
-11q|g|EI2Xey7CLH76soctp-gVGA|Meng natierlech Hoerfaarf ass brong|Мой натуральный цвет волос каштановый.
+11q|o|EI2Xey7CLH76soctp-gVGA|Meng natierlech Hoerfaarf ass brong|Мой натуральный цвет волос каштановый.
 14o|z|NP1wGM-AKeeinIozA_B5Xg|Ech kommen aus enger musikalescher Famill|Я из музыкальной семьи.
 18j|o|jXCsnoZoNjoE-P7rCnwIbg|Heihi kommen ech net méi erëm!|Сюда я больше не приду!
 0|d|gPOr6Px5Xv7wNr3HWi6w9Q|Dat war en historeschen Abléck|Это был исторический момент.
@@ -11109,8 +11109,8 @@ qu|s|JURW_bHR_yNDwCK2XaP8Dg|D'Universitéite fërderen de kulturellen Austausch|
 vl|f|NVjRRVHsxdvNAIgBwG-RFw|Hien huet seng Frëndin verwonnert ugekuckt|Он удивлённо посмотрел на подругу.
 wc|o|WOx9STil6dgAaRIe-xz8xw|Ech hat dech gewarnt, elo muss de d'Konsequenzen droen!|Я тебя предупреждал, теперь отвечай за последствия!
 x9|a|VUoVDjxTgn68J37_o4ozvw|De Patron huet en Aarbechter entlooss|Начальник уволил рабочего.
-13f|i|fG4jFo_5CO3OKkpS6cRo_g|Bouneschlupp ass en typesche Lëtzebuerger Plat|Буонешлупп (суп из фасоли) — типичное люксембургское блюдо.
-1bx|f|ZCw2-JwTMW6EIPBzpKvlbQ|Eis Kanner sinn dräi Joer vuneneen|У наших детей разница в три года.
+13f|o|fG4jFo_5CO3OKkpS6cRo_g|Bouneschlupp ass en typesche Lëtzebuerger Plat|Буонешлупп (суп из фасоли) — типичное люксембургское блюдо.
+1bx|o|ZCw2-JwTMW6EIPBzpKvlbQ|Eis Kanner sinn dräi Joer vuneneen|У наших детей разница в три года.
 1|z|gBAX4pv7YDqnJrTqisfprA|Ech hu mer en Abonnement am Theater geholl|Я взял абонемент в театр.
 s|a|LLi1uzI1-POvN_9YJlIy0A|D'Ministesch huet hiren Assistent derbäi|С министром её ассистент.
 dx|a|WF91qv8-G-2sniaXcMsz4A|Kuck emol an der Reserv, ob mer nach Kopéierpabeier hunn!|Посмотри в запасах, есть ли у нас ещё бумага для копий!
@@ -11118,15 +11118,15 @@ eu|z|cxUWCPJp88v8c82gbxmq3g|Mir loossen eis et kee Joer entgoen, en Tour iwwer d
 mw|a|N05f20riND2eJoT-dTunng|Wärend dem Streik hunn d'Aarbechter d'Fabrick besat|Во время забастовки рабочие заняли фабрику.
 na|z|T37ZmeFfZBDb5tT4Eh8Nmg|D'Brautpuer danzt traditionell déi éischt Walz|По традиции молодожёны танцуют первый вальс.
 od|s|NIaQXfx_J1oDQYWuH80fcw|D'Regierung huet eng Reform annoncéiert|Правительство объявило реформу.
-pz|z|c1CAXbwGVhdkBvwar4KwZw|D'Ekipp huet hir Supporteren net enttäuscht|Команда не разочаровала болельщиков.
-q7|v|HdrtoPJxaa1rEBMNpRpUyQ|Vun der Festung hu mer e puer Maueren erhalen|От крепости сохранилось несколько стен.
+pz|f|c1CAXbwGVhdkBvwar4KwZw|D'Ekipp huet hir Supporteren net enttäuscht|Команда не разочаровала болельщиков.
+q7|o|HdrtoPJxaa1rEBMNpRpUyQ|Vun der Festung hu mer e puer Maueren erhalen|От крепости сохранилось несколько стен.
 rv|s|Ey1VHqt9bA9F8xCymVi4bQ|D'Antenn ass am Gehais vum Handy integréiert|Антенна встроена в корпус телефона.
 th|a|Dluqm0sBul52HM4r4F4Z_g|Déi zwee Bridder hunn de Betrib eleng opgebaut|Два брата сами построили это предприятие.
 wf|g|SQ1OLRd6wLpx9ttDprjLKA|Den Infirmier huet mer de Verband ze fest gewéckelt|Медбрат слишком туго намотал мне повязку.
 wn|f|9BGoxWzzEePiT-zP1rCPfA|Datt hien dat do behaapt, dat wonnert mech|Меня удивляет, что он это утверждает.
 yy|o|ewFotde7h9OEO5Yfv2sZKw|Et geet elo definitiv duer mat deem Gejäiz!|Всё, хватит уже этого крика!
 108|f|d4hvCmgQem3UKMWgEjqhUg|Hien ass e gemittleche Kärel|Он добродушный парень.
-11u|v|1fu2CE5_ENYlOpuu9hcmbw|De Fliger flitt niddereg iwwer d'Haiser|Самолёт летит низко над домами.
+11u|o|1fu2CE5_ENYlOpuu9hcmbw|De Fliger flitt niddereg iwwer d'Haiser|Самолёт летит низко над домами.
 h|d|Ey_OHHUTHhpgyCAFQkR6sw|Jidderee versicht, säin Alldag esou agreabel ewéi méiglech ze gestalten|Каждый старается сделать свои будни как можно приятнее.
 1v|v|brhbONjs3y2OFr4bLdhYkQ|Hien huet beim Gäertner e Blummestack kaaft|Он купил у садовника цветок в горшке.
 5n|k|Rt4TkitbvA3WvSibbR0XWw|Eise Budget ass am Gläichgewiicht|Наш бюджет сбалансирован.
@@ -11138,11 +11138,11 @@ nq|s|8cct-1Gt3qsxFrXeqBZeHQ|Am Franséische gëtt et véier grammatesch Fäll|В
 sa|o|Gt9uRW2qFuQRnNH6imJroQ|Et huet een et héiere knuppen|Было слышно, как хлопнуло.
 v0|t|K7fjuDfR-b7DxClN4oT9Ew|Wann et kal ass, kréien ech de Motor heiansdo net gestart|Когда холодно, у меня иногда не заводится мотор.
 x3|v|-UPiLR-X8BJWDF1VMKSKGQ|Ech hunn deen Hond nach ni héiere billen|Я ещё ни разу не слышал, чтобы эта собака лаяла.
-xy|t|UqJWHHE6Rtdf_SVCTURIVA|D'Landepist um Flughafe soll verlängert ginn|Посадочную полосу в аэропорту хотят удлинить.
+xy|o|UqJWHHE6Rtdf_SVCTURIVA|D'Landepist um Flughafe soll verlängert ginn|Посадочную полосу в аэропорту хотят удлинить.
 yf|f|4-PAAI8U1i1o3PgystAPUQ|D'Kanner hu sech haut ganz anstänneg beholl|Дети сегодня вели себя вполне прилично.
 14i|w|puwrDQKV47KNQHVJyYexaw|Deng Schlëssele leien am ieweschten Tirang|Твои ключи лежат в верхнем ящике.
 14j|s|LFttQTK8IeksTAA2cgCZ9A|Hire Bouf beherrscht zwou klassesch Sproochen|Их сын владеет двумя классическими языками.
-189|t|JTggKlSR90Q7GA71tbl_zQ|Den Accident war glécklecherweis net allze schlëmm|К счастью, авария была не слишком серьёзной.
+189|o|JTggKlSR90Q7GA71tbl_zQ|Den Accident war glécklecherweis net allze schlëmm|К счастью, авария была не слишком серьёзной.
 5d|f|ZjS-kJo55sr098vVoNHuGA|Deen Typ huet näischt am Gehier!|У этого типа пусто в голове!
 7a|k|gmggGZPAYJNYgm2x3MI9pA|Ech hunn den Iwwerbléck iwwer meng Finanze verluer|Я потерял контроль над своими финансами.
 e8|g|GRt9rdAL8H9myKEAdOyuYA|Zënter sengem Accident sëtzt mäi Brudder am Rollstull|После аварии мой брат в инвалидной коляске.
@@ -11152,7 +11152,7 @@ li|v|k35V5aTRa1ig5BMzUIgzjw|Am Park muss de däin Hond un der Léngt halen|В п
 lm|t|1NJ2ysMYDU-XF-VCiZEH1w|Am Summer drénken ech gär en Aperitif op enger Terrass op der Maartplaz|Летом я люблю выпить аперитив на террасе на рыночной площади.
 qg|s|y-RoQsgdegacVacgRkBKYw|Dir kënnt Iech déi néideg Formulairë vun eiser Internetsäit eroflueden|Нужные бланки можно скачать с нашего сайта.
 t8|o|zJJmil0FvP6Ma1T50nMAfQ|Hien huet iwwer Gott an d'Welt nogeduecht|Он размышлял обо всём на свете.
-vz|t|MbfySzbZmWtN7PAg07i7_A|Ech vermëssen zënter gëschter meng Autosschlësselen|Со вчерашнего дня не могу найти ключи от машины.
+vz|o|MbfySzbZmWtN7PAg07i7_A|Ech vermëssen zënter gëschter meng Autosschlësselen|Со вчерашнего дня не могу найти ключи от машины.
 14e|k|qtweJkpyr9dlAU0nh-sxcg|Enn der Woch ass de Loyer fälleg|В конце недели надо платить за аренду.
 14n|g|EtPzzYf8MFqymyMeiY6Dpg|Hal dech gesond a monter!|Будь здоров и бодр!
 o|s|K_y-_ATwMm6oujAz6FuhPQ|Vun dësem flotten Dictionnaire gëtt et och elo eng App!|У этого классного словаря теперь есть и приложение!
@@ -11210,9 +11210,9 @@ v9|f|FBZlSAUwPxn9MfLTInZXzw|Stress dech net wéinst menger, ech hunn de ganze M�
 vt|f|RXBdseCvQs9Oh8aAAslaew|Hien huet d'Fra op eng flappseg Manéier ugeschwat|Он неуклюже заговорил с женщиной.
 wy|a|8vxe0xaNuQ4xQWZlm5-9-A|Dräi Zeien hu géint den Ugekloten ausgesot|Три свидетеля дали показания против обвиняемого.
 12a|s|KrsucOnpVIdDQI2xjpoKUg|Vill Dictionnairë gi keng regional Varianten un|Многие словари не указывают региональные варианты.
-12l|w|xD7NFa3HE9whEFWyHLALZQ|Ech verdroen net, wann e Bild schif hänkt|Терпеть не могу, когда картина висит криво.
-12o|z|HYYtVE3tvMSovVNI2X_rGQ|Wéi schnell kanns du lafen?|Как быстро ты умеешь бегать?
-140|f|caeJB-eokFC9qzLoMMPYVg|Mäi Monni ass en agreabele Mënsch|Мой дядя приятный человек.
+12l|o|xD7NFa3HE9whEFWyHLALZQ|Ech verdroen net, wann e Bild schif hänkt|Терпеть не могу, когда картина висит криво.
+12o|o|HYYtVE3tvMSovVNI2X_rGQ|Wéi schnell kanns du lafen?|Как быстро ты умеешь бегать?
+140|o|caeJB-eokFC9qzLoMMPYVg|Mäi Monni ass en agreabele Mënsch|Мой дядя приятный человек.
 14q|s|TbaKPbVxmC90SH-97oKRXg|Déi Riedensaart ass ganz populär|Это выражение очень популярно.
 181|f|lc0-GpTY_aWZLzhok723Zg|Déi zwee Bridder hunn sech géigesäiteg gehollef|Братья помогали друг другу.
 4|a|bS24kmVfetzteZ1nRTlEvA|Den Accès ass fir d'Personal reservéiert|Вход только для персонала.
@@ -11234,13 +11234,13 @@ pc|g|K69shi4GM6y1r_pYpUONmw|Meng Nues huet haut schonn zweemol geblutt|У мен
 rk|a|iszZi5uHwy30ve6OdSHyiw|D'Cheffin huet de kranke Mataarbechter heemgeschéckt|Начальница отправила больного сотрудника домой.
 sx|a|J8pFIEX3_5Sp6x0dPELgUg|Deelt eis wannechgelift mat, wéini Der an d'Vakanz fuert!|Сообщите нам, пожалуйста, когда вы едете в отпуск!
 te|v|Bpqsi9vVekS5ymgVOqS5gg|Nom Wieder hat et dobausse schéin ofgekillt|После грозы на улице заметно посвежело.
-uh|z|mrTNcXsAlt4zMB71RMq_sQ|Um Training goufe mir haut net geschount!|На тренировке нам сегодня не давали поблажек!
+uh|o|mrTNcXsAlt4zMB71RMq_sQ|Um Training goufe mir haut net geschount!|На тренировке нам сегодня не давали поблажек!
 zs|g|lY1yS6Op-ZB60ri-_kxMig|Du muss deng fetteg Hoer méi dacks wäschen!|Надо чаще мыть свои жирные волосы!
 zu|w|6seAZT1aQDwDf9N1SgrgPA|An eisem Weekendhaischen hu mir nach kee fléissend Waasser|В нашем домике за городом пока нет водопровода.
 zx|v|KYO4sfKddVZCUAminvIW3g|Op eiser Rees hu mir déi franséisch Kultur kenne geléiert|В поездке мы познакомились с французской культурой.
 10q|f|V5wXv45-sUVQnB2Zcs_wuw|Kuck, wéi ass eist Klengt esou houfereg gekleet!|Смотри, как наша малышка гордо нарядилась!
 128|s|UhH0DiINuOBs7ZKLONnnwg|Du hues eng realistesch Beschreiwung vun der Situatioun gemaach|Ты реалистично описал ситуацию.
-1am|v|JOA-t43HdrztRVpKpojCAA|De Moie waren d'Stroosse plazeweis spigelglat|Утром улицы местами были гладкими как зеркало.
+1am|o|JOA-t43HdrztRVpKpojCAA|De Moie waren d'Stroosse plazeweis spigelglat|Утром улицы местами были гладкими как зеркало.
 1dd|a|FsuERNssDC55h1niMfzDsw|Ech si mat menger Aarbecht hannendran|Я отстаю с работой.
 1eb|f|6zPejaqCDCoKgu-BMKKBzA|Ech sinn däers Gestreits leed!|Я устал от этих ссор!
 10|v|7Xy3zXnmA3IQ76VJ8XZpJg|Am Fliger huet ee Recht op 20 Kilo Bagagen|В самолёте разрешено 20 килограммов багажа.
@@ -11263,16 +11263,16 @@ mb|s|dMYvZvaevD3bR4Q1xS1V8w|De Regierungsrot huet en neien Direkter fir de Lycé
 nl|g|ez8xIFZLHSPchRHVFn4T-g|Meng Schwëster schafft als Hiewan an enger Maternité|Моя сестра работает акушеркой в роддоме.
 oj|z|nuntwdkPLjAlGEr8mOohew|De Moler huet d'Hierschtatmosphär gutt agefaangen|Художник хорошо схватил осеннее настроение.
 p4|a|GYdzyl8roQ6FsnoXjVUUww|D'Sekretärin beschwätzt grad eng wichteg Affär mam Chef|Секретарша как раз обсуждает с шефом важное дело.
-w0|z|RBtLOIUJVIhvCP9_scMJbQ|Hues de d'Invitatioune scho verschéckt?|Ты уже разослал приглашения?
+w0|t|RBtLOIUJVIhvCP9_scMJbQ|Hues de d'Invitatioune scho verschéckt?|Ты уже разослал приглашения?
 xg|w|Js72kBtWSWyf3L18TFyBjA|Muer kënnt ee vun der Gemeng d'Gasauer ofliesen|Завтра придут из коммуны снять показания газового счётчика.
 xj|t|kI5d8xE1k878iVLQhDsLkg|Den Déif hat d'Schlass vun der Dier opgebrach|Вор взломал замок на двери.
 y6|i|X0kkGWFRYQ_q-dDwuudcow|Mir hu vergiess, d'Gedrénks ze killen|Мы забыли охладить напитки.
-103|t|pIoHGSl_-IrJxsamyDALyg|De Mueren ass op der Autobunn e fuerchtbaart Accident geschitt|Утром на автобане случилась ужасная авария.
-10u|z|DvYycCOlMvbToBFhr3iSeA|Eis ganz Ekipp huet sech intensiv op dësen Optrëtt virbereet|Вся наша команда усиленно готовилась к этому выступлению.
+103|o|pIoHGSl_-IrJxsamyDALyg|De Mueren ass op der Autobunn e fuerchtbaart Accident geschitt|Утром на автобане случилась ужасная авария.
+10u|o|DvYycCOlMvbToBFhr3iSeA|Eis ganz Ekipp huet sech intensiv op dësen Optrëtt virbereet|Вся наша команда усиленно готовилась к этому выступлению.
 11i|s|SwSpqvU24lgi8VjzPud_pw|Seng logesch Iwwerleeunge ware fir jidderee verständlech|Его логичные рассуждения были понятны каждому.
-139|v|et_JXLOkUYAD9O2kRgo_yQ|Déi Regioun ass stolz op hir Wäiner|Этот регион гордится своими винами.
+139|f|et_JXLOkUYAD9O2kRgo_yQ|Déi Regioun ass stolz op hir Wäiner|Этот регион гордится своими винами.
 18i|w|CkMfuIeh9Wv57P0aVFAMmg|Et ass gutt, datt mer heiheem bliwwe sinn, et hält net op mat reenen|Хорошо, что мы остались дома, дождь всё не прекращается.
-18r|s|4VJvkrJHfq2AUXHOx_0KRw|Du hues dat iergendwéi falsch verstanen|Ты это как-то неправильно понял.
+18r|o|4VJvkrJHfq2AUXHOx_0KRw|Du hues dat iergendwéi falsch verstanen|Ты это как-то неправильно понял.
 18|g|pZYPQOD24Bh7Fe8Gj4FqzA|D'Patientin krëmmt sech vu Bauchwéi|Пациентка корчится от боли в животе.
 41|s|PcdoOTise5UVGN7lM_brIw|Déi zweet Episod vum Reportage war déi interessantst|Вторая серия репортажа была самой интересной.
 5q|t|3zX4_dUGjn-rcAwQA0P6gg|Ouni d'Hëllef vum GPS hätt ech de Wee heihin net fonnt|Без навигатора я бы не нашёл дорогу сюда.
@@ -11297,13 +11297,13 @@ oy|s|F_7bvRpPaM9Z2tqTJfhalw|Ech kann Iech dës Fro net beäntweren|На этот
 pr|s|oH16SgZHitNI-sS1VWEB7A|Vill Fotoe vun 1944 dokumentéieren d'Freed vun de Leit bei der Liberatioun|Много фотографий 1944 года показывают радость людей при освобождении.
 pw|o|OHIku877iDtCsNFIcMXmMQ|Elo geet et duer!|Всё, хватит!
 sd|a|3RjtCuAHnUAiOpqZqBBiXA|Et ass wichteg, datt déi verschidde Servicer uerdentlech matenee kommunizéieren|Важно, чтобы отделы как следует общались между собой.
-sg|i|kODYDulLb5eIe4gsIRppsA|Eise Bäcker huet eng nei Zort Kichelcher kreéiert|Наш пекарь придумал новый сорт печенья.
+sg|o|kODYDulLb5eIe4gsIRppsA|Eise Bäcker huet eng nei Zort Kichelcher kreéiert|Наш пекарь придумал новый сорт печенья.
 t9|t|gEcpPznL0ZfYDvBzniysNg|Fro emol op der Gare no, wéini deen nächsten Zuch fiert|Спроси на вокзале, когда отправляется следующий поезд!
 um|s|-0ZGtMDDNf8-qG-Z7wb5ug|Et ass mer nach ëmmer schwéiergefall, eppes auswenneg ze léieren|Мне всегда было трудно учить что-то наизусть.
 wi|a|mmXkFC7H6P7JPmJqVTvE5A|Ouni nei Iddie kann eise Projet net weiderentwéckelt ginn|Без новых идей наш проект дальше не развить.
 xb|a|ojbZ5T2X3l8l9HTioS7EuQ|D'Staatscheffin huet d'Geiselen endlech fräikritt|Глава государства наконец добилась освобождения заложников.
 11b|a|plPEd_0vivu_suttOxn_gw|Eis Firma huet e puer laangfristeg Kontrakter ausgehandelt|Наша фирма заключила несколько долгосрочных договоров.
-12w|i|ghdU5ttWxVt4sil3MoacMw|Den Éieregaascht gëtt selbstverständlech fir d'éischt zerwéiert|Почётного гостя, само собой, обслуживают первым.
+12w|o|ghdU5ttWxVt4sil3MoacMw|Den Éieregaascht gëtt selbstverständlech fir d'éischt zerwéiert|Почётного гостя, само собой, обслуживают первым.
 14t|t|tG_Blt85TOXOu4bs_jFcEg|D'Post léisst all hir Leitungen ënnerierdesch verleeën|Почта прокладывает все свои линии под землёй.
 9|a|9sd4tgoXGO9oSERsYONHTw|Ech konnt eréischt zwee Méint no mengem Aarbechtsaccident erëm schaffe goen|Я смог вернуться на работу только через два месяца после производственной травмы.
 v|d|5gp5RYIlhQynUz8wyoFpuA|Den Dokter huet nei Auerzäiten|У врача новые часы приёма.
@@ -11330,18 +11330,18 @@ l8|i|wNGR6LDAQboPI5mWS6aA4w|Mueres beim Kaffi iessen ech dacks eng Hunnegschmier
 lk|v|5wV2J8YRBAuSJJJQPxYVrw|Mir schlofen hënt am Zelt op enger Loftmatrass|Мы сегодня спим в палатке на надувном матрасе.
 lu|g|wwW0pRzc8PitNO4fv_yY5w|Dat Medikament huet eng Rei Niewewierkungen|У этого лекарства ряд побочных действий.
 ow|a|CTMb9rjOlC9OvzZYGwK-Sw|Aus gesondheetleche Grënn kann ech meng Aarbecht net méi ausüben|По состоянию здоровья я больше не могу выполнять свою работу.
-xe|g|7_dP_XKAmr6kk5JkKjldaQ|D'Epidemie huet op d'Nopeschland iwwergegraff|Эпидемия перекинулась на соседние страны.
+xe|o|7_dP_XKAmr6kk5JkKjldaQ|D'Epidemie huet op d'Nopeschland iwwergegraff|Эпидемия перекинулась на соседние страны.
 xq|s|DiNodJVgBc0e0FWx5ptqPg|Et hunn haut dräi Schüler (d'Schoul) geschwänzt|Сегодня три ученика прогуляли школу.
 yv|g|mAFdDmsTveosOontVEXtiw|Chronesch Krankheete sinn net ustiechend|Хронические болезни не заразны.
 yx|f|HPK-esIKDxu1KieV5KhecA|D'Leit, deene mir gehollef hunn, waren eis dankbar|Люди, которым мы помогли, были нам благодарны.
 zg|a|7pn5zjUy1lqt8w-qNsl51g|Wat eng ëmständlech Prozedur!|Какая сложная процедура!
 zj|f|O5OeMMgWvsPsMUJEKymCLg|D'Eltere waren erliichtert, wéi se héieren hunn, datt et hire Kanner gutt géing|Родители вздохнули с облегчением, когда узнали, что с детьми всё хорошо.
 141|a|FjSKdfE-XukM_nQiwI8ewA|De bankrotte Betrib huet Scholden a Milliounenhéicht|У обанкротившегося предприятия миллионные долги.
-159|f|3BP0nwylAB4KvuGtetfJ4g|Ech kann engersäits op meng Famill zielen, anerersäits op meng Frënn|С одной стороны, я могу положиться на семью, с другой — на друзей.
-18s|w|cdaZBSL31FPDmVDxg-N7iQ|Mäi Briquet läit iergendwou an engem Tirang|Моя зажигалка лежит где-то в ящике.
-1a0|v|JZzAhmzxoaoifuuh6BCJ2A|Du kanns mech gëschter net gesinn hunn, ech war nämlech am Ausland|Ты не мог меня вчера видеть, я ведь был за границей.
-1bi|z|JspppUHNkUuhH0iz2f0M4g|De Pianist huet vill geüübt, mee en hat trotzdeem kee Succès|Пианист много занимался, и всё равно успеха у него нет.
-1cb|w|xTi86TIzlEauQWjzBr3R2A|Hei am Haus ass jidderee wëllkomm|В этом доме рады каждому.
+159|o|3BP0nwylAB4KvuGtetfJ4g|Ech kann engersäits op meng Famill zielen, anerersäits op meng Frënn|С одной стороны, я могу положиться на семью, с другой — на друзей.
+18s|o|cdaZBSL31FPDmVDxg-N7iQ|Mäi Briquet läit iergendwou an engem Tirang|Моя зажигалка лежит где-то в ящике.
+1a0|o|JZzAhmzxoaoifuuh6BCJ2A|Du kanns mech gëschter net gesinn hunn, ech war nämlech am Ausland|Ты не мог меня вчера видеть, я ведь был за границей.
+1bi|o|JspppUHNkUuhH0iz2f0M4g|De Pianist huet vill geüübt, mee en hat trotzdeem kee Succès|Пианист много занимался, и всё равно успеха у него нет.
+1cb|f|xTi86TIzlEauQWjzBr3R2A|Hei am Haus ass jidderee wëllkomm|В этом доме рады каждому.
 j|z|wW8TCi_z1Cb8XUNTzjA6gg|Den Datum vum Fest steet op der Aluedung|Дата праздника стоит в приглашении.
 x|z|trzC-61wZIVq0QRoFDyaHQ|Dat Wichtegst am Sport ass d'Ausdauer|В спорте самое важное — выносливость.
 3f|w|0yhav8iyHvlJOUx6GeRHMg|Deen aarme Kärel huet keen Doheem méi, e sëtzt op der Strooss|У бедняги больше нет дома, он оказался на улице.
@@ -11365,23 +11365,23 @@ q4|a|zxZ39MAPRn8bH5glJ6f77w|Hutt Dir Är Demande schonn erageschéckt?|Вы уж
 qi|o|BGXWBjr53fmm8Jh_pfQVlw|Däi séiert Handelen huet eis vill Roserei erspuert|Ты действовал быстро и избавил нас от многих неприятностей.
 qz|v|j04_zB0kbubKMwC9U-PN9A|Vill Leit flüchte virum Terror an hirem Land|Многие бегут от террора в своей стране.
 r0|g|EMxghln0jBCbDqnlAwQUSw|Ech föne mech nach séier|Я ещё быстро высушу волосы феном.
-ru|k|eExXCdpbndTnKASbxevd3g|Mäi Monni huet insistéiert, fir d'Rechnung ze bezuelen|Дядя настоял на том, чтобы оплатить счёт.
+ru|o|eExXCdpbndTnKASbxevd3g|Mäi Monni huet insistéiert, fir d'Rechnung ze bezuelen|Дядя настоял на том, чтобы оплатить счёт.
 u1|s|lm2-wjtU-MZ_5BIPc8KcTA|D'Etymologie vun deem Wuert muss seriö recherchéiert ginn|Происхождение этого слова надо серьёзно исследовать.
 ud|s|40FupepSBoSxkrbdHKByKw|Du hues dech gutt op den Exame preparéiert, elo ka bal näischt méi schifgoen|Ты хорошо подготовился к экзамену, теперь уже почти ничего не сорвётся.
 wh|a|aMT2-oO_Nx1Gww1axKVy3w|Eisen Aarbechtsgrupp huet seng Recommandatiounen un d'Ministesch weidergeleet|Наша рабочая группа передала рекомендации министру.
 wu|v|kXPq3zw-F7qBPuq43hzMeQ|Déi grouss Dänn am Park gëtt muer ëmgehaen|Большую ель в парке завтра срубят.
 ww|z|3BdcOm71LEgn6pqCqp5S0w|D'Bouwen hu mam Ball eng Fënster ageschoss|Мальчики разбили мячом окно.
 yi|a|l3_ey6Xfu3JW6BX3PawstQ|Duerch dës Reform si vill Aarbechtsplaze bedrot|Из-за этой реформы под угрозой много рабочих мест.
-z2|g|YwRB2wpTjRiI9CPE5X2wjg|Dat ass en desagreabele Geroch|Это неприятный запах.
+z2|o|YwRB2wpTjRiI9CPE5X2wjg|Dat ass en desagreabele Geroch|Это неприятный запах.
 zd|o|RBXrj2E5UCqOrm6Wahcckw|Effektiv, dat ka stëmmen!|Действительно, похоже на правду!
-zp|s|YjFbjs3jSXrPlXHVt2-Qpw|All Mënsch soll eng fair Chance op Bildung kréien|Каждый должен получить честный шанс на образование.
+zp|o|YjFbjs3jSXrPlXHVt2-Qpw|All Mënsch soll eng fair Chance op Bildung kréien|Каждый должен получить честный шанс на образование.
 109|o|gCBH0Mzy3Le3luFLKq7S2A|Generell gekuckt sinn ech mat dir averstanen|В целом я с тобой согласен.
 112|k|ICRj8MXn97TcXToSz16y1Q|Hien deet sech gäre kitscheg un|Он любит одеваться безвкусно.
 11m|s|BJSA6D2FMUI8SJbYgMtu1Q|Lëtzebuerg war schonn ëmmer e méisproochegt Land|Люксембург всегда был многоязычной страной.
 11z|k|-1yI_YSCrwABlLBVLDlxTg|Ech di muer mäin oranget Hiem un|Завтра я надену оранжевую рубашку.
-12j|g|c3n5YBF_3UvWPtdif8v1JQ|Ech hu mech géint déi saisonal Gripp impfe gelooss|Я сделал прививку от сезонного гриппа.
+12j|v|c3n5YBF_3UvWPtdif8v1JQ|Ech hu mech géint déi saisonal Gripp impfe gelooss|Я сделал прививку от сезонного гриппа.
 136|v|dqHQshPhjxYf5ys8_356QA|Op eiser Rees hu mir déi spuenesch Kultur kenne geléiert|В поездке мы познакомились с испанской культурой.
-14z|v|RfjpdEs2EGBJtwpEPuxilQ|Si haten eng flott Vakanz, et huet allerdéngs vill gereent|Отпуск у них был классный, правда, часто шёл дождь.
+14z|o|RfjpdEs2EGBJtwpEPuxilQ|Si haten eng flott Vakanz, et huet allerdéngs vill gereent|Отпуск у них был классный, правда, часто шёл дождь.
 1c4|d|HW98j3ANEAWDL3BcOI9ngg|Eise Restaurant huet de Wanter just weekends op|Зимой наш ресторан открыт только по выходным.
 f|s|tvp1-_qpGu1ZRirF6NPQdw|Hie liest d'Aktualitéiten an der Zeitung|Он читает новости в газете.
 12|z|pqlkdtpEi41q4g5cdKEjDA|De Seeldänzer däerf d'Balance net verléieren, soss riskéiert en erofzefalen|Канатоходцу нельзя терять равновесие, иначе он упадёт.
@@ -11412,8 +11412,8 @@ w6|a|kQRfEIk-QdeGf72EsjlikA|Mir goufen alt nees op d'nächst Joer vertréischt|�
 zl|s|HKaE113nWH30rzYsS9o95w|Waars du am Internat oder waars du extern?|Ты жил в интернате или приходил на занятия из дома?
 10s|f|hEsbXRHXGRZtjnFun4mjHA|Däin inakzeptabelt Behuele wäert Konsequenzen hunn|Твоё неприемлемое поведение будет иметь последствия.
 11d|i|YLaWT0O94N6Y4-fBXcXcRw|Déi Desserte gesinn all mega lecker aus|Все эти десерты выглядят очень вкусно.
-123|v|L0UUHYNjBPzOon5wT3_KGA|Déi Rass vun Hënn ass potenziell geféierlech|Эта порода собак потенциально опасна.
-15k|d|G0HSuptTcB6ayipIkGRohw|Dräi an dräi ass bekanntlech sechs|Три плюс три, как известно, шесть.
+123|o|L0UUHYNjBPzOon5wT3_KGA|Déi Rass vun Hënn ass potenziell geféierlech|Эта порода собак потенциально опасна.
+15k|o|G0HSuptTcB6ayipIkGRohw|Dräi an dräi ass bekanntlech sechs|Три плюс три, как известно, шесть.
 19|t|XMxdwMsn0VUzYWrZ8_lhMA|Weess du, wéi laang d'Baustell an eiser Strooss nach dauert?|Не знаешь, сколько ещё продлятся работы на нашей улице?
 1w|v|LmLrMjDAIIiwArjDfxxoaQ|Du däerfs d'Knolle vun där Blummenzort net ze déif an de Buedem setzen|Луковицы этого сорта цветов нельзя сажать слишком глубоко.
 2s|z|JwBa3oErzvZI19C2Bwcjcg|Mäi Papp sammelt säit senger Jugend Comicken|Мой папа с юности собирает комиксы.
@@ -11446,7 +11446,7 @@ zc|d|nFWjvPo1upQandbvliHSlA|Wie war eigentlech déi alleréischt Fra, déi an d'
 138|v|5_zVN2GTKXNJzlsGU-H8IQ|Am Summer ass dëse Wee ëmmer ganz stëbseg|Летом эта дорога всегда очень пыльная.
 13d|v|lN4laCXSRP7pSXLHxo24IQ|Op eiser Rees hu mir déi tierkesch Kultur kenne geléiert|В поездке мы познакомились с турецкой культурой.
 8s|v|NBno9wp-6oZyeE8AdbcksQ|An der Vakanz hu mir beim Tauche wonnerschéi Koralle gesinn|В отпуске мы видели при погружении прекрасные кораллы.
-14b|w|HwJM7pdsV8sRCYNCGdK-xw|Mäi Büro ass um dräizéngte Stack|Мой кабинет на тринадцатом этаже.`;
+14b|d|HwJM7pdsV8sRCYNCGdK-xw|Mäi Büro ass um dräizéngte Stack|Мой кабинет на тринадцатом этаже.`;
 
 /* ================= WORDS: a tap on a word shows what it means; it can be kept and learned later ================= */
 let GLX=null;
