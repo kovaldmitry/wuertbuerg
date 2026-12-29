@@ -66,6 +66,15 @@
 #toast{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top,0px)) + 4px);transform:translate(-50%,-160%);visibility:hidden;opacity:0;background:var(--ok);color:#0f2018;font-weight:700;padding:12px 18px;border-radius:14px;z-index:90;max-width:min(92vw,420px);text-align:center;transition:transform .3s,opacity .3s,visibility .3s;pointer-events:none}
 #toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
 #dSwap{width:100%;margin-top:10px}
+/* words that can be tapped, their card, the own list */
+.pu{cursor:default}.w{cursor:pointer;border-radius:5px;-webkit-tap-highlight-color:transparent}.w.my{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--ok)}.pu.on .w.my{text-decoration-color:#2a1f05}
+.w.sel,.pu.on .w.sel{background:var(--ok);color:#0f2018;box-shadow:0 0 0 3px var(--ok)}
+.pt{display:none;color:var(--sand);font-size:15px;line-height:1.4}.tron .pu{display:block;margin:0 -3px}.tron .pt{display:block;margin:0 0 10px;padding:0 1px}.tron .pt:empty{display:none}.tron p{margin:12px 0}.trm{display:grid;gap:8px}.trm .tin{flex:1;min-width:0}
+.wsheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;z-index:60;max-width:520px;max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);background:var(--panel-hi);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:14px 14px max(14px,calc(env(safe-area-inset-bottom,0px) + 6px));box-shadow:0 -14px 30px rgba(0,0,0,.45)}.wsheet[hidden]{display:none}
+.wsl{display:grid;gap:12px;padding-right:44px}.wsr{display:flex;align-items:center;gap:8px}.wst{flex:1;min-width:0}.wst b{font-size:18px}.wst em{font-style:normal;font-size:13px;color:var(--gold)}.wst span{display:block;font-size:16px;line-height:1.35;color:var(--cream)}
+.wsheet .btn{min-height:44px;min-width:44px;padding:0 12px}.wsr .btn{flex:none;font-size:18px;min-width:46px;padding:0}.wsheet .wsx{position:absolute;right:10px;top:10px;font-size:22px;padding:0;background:none;border-color:transparent}.wsp{margin:0;color:var(--sand);font-size:15px;line-height:1.4;border-top:1px solid var(--line);padding-top:10px}.wsheet .row .btn{flex:1}
+.wsopen #potBody,.wsopen #tqBody{padding-bottom:46vh}.wl .w{border-bottom:1px dotted var(--mute)}.ptr{display:block;color:var(--sand);font-size:15px;margin-top:6px}.ptr:empty{display:none}
+.pwadd{display:grid;gap:12px}.myform b{font-size:15px}.myrow em.l0{background:var(--panel-hi);color:var(--sand)}.myph{margin:8px 0;color:var(--sand);font-size:16px;line-height:1.5}.myg{display:block;color:var(--gold);font-size:14px}.dict .tqq{overflow-wrap:anywhere}
 .lstage{display:grid;gap:6px;background:var(--panel);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px}.lstage b{font-family:var(--f-display);font-size:15px;line-height:1.3}.lstage small{color:var(--sand);line-height:1.45;font-size:14px}.lstage .gate{color:var(--cream)}
 .lsteps{margin:8px 0 0;padding-left:20px;color:var(--sand);font-size:14px}.lsteps li{margin:8px 0}
 .lsel{height:48px;width:100%;border-radius:12px;background:var(--panel);color:var(--cream);border:1px solid var(--line);font:600 16px var(--f-body);padding:0 10px}
@@ -206,7 +215,7 @@ button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .status b{color:var(--gold);font-family:var(--f-display);font-weight:700}
 
 /* overlays */
-.overlay{position:fixed;inset:0;background:rgba(12,20,17,.96);display:flex;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,calc(env(safe-area-inset-top,0px)*1.25)) max(16px,env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(12,20,17,.96);display:flex;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,calc(env(safe-area-inset-top,0px)*1.6)) max(16px,env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
 .sheet{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px;margin:auto}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .langsw{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
@@ -272,7 +281,7 @@ textarea{width:100%;min-height:130px;border-radius:12px;background:var(--ground)
 /* picture lesson */
 #lesson .screen{gap:10px}
 /* full-screen overlays sit under the iPhone status bar: keep their content clear of it */
-#hunt>.screen,#lesson>.screen,#topicQ>.screen{padding-top:max(8px,calc(env(safe-area-inset-top,0px)*1.4));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#hunt>.screen,#lesson>.screen,#topicQ>.screen{padding-top:max(8px,calc(env(safe-area-inset-top,0px)*1.7));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 .prog{height:6px;border-radius:3px;background:var(--panel-hi);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .photo{position:relative;flex:none;border-radius:14px;overflow:hidden;background:var(--panel);aspect-ratio:4/3;max-height:34vh;max-width:100%;align-self:center;width:100%}
@@ -390,6 +399,7 @@ textarea{width:100%;min-height:130px;border-radius:12px;background:var(--ground)
     <div class="modes">
       <button class="mode planmode" id="goPlan"><span class="ic" style="background:var(--ok,#5fbf7f)"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="5" width="18" height="17" rx="2.5" stroke="#0d2416" stroke-width="2.2" fill="none"/><path d="M4 10h18M9 3v4M17 3v4M9 15l2.5 2.5L17 13" stroke="#0d2416" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b id="goPlanT">План: 45 дней до экзамена</b><small id="planSub">Что делать сегодня</small></span></button>
       <button class="mode" id="goListen"><span class="ic" style="background:#3f9fd0"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 17v-3a8 8 0 0116 0v3" stroke="#0d2230" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="3.5" y="15" width="5" height="7.5" rx="2" fill="#0d2230"/><rect x="17.5" y="15" width="5" height="7.5" rx="2" fill="#0d2230"/></svg></span><span><b id="goLisT">Аудирование</b><small id="lisSub">Диктант, записи экзамена, тесты</small></span></button>
+      <button class="mode" id="goMy"><span class="ic" style="background:#9fd8b4"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 4h11a2 2 0 012 2v16l-7.5-4.5L4 22V6a2 2 0 012-2z" fill="#0f2018"/><path d="M11.5 8v6M8.5 11h6" stroke="#9fd8b4" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b id="goMyT">Мои слова</b><small id="mySub"></small></span></button>
       <button class="mode primary" id="goBattle"><span class="ic" style="background:#2a1f05"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 23V9l3 2V6l3 2V4l3 3 3-3v4l3-2v5l3-2v14z" fill="#f2c14e"/><rect x="11" y="16" width="4" height="7" rx="2" fill="#2a1f05"/></svg></span><span><b>Битва за замок</b><small id="mDeckLine">Словарь: мой список</small></span></button>
       <div class="seg four" id="diffSeg" role="radiogroup" aria-label="Сложность битвы"><button data-d="1">Лёгкий</button><button data-d="2">Средний</button><button data-d="3">Сложный</button><button data-d="4">Безумный</button></div>
       <p class="hint" id="diffHint" style="margin-top:-4px"></p>
@@ -413,6 +423,7 @@ textarea{width:100%;min-height:130px;border-radius:12px;background:var(--ground)
   <div class="sheet">
     <div class="topbar"><h2>Словарь для битвы</h2></div>
     <label class="radio"><input type="radio" name="deck" value="mine"><span>Мой список + картинки<small id="cMine"></small></span></label>
+    <label class="radio"><input type="radio" name="deck" value="my"><span>Мои слова из выпусков<small id="cMy"></small></span></label>
     <label class="radio"><input type="radio" name="deck" value="pics"><span>Слова к картинкам<small id="cPics"></small></span></label>
     <label class="radio"><input type="radio" name="deck" value="dict"><span>Словарь курса<small id="cDict"></small></span></label>
     <label class="radio"><input type="radio" name="deck" value="lb"><span>Базовые слова<small id="cLb"></small></span></label>
@@ -3129,11 +3140,12 @@ function parseCustom(txt){
 }
 function deckFor(id){
   if(id==='custom'){const d=parseCustom(store.custom);return d.length>=4?d:MINE;}
+  if(id==='my')return myDeck();
   if(id==='hard'){const h=hardList();if(h.length>=8)return h;
     const seen=ALLW.filter(w=>P(w.w)&&!h.includes(w)).sort((a,b)=>P(b.w).wr-P(a.w).wr||P(a.w).b-P(b.w).b);return [...h,...seen].slice(0,Math.max(12,h.length));}
   return {mine:MINEPLUS,pics:PICW,lb:LB,dict:DICTW,all:ALLW,conn:CONNW}[id]||MINEPLUS;
 }
-const DECKNAMES={conn:'слова-связки',dict:'словарь курса',hard:'трудные слова',mine:'мой список + картинки',pics:'слова к картинкам',lb:'базовые слова',all:'всё вместе',custom:'свой список'};
+const DECKNAMES={my:'мои слова из выпусков',conn:'слова-связки',dict:'словарь курса',hard:'трудные слова',mine:'мой список + картинки',pics:'слова к картинкам',lb:'базовые слова',all:'всё вместе',custom:'свой список'};
 
 /* ================= HELPERS ================= */
 const $=id=>document.getElementById(id);
@@ -3692,6 +3704,7 @@ $('bkLoad').onclick=()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($
   store=Object.assign(store,s);store.up=Object.assign({bank:0,walls:0,dmg:0,luck:0},s.up||{});save();$('bkMsg').textContent='Прогресс восстановлен: '+Object.keys(store.prog).length+' слов.';}
   catch(e){$('bkMsg').textContent='Код не подошёл. Проверь, что он скопирован целиком.';}};
 $('goDeck').onclick=()=>{
+  $('cMy').textContent=myL().length?myL().length+' слов. Если их меньше 12, добавлю из основного списка':'Пока пусто: нажми на слово в тексте выпуска';
   document.querySelectorAll('input[name=deck]').forEach(r=>r.checked=r.value===store.deck);
   $('customTxt').value=store.custom||'';$('deckErr').hidden=true;resetArm=false;$('resetBtn').textContent='Сбросить прогресс слов';
   hideAll();$('settings').hidden=false;};
@@ -4501,7 +4514,7 @@ function finishTopicQ(body){
   const n=document.createElement('button');n.className='btn primary';n.textContent='Следующий вопрос';n.onclick=nextTopicQ;
   row.append(a,n);body.append(r,row);body.scrollTop=body.scrollHeight;
 }
-$('goTopics').onclick=()=>showTopics();$('goPhr').onclick=()=>showTopics('phr');$('goGram').onclick=()=>showTopics('gram');$('goType').onclick=()=>showTopics('type');$('gramSub').textContent=GRAMT.length+' упражнений · '+GRAMT.reduce((a,t)=>a+t.qs.length,0)+' заданий: порядок слов, Perfekt, артикли, Eifeler…';$('topicsBack').onclick=showMenu;$('tqBack').onclick=()=>DQ&&DQ.ep?DQ.again():DQ||HF||NQ?showListen():showTopics(TVIEW);
+$('goTopics').onclick=()=>showTopics();$('goPhr').onclick=()=>showTopics('phr');$('goGram').onclick=()=>showTopics('gram');$('goType').onclick=()=>showTopics('type');$('gramSub').textContent=GRAMT.length+' упражнений · '+GRAMT.reduce((a,t)=>a+t.qs.length,0)+' заданий: порядок слов, Perfekt, артикли, Eifeler…';$('topicsBack').onclick=showMenu;$('tqBack').onclick=()=>DQ&&DQ.ep?DQ.again():MQ?showMy(MQ.back):DQ||HF||NQ?showListen():showTopics(TVIEW);
 $('cConn').textContent=CONNW.length+' слов: часто, потому что, поэтому…';
 $('phrSub').textContent=PHRT.map(t=>t.ru.split(':')[0].toLowerCase()+' '+t.qs.length).join(' · ');
 $('topicRu').onchange=e=>{store.topicRu=e.target.checked;save();};
@@ -4625,7 +4638,7 @@ const ruSec=n=>n+' секунд'+(n%10===1&&n%100!==11?'а':n%10>1&&n%10<5&&(n%1
 const isoDay=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 function planStore(){if(!store.plan||!store.plan.start){store.plan={start:isoDay(Date.now()),done:{}};save();}return store.plan;}
 /* from the day of this update on there are 36 tasks for the ear a day; earlier days keep the list they were done with */
-function planUpgrade(){const p=planStore();if(p.ear)return;p.ear=planToday();if((dayStat().dict||0)<36){delete p.done[p.ear+':dict1'];delete p.done[p.ear+':dict2'];}save();}
+function planUpgrade(){const p=planStore();if(!p.my){p.my=PLAN_DAYS+1;try{const t=planToday(),L=dayCalc(t).L;p.my=t+(L>=2?1:0);save();}catch(e){delete p.my;throw e;}}if(p.ear)return;p.ear=planToday();if((dayStat().dict||0)<36){delete p.done[p.ear+':dict1'];delete p.done[p.ear+':dict2'];}save();}
 function planToday(){const p=planStore(),a=new Date(p.start+'T00:00'),b=new Date(isoDay(Date.now())+'T00:00');return Math.min(PLAN_DAYS,Math.max(1,Math.round((b-a)/864e5)+1));}
 const findT=(arr,id)=>arr.find(t=>t.id===id);
 const dDate=d=>{const x=new Date(planStore().start+'T12:00');x.setDate(x.getDate()+d-1);return x;};
@@ -4680,7 +4693,7 @@ function nextTest(d){for(let x=d;x<=PLAN_DAYS;x++)if(dInfo(x).type==='test')retu
 function worstTracks(n,skip){const R=resBefore('ex'),v=i=>R.has('P'+i)?R.get('P'+i):2;return TRAIN.filter(i=>i!==skip&&v(i)!==1).sort((a,b)=>v(a)-v(b)).slice(0,n);}
 
 /* ---- counters of today's answers: tasks inside the app tick themselves ---- */
-const DAYKEYS=[[/^аудио/,'dict'],[/^числа/,'num'],[/^темы/,'topic'],[/^грамматика/,'gram'],[/^фразы/,'phr'],[/^пиши слово/,'type'],[/^охота/,'hunt']];
+const DAYKEYS=[[/^аудио/,'dict'],[/^числа/,'num'],[/^темы/,'topic'],[/^грамматика/,'gram'],[/^фразы/,'phr'],[/^пиши слово/,'type'],[/^охота/,'hunt'],[/^мои слова/,'my']];
 const dayKey=m=>{const x=DAYKEYS.find(([re])=>re.test(m));return x?x[1]:null;};
 function dayStat(){const t=isoDay(Date.now());
   if(!store.day||store.day.d!==t){const c={},t0=new Date(t+'T00:00').getTime();
@@ -4752,6 +4765,7 @@ function planTasks(d){
   else if(!neu)dict(2,2,'dict2');
   if(o.w===0&&o.nth===1)add(2,'forms',5,tx('Почему знакомое слово звучит иначе','Firwat e bekannt Wuert anescht kléngt'),tx('В речи mir становится mer, wann становится wa. 12 примеров: послушай и повтори вслух.','Am Schwätze gëtt mir zu mer, wann zu wa. 12 Beispiller: lauschter a widderhuel haart.'),{go:()=>showForms(showPlan),need:{k:'forms',n:8}});
   picT(2);
+  if(d>=(planStore().my||1))add(2,'my',5,tx('Мои слова: повтори и добавь новые','Meng Wierder: widderhuelen an nei derbäisetzen'),tx('Нажми в тексте выпуска на незнакомое слово, потом на «+». Дальше один раунд повторения. Считаются и новые слова, и ответы.',"Tipp am Text vun enger Episod op e Wuert, dat s de net kenns, an dann op „+“. Duerno eng Ronn widderhuelen. Nei Wierder an Äntwerten zielen allebéid."),{go:()=>showMy(showPlan),gt:tx('Открыть','Opmaachen'),need:{k:'my',n:10}});
   add(2,'gram',7,tx('Грамматика: '+gram.ru,'Grammatik: '+gram.lb),tx('Один раунд, 10 заданий.','Eng Ronn, 10 Aufgaben.'),{go:()=>startTopic(gram),need:{k:'gram',n:10}});
   if(o.nth===4)add(3,'aud2',20,tx('Свой подкаст: расшифруй 2 минуты','Däin eegene Podcast: 2 Minutten transkribéieren'),tx('Возьми отрывок RTL или подкаста, получи текст в LuxASR, прочитай и послушай ещё раз. Шаги описаны в «Аудировании».',"Huel en Extrait vun RTL oder engem Podcast, maach den Text mat LuxASR, lies en a lauschter nach eng Kéier. D'Schrëtt stinn ënner „Lauschteren“."),{go:res('pod'),links:[['LuxASR',LK.asr]],need:{k:'lis',n:first+1,quiet:1},...rg});
   else if(o.nth===2)add(3,'audio',20,tx('Свои ответы в наушники','Deng Äntwerten an d\'Ouer'),tx('Вставь 3–4 своих ответа на тему «'+topic.ru+'» в sproochmaschinn.lu, послушай и повтори вслух. Завтра ещё раз в машине.','Setz 3–4 vun dengen Äntwerten zum Thema „'+topic.lb+'“ an d\'Sproochmaschinn, lauschter a schwätz no. Muer nach eng Kéier am Auto.'),{links:[['sproochmaschinn.lu',LK.sm]]});
@@ -4869,6 +4883,7 @@ function planProgress(){
   planSync();const t=planToday(),c=dayCalc(t),left=Math.max(0,(c.L?c.b:c.a)-c.done);
   $('planSub').textContent=tx('День '+t+' из '+PLAN_DAYS+' · ','Dag '+t+' '+vun(PLAN_DAYS)+' · ')+(c.L===3?tx('максимум ✓','Maximum ✓'):c.L===2?tx('норма ✓','Norm ✓'):c.L===1?tx('минимум ✓, до нормы '+left+' мин','Minimum ✓, bis zur Norm '+left+' Min.'):tx('до минимума '+left+' мин','bis zum Minimum '+left+' Min.'));
   $('goLisT').textContent=tx('Аудирование','Lauschteren');const s=dictStats();$('lisSub').textContent=tx('Выпуски INLL: '+potDone()+' из '+POT.length+' · диктант: '+s.built+' из '+LODS.length+' · тесты','INLL-Episoden: '+potDone()+' '+vun(POT.length)+' · Diktat: '+s.built+' '+vun(LODS.length)+' · Tester');
+  $('goMyT').textContent=tx('Мои слова','Meng Wierder');$('mySub').textContent=mySub();
   $('goPlanT').textContent=tx('План: 45 дней до экзамена','Plang: 45 Deeg bis zum Examen');
 }
 $('goPlan').onclick=()=>showPlan();$('planBack').onclick=showMenu;
@@ -5716,6 +5731,2202 @@ function epPhrases(p,lines){
   return U;
 }
 
+/* ================= GLOSSARY: every word of the 24 episodes and of the listening tasks =================
+   lemma | kind (m f n p = nouns, h s = verbs with hunn / sinn, a d x q i = the rest) | plural or past participle | Russian | other forms (first sign = letters shared with the lemma)
+   Word forms: "spellux" by Christoph Purschke (MIT licence), data from the LOD. Translations: Claude. */
+const GL_RAW=`Abléck|m|Ablécker|взгляд, представление (о чём-то)
+Abonnement|m|Abonnementer|абонемент, подписка
+Abrëll|m||апрель|6er
+Abroch|m|Abréch|взлом, кража со взломом
+Accès|m|Accèsen|доступ
+Accident|m|Accidenter|авария, несчастный случай
+Actuaire|m|Actuairen|актуарий (страховой математик)
+Adress|f|Adressen|адрес
+Aarbecht|f|Aarbechten|работа|8s
+Aarbechtsaccident|m|Aarbechtsaccidenter|несчастный случай на работе
+Aarbechtsalldag|m||рабочие будни|deeg
+Aarbechtskolleeg|m|Aarbechtskolleegen|коллега по работе
+Aartevilfalt|f||разнообразие видов
+Akafsgewunnecht|f|Akafsgewunnechten|привычка в покупках
+Akafslëscht|f|Akafslëschten|список покупок
+Aktualitéit|f|Aktualitéiten|новости, актуальность
+Alkohol|m||алкоголь|7en,7er
+Alldag|m||будни, повседневная жизнь
+Alter|m||возраст
+Aluedung|f|Aluedungen|приглашение
+Ambulanz|f|Ambulanzen|машина скорой помощи
+Annonce|f|Annoncen|объявление|6ë
+Apdikt|f|Apdikten|аптека
+Aperitif|m|Aperitiffer|аперитив
+App|f|Appen|приложение (в телефоне)
+Appartement|n|Appartementer|квартира
+Architekt|m|Architekten|архитектор|9in,9innen
+Artikel|m|Artikelen|статья; товар
+Assistent|m|Assistenten|ассистент|9in,9innen
+Associatioun|f|Associatiounen|ассоциация, объединение
+Auer|f|Aueren|час (на часах); часы
+Auerzäit|f|Auerzäiten|время (на часах)
+Aufgab|f|Aufgaben|задача, обязанность
+Ausdauer|f||выносливость
+Auto|m|Autoen|машина|4cher
+Autobunn|f|Autobunnen|автострада|8s
+Bagage|f|Bagagen|багаж|5ë
+Bagger|m|Baggeren|экскаватор
+Balance|f||баланс
+Ball|m|Bäll|мяч; бал
+Bam|m|Beem|дерево
+Bank|f|Banken|банк
+Bankomatskaart|f|Bankomatskaarten|банковская карта
+Bänk|f|Bänken|скамейка
+Bauchwéi|n||боль в животе
+Baustell|f|Baustellen|стройка
+Behandlung|f|Behandlungen|лечение; обращение
+Beifuerersäit|f||сторона пассажира (в машине)
+Beispill|n|Beispiller|пример
+Belounungssystem|m|Belounungssystemer|система вознаграждения (в мозге)
+Belsch|f||Бельгия
+Benevole|m|Benevollen|волонтёр
+Beruff|m|Beruffer|профессия
+Bescheed|m||ответ, сообщение (Bescheed soen = сообщить)
+Bescht|n||лучшее (mäi Bescht = всё возможное)
+Besëtzer|m|Besëtzer|владелец|8in,8innen
+Besserung|f|Besserungen|улучшение (gutt Besserung = выздоравливай)
+Besuch|m|Besich|визит, гости
+Bett|n|Better|кровать
+Beweegung|f|Beweegungen|движение
+Beweis|m|Beweiser|доказательство
+Bësch|m|Bëscher|лес|5elcher
+Bibliothéik|f|Bibliothéiken|библиотека
+Bidden|f|Bidden|ванна
+Bifdeck|m|Bifdecker|бифштекс
+Blumm|f|Blummen|цветок
+Blummebuttek|m|Blummebutteker|цветочный магазин
+Blummestack|m|Blummestäck|горшок с цветком|8äckelcher
+Blummenzort|f|Blummenzorten|сорт цветов
+Boma|f|Bomaen|бабушка
+Bopa|m|Bopaen|дедушка|2ma,2maen
+Bosnien|g||Босния
+Botzfra|f|Botzfraen|уборщица
+Botzpersonal|n||персонал по уборке
+Bouquet|m|Bouqueten|букет
+Box|f|Boxen|брюки|1éxelcher
+Brasserie|f|Brasserien|пивная, ресторанчик|8ë
+Brout|n||хлеб
+Brudder|m|Bridder|брат
+Buch|n|Bicher|книга
+Budget|m|Budgeten|бюджет|6s
+Buedzëmmer|n|Buedzëmmeren|ванная комната
+Buffet|m|Buffeten|шведский стол; буфет
+Bull|f|Bullen|грелка; пузырь
+Büro|m|Büroen|офис, кабинет; письменный стол
+Bus|m|Busser|автобус|3sen,3serin,3serinnen
+Busarrêt|m|Busarrêten|автобусная остановка
+Busverbindung|f|Busverbindungen|автобусное сообщение
+Buttek|m|Butteker|магазин
+Café|m|Caféen|кафе, бар|4ë
+Camping|m|Campingen|кемпинг|7er
+Champignon|m|Champignonen|гриб, шампиньон
+Chance|f|Chancen|удача, шанс (Chance hunn = повезло)|5ë
+Chantier|m|Chantieren|стройка
+Chef|m|Cheffen|начальник|4fin,4finnen
+Cheffin|f|Cheffinnen|начальница
+Chefin|f|Cheffinnen|начальница
+Choix|m|Choixen|выбор
+Chrëschtmaart|m|Chrëschtmäert|рождественский базар
+Client|m|Clienten|клиент|6eën
+Comic|m|Comicken|комикс
+Computer|m|Computeren|компьютер
+Cours|m|Coursen|курс, занятие
+Cousin|m|Cousinen|двоюродный брат|6eën
+Cousine|f|Cousinen|двоюродная сестра
+Crèche|f|Crèchen|ясли|5ë
+Dag|m|Deeg|день|3es
+Dagesoflaf|m|Dagesofleef|распорядок дня
+Danzcours|m|Danzcoursen|курс танцев
+Danzowend|m|Danzowenter|вечер танцев
+Decisioun|f|Decisiounen|решение
+Déier|n|Déieren|животное
+Déifstall|m|Déifställ|кража
+Deklaratioun|f|Deklaratiounen|заявление, декларация
+Dezember|m||декабрь|8en
+Dialog|m|Dialogen|диалог|6er
+Dier|f|Dieren|дверь
+Diskussioun|f|Diskussiounen|дискуссия, обсуждение|bs
+Distanz|f|Distanzen|расстояние, дистанция
+Dokter|m|Dokteren|врач|5sch
+Doktorand|m|Doktoranden|аспирант
+Doktorat|m|Doktoraten|докторская степень, диссертация|8er
+Dokument|n|Dokumenter|документ
+Doheem|n||дом (родной)
+Dopamin|n||дофамин
+Dossier|m|Dossieren|папка с документами, дело
+Dreckskëscht|f|Dreckskëschten|мусорное ведро
+Dusch|f|Duschen|душ
+Dënschdeg|m|Dënschdeger|вторник
+Eck|m|Ecker|уголок, место|3elcher,3en
+Ecran|m|Ecranen|экран
+Éierlechkeet|f||честность|cen
+Ekipp|f|Ekippen|команда
+Elektrokardiogramm|m|Elektrokardiogrammer|электрокардиограмма
+Elteren|p||родители
+E-Mail|f|E-Mailen|письмо по e-mail
+Emissioun|f|Emissiounen|передача (радио, ТВ)|9s
+Energie|f|Energien|энергия|6ë
+England|g||Англия
+Enttäuschung|f|Enttäuschungen|разочарование
+Entscheedung|f|Entscheedungen|решение
+Entschiedegung|f|Entschiedegungen|компенсация, возмещение
+Entspanungsmusek|f||расслабляющая музыка
+Entwécklungsméiglechkeet|f|Entwécklungsméiglechkeeten|возможность развития
+Epicerie|f|Epicerien|продуктовый магазин|7ë
+Episod|f|Episoden|выпуск, эпизод
+Erausfuerderung|f|Erausfuerderungen|вызов, трудная задача
+Erfarung|f|Erfarungen|опыт
+Erfolleg|m|Erfolleger|успех
+Ernärung|f|Ernärungen|питание
+Etapp|f|Etappen|этап
+Etüd|f|Etüden|исследование
+Euro|m|Euroen|евро
+Faarf|f|Faarwen|цвет; краска
+Famill|f|Famillen|семья|6jen
+Familljennumm|m|Familljennimm|фамилия
+Fanger|m|Fangeren|палец
+Februar|m||февраль|7en
+Feierdag|m|Feierdeeg|праздничный день
+Fett|n|Fetter|жир
+Fënster|f|Fënsteren|окно
+Fësch|m|Fësch|рыба|5elcher
+Film|m|Filmer|фильм
+Finanzen|p||финансы
+Finnland|g||Финляндия
+Firma|f|Firmaen|фирма, компания|4en
+Fitness|m||фитнес, спортзал|7er
+Fläsch|f|Fläschen|бутылка|6elcher
+Fleesch|n||мясо
+Fliger|m|Fligeren|самолёт
+Fluch|m|Flich|рейс, полёт
+Fluchhafen|m|Fluchhäfen|аэропорт
+Form|f|Formen|форма (net a Form = не в форме)
+Formulaire|m|Formulairen|бланк, анкета|9ë
+Foto|f|Fotoen|фотография
+Fouer|f|Foueren|ярмарка
+Fouss|m|Féiss|нога (стопа)
+Fra|f|Fraen|женщина; жена
+Fräizäit|f||свободное время
+Frankräich|g||Франция
+Fréijoer|n|Fréijoren|весна|8s
+Frënd|m|Frënn|друг|5in,5innen
+Frëndin|f|Frëndinnen|подруга
+Fro|f|Froen|вопрос
+Fuerschungsprojet|m|Fuerschungsprojeten|исследовательский проект
+Fussball|m|Fussbäll|футбол
+Gare|f|Garen|вокзал|3ë
+Gebuertsdag|m|Gebuertsdeeg|день рождения
+Gebuertsdatum|m||дата рождения|den,der
+Gedrécks|n||толкотня, давка
+Gedrénks|n||напиток
+Gefill|n|Gefiller|чувство
+Géigend|f|Géigenden|местность, окрестности
+Gehier|n|Gehierer|мозг
+Geleeënheet|f|Geleeënheeten|возможность, случай
+Geméis|n||овощи
+Gemeng|f|Gemengen|коммуна, мэрия
+Generatioun|f|Generatiounen|поколение
+Gepäck|n||багаж
+Geschicht|f|Geschichten|история|3hicht
+Gesellschaft|f|Gesellschaften|общество|cs
+Gesondheet|f||здоровье|as
+Gewiicht|n|Gewiichter|вес
+Gläichgewiicht|n||равновесие|eer
+Gléck|n||счастье (zum Gléck = к счастью)
+Gléckshormon|n|Gléckshormoner|гормон счастья
+GPS|m||навигатор
+Grad|m|Grad|градус|4en
+Graphikdesignerin|f|Graphikdesignerinnen|графический дизайнер (жен.)
+Gréisst|f|Gréissten|размер
+Grillparty|f|Grillpartyen|вечеринка с грилем
+Grond|m|Grënn|причина
+Grupp|f|Gruppen|группа
+Hallefmarathon|m|Hallefmarathonen|полумарафон
+Hallefpensioun|f||полупансион|een
+Hals|m|Häls|горло, шея
+Hand|f|Hänn|рука (кисть)
+Handgepäck|n||ручная кладь
+Handy|m|Handyen|мобильный телефон
+Handysnummer|f|Handysnummeren|номер мобильного
+Här|m|Hären|господин|3in,3innen
+Häerz|n|Häerzer|сердце
+Häerzproblem|m|Häerzproblemer|проблема с сердцем
+Häerzrythmus|m||сердечный ритм
+Haaptsaach|f|Haaptsaachen|главное (дело)
+Haus|n|Haiser|дом
+Hausdokter|m|Hausdokteren|семейный врач|9sch
+Hausdocktesch|f|Hausdokteschen|семейный врач (женщина)
+Heemecht|f||родина|8en
+Heemechtsland|n|Heemechtslänner|родная страна
+Hëllef|f|Hëllefen|помощь
+Hexeschoss|m|Hexeschëss|прострел в спине
+Hierscht|m|Hierschter|осень
+Himmel|m|Himmelen|небо
+Hoer|n|Hoer|волос, волосы|1eeërcher
+Hobby|m|Hobbyen|хобби
+Hollänner|m|Hollänner|голландец|9in,9innen
+Hollännesch|n||нидерландский язык
+Home Office|m||работа из дома
+Hond|m|Hënn|собака
+Hotel|m|Hoteller|гостиница|5len
+Hotelszëmmer|n|Hotelszëmmeren|номер в гостинице
+Hunneg|m||мёд|6er
+Ibuprofen|m||ибупрофен
+Iddi|f|Iddien|идея
+Identitéitskaart|f|Identitéitskaarten|удостоверение личности
+Ierger|m||неприятности, досада
+Iessen|n||еда
+Impressioun|f|Impressiounen|впечатление
+Info|f|Infoen|информация
+Informatik|f||информатика
+Informatikerin|f|Informatikerinnen|программистка, ИТ-специалист
+Informatioun|f|Informatiounen|информация|cs
+Ingwer|m||имбирь
+Insel|f|Inselen|остров|5cher
+Intelligenz|f|Intelligenzen|интеллект
+Internet|m||интернет
+Internetsäit|f|Internetsäiten|сайт
+Invité|m|Invitéen|гость|6eën,6ë
+Invitatioun|f|Invitatiounen|приглашение
+Italien|g||Италия
+Italieeneschcours|m|Italieeneschcoursen|курс итальянского
+Iwwerbléck|m|Iwwerblécker|обзор, общее представление
+Jackett|f|Jacketten|куртка, пиджак
+Joer|n|Joer|год|1eeërcher,4s,2ren,2res
+Joffer|f|Jofferen|учительница, воспитательница
+Jong|m|Jongen|мальчик, парень
+Jonggesellin|f|Jonggesellinnen|незамужняя женщина
+Joreszäit|f|Joreszäiten|время года
+Jughurt|m|Jughurten|йогурт
+Jugendliteratur|f||литература для подростков|fen
+Jugendlechen|m|Jugendlecher|подросток
+Kaddo|m|Kaddoen|подарок
+Kach|m|Käch|повар|1ächin,1ächinnen
+Kaffi|m|Kaffien|кофе; завтрак
+Kaffispaus|f|Kaffispausen|перерыв на кофе
+Kamera|f|Kameraen|камера
+Kaméidi|m||шум
+Kand|n|Kanner|ребёнок
+Kannapee|m|Kannapeeën|диван
+Kannerbuch|n|Kannerbicher|детская книга
+Kannersectioun|f||детский отдел
+Kantin|f|Kantinnen|столовая (на работе, в вузе)
+Kapp|m|Käpp|голова
+Käschten|p||расходы, затраты
+Katastroph|f|Katastrophen|катастрофа
+Kaz|f|Kazen|кошка|3-a-Mausspill,3-a-Mausspiller
+Këscht|f|Këschten|ящик, коробка
+Kéier|f|Kéieren|раз
+Kënnegungsfrist|f|Kënnegungsfristen|срок предупреждения об увольнении
+Kënnegungsgespréich|n|Kënnegungsgespréicher|разговор об увольнении
+Kichen|f|Kichen|кухня
+Kichepabeier|m||бумажное полотенце
+Kierper|m|Kierperen|тело
+Kiischtekärkëssen|n|Kiischtekärkëssen|подушка с вишнёвыми косточками (грелка)
+Kilometer|m|Kilometer|километр|9en
+Kiné|m|Kinéen|физиотерапевт; физиотерапия|4ë
+Kinnigin|f|Kinniginnen|королева
+Kino|m|Kinoen|кино
+Kippchen|f|Kippercher|бокал игристого (кремана)
+Kleed|n|Kleeder|платье; Kleeder = одежда
+Kleeder|p||одежда
+Kleederbuttek|m|Kleederbutteker|магазин одежды
+Klimaanlag|f|Klimaanlagen|кондиционер
+Klimaschutz|m||защита климата
+Knapp|m|Knäpp|кнопка; пуговица
+Kolleeg|m|Kolleegen|коллега, приятель
+Kolleegin|f|Kolleeginnen|коллега (женщина)
+Kommentar|m|Kommentaren|комментарий|9er
+Kommissioun|f|Kommissiounen|комиссия; Kommissioune maachen = ходить за покупками
+Konflikt|m|Konflikter|конфликт
+Kont|m|Konten|счёт (в банке)
+Kontakt|m|Kontakter|контакт
+Kontrakt|m|Kontrakter|договор, контракт|8en
+Kopfhörer|m|Kopfhörer|наушники|9en
+Kopie|f|Kopien|копия|4ë
+Korall|f|Korallen|коралл
+Krankekeess|f||больничная касса|aen
+Krankekeesekäertchen|f|Krankekeesekäertercher|карточка медстраховки
+Krankeschäin|m|Krankeschäiner|больничный лист
+Krankheet|f|Krankheeten|болезнь
+Kraul|m||кроль (плавание)
+Kreditkaart|f|Kreditkaarten|кредитная карта
+Krich|m|Kricher|война
+Kris|f|Krisen|кризис
+Kultur|f|Kulturen|культура
+Kummer|f|Kummeren|комната
+Kussi|m||поцелуйчик|5ii
+Lafschong|m|Lafschong|кроссовки
+Lag|f|Lagen|расположение; положение
+Lager|n|Lageren|склад; лагерь
+Land|n|Länner|страна; земля|4es
+Lavabo|m|Lavaboen|умывальник
+Leit|p||люди
+Léisung|f|Léisungen|решение
+Lëscht|f|Lëschten|список
+Lëtzebuerg|g||Люксембург
+Lëtzebuerger|m|Lëtzebuerger|люксембуржец|cin,cinnen
+Lëtzebuergerin|f|Lëtzebuergerinnen|люксембурженка
+Lëtzebuergesch|n||люксембургский язык
+Lëtzebuergeschcours|m|Lëtzebuergeschcoursen|курс люксембургского
+Liblingslidd|n|Liblingslidder|любимая песня
+Liblingsportmonni|m|Liblingsportmonnien|любимый кошелёк
+Lieder|n||кожа (материал)
+Liedersjacket|f|Liedersjacketten|кожаная куртка
+Liessall|m|Liessäll|читальный зал
+Liewen|n|Liewen|жизнь
+Liewensgeschicht|f|Liewensgeschichten|история жизни
+Lidd|n|Lidder|песня
+Liter|m|Liter|литр|5en
+Locataire|m|Locatairen|жилец, съёмщик|8in,8innen,8ë
+Loft|f||воздух
+Loscht|f||желание, охота (Loscht hunn = хотеть)
+Loyer|m|Loyeren|квартплата, аренда
+Luucht|f|Luuchten|свет, лампа
+Madamm|f|Madammen|госпожа, дама
+Maart|m|Mäert|рынок
+Magaséng|m|Magasénger|склад; магазин
+Maillot|m|Mailloten|купальник, плавки
+Mammendag|m||День матери|7eeg
+Mamm|f|Mammen|мама
+Mann|m|Männer|мужчина; муж
+Marathon|m|Marathonen|марафон
+Margréidchen|f|Margréidercher|ромашка, маргаритка
+Maschinn|f|Maschinnen|машина (станок), аппарат
+Mataarbechter|m|Mataarbechter|сотрудник|din,dinnen
+Mataarbechterin|f|Mataarbechterinnen|сотрудница
+Matbewunner|m|Matbewunner|сосед по квартире|bin,binnen
+Material|n|Materialien|материал|8er
+Mäerz|m||март
+Medikament|n|Medikamenter|лекарство
+Mee|m||май
+Meedchen|n|Meedercher|девочка
+Méindeg|m|Méindeger|понедельник
+Méisproochegkeet|f||многоязычие
+Mëllechprodukt|m|Mëllechprodukter|молочный продукт
+Mënsch|m|Mënschen|человек
+Mënscheliewen|n|Mënscheliewen|человеческая жизнь
+Menüskaart|f|Menüskaarten|меню
+Meter|m|Meter|метр
+Meteo|f||прогноз погоды
+Mëtteg|m|Mëtteger|полдень; день (после обеда)
+Mëttegiessen|n|Mëttegiessen|обед
+Mëttegpaus|f|Mëttegpausen|обеденный перерыв
+Mëttespaus|f|Mëttespausen|обеденный перерыв
+Mëttesstonn|f|Mëttesstonnen|обеденный перерыв
+Mëttelpunkt|m|Mëttelpunkten|центр (внимания)
+Mier|n|Mierer|море|4en
+Mieresbewunner|m|Mieresbewunner|обитатель моря
+Minutt|f|Minutten|минута
+Moderniséierung|f|Moderniséierungen|модернизация
+Moien|m|Moienter|утро
+Mol|n|Mol|раз
+Moment|m|Momenter|момент (de Moment = сейчас)
+Monolog|m|Monologen|монолог|7er
+Motivatioun|f|Motivatiounen|мотивация
+Mount|m|Méint|месяц|5s
+Muskelrelaxans|n||средство для расслабления мышц
+Musek|f||музыка|5en
+Müsli|m||мюсли
+Narziss|f|Narzissen|нарцисс
+Natioun|f|Natiounen|нация
+Nationalitéit|f|Nationalitéiten|гражданство, национальность
+Natur|f||природа|5en
+Neiegkeet|f|Neiegkeeten|новость
+Neveu|m|Neveuen|племянник
+Niess|f|Niessen|племянница
+Niwwel|m|Niwwelen|туман
+Nolauschterer|m|Nolauschterer|слушатель|bin,binnen
+Nomëtteg|m|Nomëtteger|вторая половина дня
+Noriicht|f|Noriichten|новость, известие (d'Noriichten = новости)
+Noss|f|Nëss|орех
+Nott|f|Notten|заметка, запись; оценка
+Nuddel|f|Nuddelen|макароны|1iddelcher
+Nues|f|Nuesen|нос
+Nuecht|f|Nuechten|ночь
+Numm|m|Nimm|имя
+Nummer|f|Nummeren|номер
+Offer|f|Offeren|предложение
+Oktober|m||октябрь|7en
+Oliv|f|Oliven|оливка
+Online-Banking|m||интернет-банк
+Openthalt|m|Openthalter|пребывание
+Orall|m||устный экзамен
+Orchidee|f|Orchideeën|орхидея
+Orchideeëstack|m|Orchideeëstäck|орхидея в горшке
+Organisateur|m|Organisateuren|организатор|9ricen,9ricë
+Organisatioun|f|Organisatiounen|организация
+Ouschterblumm|f|Ouschterblummen|нарцисс (пасхальный цветок)
+Owend|m|Owenter|вечер|5er
+Owesiessen|n|Owesiessen|ужин
+Päischtrous|f|Päischtrousen|пион
+Péngschtrous|f|Péngschtrousen|пион
+Pann|f|Pannen|поломка
+Papillon|m||баттерфляй (плавание); бабочка|8en
+Papp|m|Pappen|папа|1äpp
+Park|m|Parken|парк
+Parc|m||парк
+Parking|m|Parkingen|парковка, стоянка
+Parkplaz|f|Parkplazen|парковочное место
+Pastill|f|Pastillen|пастилка (от горла)
+Patt|m|Pätt|напиток, рюмочка (e Patt drénken = выпить с друзьями)|4en
+Paus|f|Pausen|пауза, перерыв
+Péng|f||боль
+Permis|m||разрешение; водительские права|6en
+Persoun|f|Persounen|человек, лицо
+Piano|m|Pianoen|пианино
+Piscine|f|Piscinnen|бассейн
+Pizza|f|Pizzaen|пицца
+Plackennummer|f|Plackennummeren|номер машины
+Plainte|f|Plainten|жалоба, заявление в полицию|6ë
+Plang|m|Pläng|план
+Plat|m|Platen|блюдо
+Playlist|f|Playlisten|плейлист
+Plaz|f|Plazen|место; площадь
+Plooschter|f|Plooschteren|пластырь
+Podcast|m||подкаст
+Police|f||полиция|6n,5ë
+Policebüro|m|Policebüroen|полицейский участок
+Portioun|f|Portiounen|порция
+Portmonni|m|Portmonnien|кошелёк|4emonni
+Posch|f|Poschen|сумка; карман|1ëschelcher
+Post|f||почта
+Poterkëscht|f||болтун, болтушка (название подкаста INLL)
+Prabbeli|m|Prabbelien|зонтик|4elli
+Preferenz|f|Preferenzen|предпочтение
+Problem|m|Problemer|проблема
+Produit|m|Produiten|продукт, товар
+Proff|m|Proffen|преподаватель
+Professer|m|Professeren|профессор, преподаватель|8sch,7or,7oren,7orin,7orinnen
+Programm|m|Programmer|программа|8en
+Progrès|m|Progrèsen|прогресс, успехи
+Projet|m|Projeten|проект
+Proprietär|m|Proprietären|владелец (жилья)|ain,ainnen
+Psychologie|f||психология|bn,aë
+Public|m||публика, посетители
+Pullover|m|Pulloveren|свитер
+Puppelchen|m|Puppelcher|младенец
+Pyjama|m|Pyjamaen|пижама
+Quantitéit|f|Quantitéiten|количество
+Quartier|m|Quartieren|район, квартал
+Radio|m|Radioen|радио
+Rapport|m|Rapporten|отчёт
+Recht|n|Rechter|право (Recht hunn = быть правым)
+Recycling|m||сортировка и переработка мусора
+Reebësch|m|Reebëscher|дождевой лес
+Reen|m||дождь
+Rees|f|Reesen|поездка, путешествие
+Reesbong|m|Reesbongen|ваучер на поездку
+Reesbüro|m|Reesbüroen|турагентство
+Reeseleedung|f||представитель турфирмы на месте
+Regierung|f|Regierungen|правительство|9s
+Regimm|m|Regimmer|диета|6en
+Rei|f|Reien|ряд (an der Rei = хорошо, в порядке)
+Reklamm|f|Reklammen|реклама; акция (an der Reklamm = со скидкой)
+Reklamatioun|f|Reklamatiounen|претензия, жалоба
+Relatioun|f|Relatiounen|отношения, связь
+Remboursement|m|Remboursementer|возврат денег|den
+Rendez-vous|m|Rendez-vousen|встреча, приём (у врача)
+Renovatioun|f|Renovatiounen|ремонт
+Renovatiounsaarbecht|f|Renovatiounsaarbechten|ремонтные работы
+Reserv|f|Reserven|запас
+Restaurant|m|Restauranten|ресторан
+Reunioun|f|Reuniounen|совещание, собрание
+Rëntgen|f||рентген (eng Rëntge maachen = сделать рентген)
+Rëpp|f|Rëppen|ребро|4er
+Rhythmus|m|Rhythmen|ритм|8sen
+Richtung|f|Richtungen|направление|8s
+Risikopatient|m|Risikopatienten|пациент из группы риска|din,dinnen
+Réck|m|Récker|спина
+Réckeproblem|m|Réckeproblemer|проблема со спиной
+Roll|f|Rollen|роль; обязанность
+Rollstull|m|Rollstill|инвалидная коляска
+Roserei|f||гнев, возмущение|7en
+Rotschlo|m|Rotschléi|совет
+Rou|f||покой (a Rou = спокойно)
+Roulement|m|Roulementer|очерёдность, график дежурств|9en
+Rous|f|Rousen|роза
+Rull|f|Rullen|ролик, катушка (op der Rull = в пути)
+Saach|f|Saachen|вещь, дело
+Sachbuch|n|Sachbicher|научно-популярная книга
+Sallef|f|Sallefen|мазь|4wen
+Salsa|f||сальса
+Samschdeg|m|Samschdeger|суббота
+Sammlung|f|Sammlungen|сборник, коллекция
+Schaffdag|m|Schaffdeeg|рабочий день
+Schauer|f|Schaueren|ливень, короткий дождь
+Schlof|m||сон
+Schlofzëmmer|n|Schlofzëmmeren|спальня
+Schmier|f|Schmieren|бутерброд
+Schockela|m||шоколад
+Schong|m|Schong|ботинок, обувь|3éngelcher
+Schoul|f|Schoulen|школа
+Schrëtt|m|Schrëtt|шаг|7er
+Schueberfouer|f||Шуберфуэр (большая ярмарка в Люксембурге)|den
+Schüler|m|Schüler|ученик|7in,7innen
+Schutzgebitt|n|Schutzgebidder|заповедник
+Schwammbox|f|Schwammboxen|плавки
+Schwammkap|f|Schwammkapen|шапочка для плавания
+Schwämm|f|Schwämmen|бассейн
+Schwëster|f|Schwësteren|сестра
+Séissegkeet|f|Séissegkeeten|сладость
+Säit|f|Säiten|сторона; страница
+Seminaire|m|Seminairen|семинар|8ë
+Serie|f|Serien|сериал|4ë
+Serveuse|f|Serveusen|официантка
+Service|m|Servicer|обслуживание, служба|7n,6ë
+Sich|f||поиск
+Situatioun|f|Situatiounen|ситуация
+Snack|m|Snacken|перекус
+Solidaritéit|f||солидарность
+Summer|m|Summeren|лето
+Sonn|f|Sonnen|солнце
+Sonneblumm|f|Sonneblummen|подсолнух
+Sonnebrëll|m|Sonnebrëller|солнечные очки|5nbrëll
+Spaass|m|Späss|удовольствие, веселье; шутка
+Spaghetti|p||спагетти|9en
+Spezialitéit|f|Spezialitéiten|фирменное блюдо, особенность
+Spidol|n|Spideeler|больница
+Spillschoul|f|Spillschoulen|детский сад
+Sport|m||спорт
+Sprooch|f|Sproochen|язык
+Sproochecours|m|Sproochecoursen|языковой курс
+Sproochnoriicht|f|Sproochnoriichten|голосовое сообщение
+Spruddelwaasser|n||газированная вода
+Spull|f||посуда для мытья (d'Spull maachen = мыть посуду)
+Spullmaschinn|f|Spullmaschinnen|посудомоечная машина
+Stad|f|Stied|город (d'Stad = город Люксембург)
+Start|m||старт, начало|5-up,5-up-Gesellschaft,5-up-Gesellschaften,5-uppen
+Statioun|f|Statiounen|станция
+Stau|m|Stauen|пробка (на дороге)
+Stéck|n|Stécker|кусок, штука (um Stéck = подряд)|5elcher
+Stéierung|f|Stéierungen|нарушение, помеха
+Stëmmung|f|Stëmmungen|настроение
+Stonn|f|Stonnen|час (60 минут)
+Stot|m|Stéit|домашнее хозяйство
+Sträit|m||ссора, спор
+Strategie|f|Strategien|стратегия|8ë
+Stress|m||стресс
+Strooss|f|Stroossen|улица, дорога
+Student|m|Studenten|студент|7in,7innen
+Studio|m|Studioen|студия; квартира-студия
+Suen|p||деньги
+Suerg|f|Suergen|забота (keng Suerg = не волнуйся)
+Süden|m||юг
+Supermarché|m|Supermarchéen|супермаркет|bs,bë
+Taass|f|Tasen|чашка
+Tâche|f|Tâchen|задача, обязанность|4ë
+Taux|m|Tauxen|показатель, процент
+Téi|m|Téien|чай|3er
+Telefon|m|Telefonen|телефон
+Telefonsnummer|f|Telefonsnummeren|номер телефона
+Telefonszentral|f|Telefonszentralen|телефонная служба, колл-центр
+Temoignage|m|Temoignagen|рассказ очевидца, личный рассказ|9ë
+Temperatur|f|Temperaturen|температура
+Tempo|m|Tempoen|темп
+Tenue|f|Tenuen|одежда, форма|4ë
+Terrass|f|Terrassen|терраса
+Testphas|f|Testphasen|стадия проверки
+Tëlee|f|Tëleeën|телевизор|5s
+Theema|n|Themen|тема
+Thees|f|Theesen|диссертация
+Tierkei|f||Турция
+Tipp|m|Tippen|совет, подсказка|4er
+Toilette|f|Toiletten|туалет|7ë
+Token|m|Tokenen|токен (для входа в банк)
+Tour|m|Tier|круг, прогулка (en Tour maachen = пройтись)|4en
+Tourismus|m||туризм
+Trafick|m||движение (на дорогах)
+Trainingsplang|m|Trainingspläng|план тренировок
+Tram|m|Trammen|трамвай
+Tranche|f|Tranchen|ломтик|6ë
+Transport|m|Transporter|транспорт
+Transportmëttel|n|Transportmëttelen|вид транспорта
+Tulp|f|Tulpen|тюльпан
+Tuneesier|m|Tuneesier|тунисец
+Tunesien|g||Тунис
+Uebst|n||фрукты
+Ufank|m|Ufäng|начало (am Ufank = вначале)
+Uni|f|Unien|университет
+Update|m|Updaten|новости, обновление|5ë
+Urgence|f|Urgencen|неотложная помощь, скорая|6ë
+Vakanz|f|Vakanzen|отпуск, каникулы
+Vegetarier|m|Vegetarier|вегетарианец|ain,ainnen
+Véierelstonn|f|Véierelstonnen|четверть часа
+Vëlo|m|Vëloen|велосипед|4s
+Verantwortung|f|Verantwortungen|ответственность
+Verkéier|m||движение (на дорогах)
+Vermësstemeldung|f|Vermësstemeldungen|сообщение о пропавшем человеке
+Versécherung|f|Versécherungen|страховка
+Vertrauen|n||доверие
+Vestiaire|m|Vestiairen|раздевалка; гардероб|8ë
+Video|m|Videoen|видео
+Virdeel|m|Virdeeler|преимущество
+Virement|m|Virementen|банковский перевод
+Virliesung|f|Virliesungen|лекция
+Visaskaart|f|Visaskaarten|карта Visa
+Vitaminn|f|Vitaminnen|витамин|5min,5minen
+Vollkaskoversécherung|f|Vollkaskoversécherungen|полная страховка (каско)
+Volontaire|m|Volontairen|волонтёр|9in,9innen,9ë
+Waasser|n|Waasser|вода
+Wallis|f|Wallissen|чемодан
+Wanter|m|Wanteren|зима
+Wäermt|f||тепло
+Wäsch|f||бельё, стирка
+Wäscherei|f|Wäschereien|прачечная
+Wäschmaschinn|f|Wäschmaschinnen|стиральная машина
+Wecker|m|Weckeren|будильник|6in,6innen
+Weekend|m|Weekender|выходные|6ter
+Weiderbildung|f|Weiderbildungen|повышение квалификации, развитие
+Welt|f|Welten|мир (op d'Welt kommen = родиться)
+Westen|m||запад
+WG|f||квартира, которую снимают вместе|2en
+WhatsApp-Grupp|f|WhatsApp-Gruppen|группа в WhatsApp
+Wieder|n||погода
+Wuert|n|Wierder|слово
+Woch|f|Wochen|неделя
+Wonn|f|Wonnen|рана
+Wunneng|f|Wunnengen|квартира, жильё|7s
+Wunnengssich|f||поиск жилья
+Yoga|m||йога
+Yogacours|m|Yogacoursen|занятие йогой
+Zalot|f|Zaloten|салат
+Zant|m|Zänn|зуб
+Zäit|f|Zäiten|время
+Zeitung|f|Zeitungen|газета
+Zesummenaarbecht|f||сотрудничество, совместная работа|gen
+Zëmmer|n|Zëmmeren|комната
+Zil|n|Ziler|цель
+Zitroun|f|Zitrounen|лимон
+Zocker|m||сахар
+Zopp|f|Zoppen|суп
+Zort|f|Zorten|сорт, вид
+Zoustand|m|Zoustänn|состояние
+Zuch|m|Zich|поезд|1ichelcher
+Zuel|f|Zuelen|число, количество
+Zukunft|f||будущее|7en
+Ënnerstëtzung|f|Ënnerstëtzungen|поддержка
+Ënnerwäsch|f||нижнее бельё
+Jugoslawie|g||Югославия
+Bréissel|g||Брюссель
+Arel|g||Арлон (город в Бельгии)
+Réimech|g||Ремих (город в Люксембурге)
+Märel|g||Мерль (район Люксембурга)
+Kierchbierg|m||Кирхберг (район Люксембурга)|ber,berin,berinnen
+Knuedler|m||Кнудлер (площадь Гийома II)
+Glacis|m||Гласи (площадь и парковка в Люксембурге)
+Beetebuerg|g||Беттембург (город)
+Miedernach|g||Медернах (деревня)
+Achs|f|Achsen|ось
+Aarm|m|Äerm|рука (вся)
+Afaart|f|Afaarten|въезд
+Affer|n|Affer|жертва
+Afferstack|m|Afferstäck|ящик для пожертвований
+Alarm|m|Alarmen|тревога, сигнализация
+Ament|m||момент (am Ament = сейчас)|5er
+Appell|m|Appellen|апелляция; звонок; призыв|6er
+Ariichtung|f|Ariichtungen|обстановка, мебель
+Arrêt|m|Arrêten|остановка
+Ausbau|m||развитие, расширение|6ten
+Ausgab|f|Ausgaben|расход; издание
+Ausland|n||заграница
+Autosaccident|m|Autosaccidenter|автомобильная авария
+Bankkaart|f|Bankkaarten|банковская карта
+Barriär|f|Barriären|шлагбаум
+Bauch|m|Bäich|живот|1äichelcher
+Been|n|Been|нога
+Begabung|f|Begabungen|талант, способности
+Bierger|m|Bierger|гражданин|7in,7innen
+Biobuttek|m|Biobutteker|магазин биопродуктов
+Bom|f|Bomen|бабушка (разг.)
+Bomi|f|Bomien|бабушка
+Bop|m||дедушка (разг.)|2m,2men,3en
+Bouf|m|Bouwen|мальчик
+Boun|f|Bounen|боб, фасоль
+Braderie|f|Braderien|уличная распродажа|7ë
+Brautpuer|n|Brautpueren|жених и невеста
+Bréck|f|Brécken|мост|5elcher,5er,5erin,5erinnen
+Bréif|m|Bréiwer|письмо|4wen
+Buergermeeschter|m|Buergermeeschteren|мэр|gin,ginnen,fsch
+Camion|m|Camionen|грузовик
+Chauffer|m|Chaufferen|водитель|7sch
+Chorale|f|Chorallen|хор
+Chouer|m|Chéier|хор
+Chrëschtdag|m|Chrëschtdeeg|Рождество|bs
+Concert|m|Concerten|концерт|7s
+Congé|m|Congéen|отпуск|5ë
+Cyclist|m|Cyclisten|велосипедист|7in,7innen
+Dampvergëftung|f|Dampvergëftungen|отравление дымом
+Déngscht|m|Déngschter|дежурство, служба
+Direktioun|f|Direktiounen|руководство; направление
+Dolmetscher|m|Dolmetscher|устный переводчик|ben,bin,binnen
+Elektresch|f||электричество, электрика
+Elektriker|m|Elektriker|электрик|ain,ainnen
+Employé|m|Employéen|служащий|7eën,7ë
+Enn|n|Enner|конец|3en
+Entreprise|f|Entreprisen|предприятие|9ë
+Europa|g||Европа
+Examen|m|Examen|экзамен
+Fall|m|Fäll|случай
+Fänkches|n||догонялки (игра)
+Feierowend|m||конец рабочего дня|9ter
+Fiederball|m|Fiederbäll|волан, бадминтон
+Freed|f|Freeden|радость
+Frëndschaftsmatch|m|Frëndschaftsmatcher|товарищеский матч
+Gaart|m|Gäert|сад
+Garage|f|Garagen|гараж; автомастерская|5ë
+Geriicht|n|Geriichter|блюдо; суд
+Geschäft|n|Geschäfter|магазин; дело, бизнес
+Gesetz|n|Gesetzer|закон|6es
+Gittar|f|Gittaren|гитара
+Glas|n|Glieser|стакан
+Grillfest|n|Grillfester|праздник с грилем
+Grimmel|f|Grimmelen|крошка; eng Grimmel = чуть-чуть|7cher
+Gripp|f|Grippen|грипп
+Grousselteren|p||бабушка и дедушка
+Grousspapp|m|Grousspappen|дедушка|6mamm,6mammen,7äpp
+Guichet|m|Guicheten|окошко, касса
+Hameschmier|f|Hameschmieren|бутерброд с ветчиной
+Handwierkerschoul|f|Handwierkerschoulen|ремесленное училище
+Hannergrond|m|Hannergrënn|задний план, фон
+Hausaufgab|f|Hausaufgaben|домашнее задание
+Hausdier|f|Hausdieren|входная дверь
+Heft|n|Hefter|тетрадь
+Hunnegschmier|f|Hunnegschmieren|бутерброд с мёдом
+Informatiker|m|Informatiker|программист, ИТ-специалист|cin,cinnen
+Jugendherberg|f|Jugendherbergen|молодёжный хостел
+Juni|m||июнь|4en
+Kierch|f|Kierchen|церковь|6elcher
+Klass|f|Klassen|класс
+Kommissär|m|Kommissären|комиссар|9in,9innen
+Konditioun|f|Konditiounen|условие
+Koppel|f|Koppelen|пара|1ëppelcher
+Léierin|f|Léierinnen|учительница
+Léngt|f|Léngten|поводок
+Lift|m|Lifter|лифт
+Loftmatrass|f|Loftmatrassen|надувной матрас
+Lycée|m|Lycéeën|лицей, старшая школа
+Maartplaz|f|Maartplazen|рыночная площадь
+Mettwurscht|f|Mettwurschten|копчёная колбаска
+Millioun|f|Milliounen|миллион
+Minister|m|Ministeren|министр|8in,8innen,7sch
+Miwwel|m|Miwwelen|предмет мебели, мебель
+Mueren|m||утро (de Mueren = сегодня утром)|6ter
+Mutt|m||смелость, мужество
+Mutz|f|Mutzen|шапка|1itzelcher
+Niewewierkung|f|Niewewierkungen|побочное действие
+Noper|m|Noperen|сосед|4sch
+Ofdrock|m|Ofdréck|отпечаток, слепок
+Ouer|n|Oueren|ухо
+Partner|m|Partner|партнёр|7in,7innen
+Party|f|Partyen|вечеринка
+Patient|m|Patienten|пациент|7in,7innen
+Pensioun|f|Pensiounen|пенсия|8s
+Perkussionist|m|Perkussionisten|ударник (музыкант)|din,dinnen
+Plage|f|Plagen|пляж|4ë
+Plastik|m||пластик|7er
+Polvermillen|f||Польвермюллен (район города Люксембург)|cer,cerin,cerinnen
+Pompjee|m|Pompjeeën|пожарный|7ësch
+Prisong|m|Prisongen|тюрьма
+Prozent|n|Prozent|процент|7er
+Prüfungsblat|n|Prüfungsblieder|экзаменационный лист
+Rechnung|f|Rechnungen|счёт
+Regierungsrot|m|Regierungsréit|заседание правительства
+Reservatioun|f|Reservatiounen|бронь
+Rockband|f||рок-группа|7ten
+Schaf|m|Schief|шкаф
+Schlass|n|Schlässer|замок (дворец)|4ässelcher
+Schlëssel|m|Schlësselen|ключ|9cher
+Schmelz|f|Schmelzen|металлургический завод
+Schnéi|m||снег
+Schoulmeeschter|m|Schoulmeeschteren|учитель начальной школы|fin,finnen,esch
+Schoulsall|m|Schoulsäll|класс (комната)
+Schoulvakanz|f|Schoulvakanzen|школьные каникулы
+Schrauf|f|Schrauwen|винт
+Schräiner|m|Schräiner|столяр|9in,9innen,8sch
+Schwäiz|f||Швейцария|7er,7erin,7erinnen
+Senior|m|Senioren|пожилой человек|6in,6innen
+Solden|p||сезонная распродажа
+Spillplaz|f|Spillplazen|детская площадка
+Spruddel|m||газированная вода|8en
+Staat|m|Staaten|государство|5s
+Stall|m|Ställ|хлев, конюшня
+Stoff|m|Stoffer|ткань; вещество
+Streik|m|Streiken|забастовка|6er
+Strof|f|Strofen|наказание
+Stroum|m||электричество, ток|3éim
+Stuff|f|Stuffen|гостиная
+Symphonieorchester|m|Symphonieorchesteren|симфонический оркестр
+Tatta|f|Tattaen|тётя
+Taxi|m|Taxien|такси
+Ticket|m|Ticketen|билет
+Timber|m|Timberen|почтовая марка
+Tirang|m|Tiräng|ящик (стола)
+Trëppeltour|m|Trëppeltier|пешая прогулка|ben
+Ugekloten|m|Ugekloten|обвиняемый|7,8r
+Verurteelten|m|Verurteelten|осуждённый
+Viraus|m||am Viraus = заранее
+Walz|f|Walzen|вальс|4er
+Wäin|m|Wäiner|вино
+Wee|m|Weeër|дорога, путь
+Weier|m|Weieren|пруд|5er,5erin,5erinnen
+Wuer|f|Wueren|товар
+Zänndokter|m|Zänndokteren|зубной врач|9sch
+Zei|m|Zeien|свидетель
+Zelt|n|Zelter|палатка
+Zentrum|n|Zentren|центр|7en
+Ënnerhalt|m||алименты, содержание
+Übung|f|Übungen|упражнение
+Maternité|f|Maternitéen|роддом (Congé de maternité = декретный отпуск)|9ë
+Wunnen|n||жильё, проживание
+Plënneren|n||переезд
+Arabesch|n||арабский язык
+Englesch|n||английский язык
+Franséisch|n||французский язык
+Sushi|m||суши|5en
+Aquagymnastik|f||аквааэробика
+Brasse|f||брасс (стиль плавания)
+Compte|m||счёт (Compte courant = текущий счёт)
+Geesseknäppchen|m||Гесекнеппхен (район Люксембурга)
+Veloh-Statioun|f|Veloh-Statiounen|станция проката велосипедов
+EU-Kommissioun|f||Еврокомиссия
+Fong|m||am Fong = вообще-то, в сущности|4en
+Fussballsvideo|m|Fussballsvideoen|видео про футбол
+Meditatioun|f|Meditatiounen|медитация
+Bicherfrënn|p||любители книг
+Carte|f|Carten|карта (Carte d'identité = удостоверение личности)
+Certificat|m|Certificaten|справка (Certificat de résidence = о месте жительства)
+Carnet|m|Carneten|книжка (Carnet d'entretien = сервисная книжка)
+Déclaration|f||заявление (Déclaration de perte = о потере)|1eclaration
+Dräizéngten|m||тринадцатое число
+adaptéieren|h|adaptéiert|адаптировать (sech = привыкать)|9,9s
+akafen|h|akaaft|делать покупки|2eefs,2eeft,1nzekafen
+aktivéieren|h|aktivéiert|активировать|5iéiert,9,9s
+alueden|h|agelueden|приглашать; загружать|4t,4ts,1nzelueden
+anhuelen|h|ageholl|принимать (лекарство)|6t,3éil,3éilen,3éils,3éilt,3ëls,3ëlt,2zehuelen
+änneren|h|geännert|менять, изменять|5,5s,5t
+annoncéieren|h|annoncéiert|объявлять|a,as
+annuléieren|h|annuléiert|отменять|9,9s
+äntweren|h|geäntwert|отвечать|6,6s,6t
+asetzen|h|agesat|использовать (sech asetzen = прилагать усилия, бороться за)|1nzesetzen,5,5t
+aschlofen|s|ageschlof|засыпать|1nzeschlofen,6oft,5éifs,5éift
+abriechen|h|agebrach|вломиться, взломать|7t,3échs,3écht,1nzebriechen
+afänken|h|agefaangen|подхватить (болезнь)|5s,5t,1gefaang,1nzefänken
+afalen|s|agefall|приходить в голову|3alt,2oul,2oulen,2ouls,2oult,2äls,2ält,2éil,2éilen,2éils,2éilt,1nzefalen
+ausdoen|h|ausgedoen|снимать (одежду)|4ees,4eet,4i,4inn,4itt,5t,5ung,5ungen,5ungs,5ungt,4éing,4éingen,4éings,4éingt,4éit,4éiten,4éits,3zedoen
+ausfëllen|h|ausgefëllt|заполнять|7s,7t,3zefëllen
+ausgesinn|h|ausgesinn|выглядеть|7,7tt,6ouch,6ouchen,6ouchs,6oucht,6äis,6äit,6éich,6éichen,6éichs,6éicht,3zegesi,3zegesinn
+ausgoen|s|ausgaangen|выходить (в люди); закончиться|4ees,4eet,4i,4inn,4itt,5ung,5ungen,5ungs,5ungt,4éing,4éingen,4éings,4éingt,3zegoen
+auskennen|h|auskannt|sech auskennen = разбираться (в чём-то)|7s,7t,3zekennen
+ausléinen|h|ausgeléint|брать или давать на время|7s,7t,3zeléinen
+ausmaachen|h|ausgemaach|выключать; договариваться (о встрече)|8t,4ouch,4ouchen,4ouchs,4oucht,4échs,4écht,4éich,4éichen,4éichs,4éicht,3zemaachen
+ausraumen|h|ausgeraumt|разбирать, вынимать|7s,7t,3zeraumen
+ausrutschen|s|ausgerutscht|поскользнуться|9s,9t,3zerutschen
+ausschëdden|h|ausgeschott|выделять, выливать|7tt,7tts,3zeschëdden,0schëtt
+ausstierwen|s|ausgestuerwen|вымирать|8fs,8ft,3zestierwen
+ausüben|h|ausgeüübt|заниматься (профессией)|3zeüben,4übs,4übt
+baken|h|gebak|печь|2aks,2akt,3
+beäntweren|h|beäntwert|отвечать на|8,8s
+bedaueren|h|bedauert|сожалеть|7,7s
+begréissen|h|begréisst|приветствовать|8
+bécken|h|gebéckt|sech bécken = наклоняться|4,4s,4t
+benotzen|h|benotzt|использовать|6
+beschäftegen|h|beschäftegt|занимать (sech beschäftegen = заниматься чем-то)|a,as
+beschwätzen|h|beschwat|обсуждать|9,9t
+bestellen|h|bestallt|заказывать|7,7s,7t
+beweegen|h|beweegt|двигать (sech = двигаться)|6,6s
+beweisen|h|bewisen|доказывать|6,6t
+bezuelen|h|bezuelt|платить|3ils,3ilt,6
+bleiwen|s|bliwwen|оставаться|4f,4fs,4ft,2ouf,2oufen,2oufs,2ouft,2ouwen,2éif,2éifen,2éifs,2éift,2éiwen
+blesséieren|h|blesséiert|ранить|9,9s
+blosen|h|geblosen|дуть|3ost,4,2éis,2éist
+bludden|h|geblutt|кровоточить|3tt,3tts
+botzen|h|gebotzt|чистить, убирать|4,4t
+brauchen|h|gebraucht|нуждаться (ech brauch = мне нужно)|6,6s,6t,2äichs,2äicht,2äichten
+bréngen|h|bruecht|приносить, привозить, отводить|2uechten,2uechts,3icht,3ichten,3ichts,5,5s,5t
+briechen|h|gebrach|ломать|6,6t,2échs,2écht
+buchen|h|gebucht|бронировать|4,4s,4t
+danzen|h|gedanzt|танцевать|4,4t
+daueren|h|gedauert|длиться|5,5s,5t
+däerfen|h|däerfen|мочь, иметь разрешение|1uerft,1uerften,5,5s,5t
+deelen|h|gedeelt|делить, делиться|4,4s,4t
+déngen|h|gedéngt|служить (déngt et eppes? = помогает?)|4,4s,4t
+denken|h|geduecht|думать|4,4s,4t,1uecht,1uechten,1uechts
+desinfizéieren|h|desinfizéiert|дезинфицировать|c,cs
+desinfitzéieren|h|desinfitzéiert|дезинфицировать
+doen|h|gedoen|делать; класть, надевать|1ees,1eet,1i,1inn,1itt,2,2t,2ung,2ungen,2ungs,2ungt,1éing,1éingen,1éings,1éingt,1éit,1éiten,1éits
+dokumentéieren|h|dokumentéiert|документировать|c,cs
+dréchnen|h|gedréchent|сушить, сохнуть|5en,5ens,5ent
+drécken|h|gedréckt|нажимать, давить|5,5s,5t
+dréien|h|gedréit|поворачивать (sech = поворачиваться)|4,4s,4t
+drénken|h|gedronk|пить|5,5s,5t
+duergoen|s|duergaangen|хватать, быть достаточным|5ees,5eet,5i,5inn,5itt,6ung,6ungen,6ungs,6ungt,5éing,5éingen,5éings,5éingt,4zegoen
+duschen|h|geduscht|принимать душ|5,5s,5t
+engagéieren|h|engagéiert|sech engagéieren = активно участвовать|9,9s
+enttäuschen|h|enttäuscht|разочаровать|9,9s
+entscheeden|h|entscheet|решать (sech = решиться, выбрать)|9,8ts
+entspanen|h|entspaant|расслаблять (sech = отдыхать)|6ans,7
+entwéckelen|h|entwéckelt|развивать|9,9s
+eraklammen|s|erageklommen|залезать (внутрь)|8t,5ëmms,5ëmmt,3nzeklammen
+eraschécken|h|erageschéckt|присылать, подавать|3nzeschécken,9s,9t
+erausklammen|s|erausgeklommen|вылезать|at,7ëmms,7ëmmt,5zeklammen
+erauskommen|s|erauskomm|выходить; получаться|9t,7um,7umen,7ums,7umt,6éim,6éimen,6éims,6éimt,6ënns,6ënnt,5zekommen
+erhalen|h|erhalen|сохранять; получать|4alt,5,3oul,3oulen,3ouls,3oult,3äls,3ält,3éil,3éilen,3éils,3éilt
+erhuelen|h|erhuelt|sech erhuelen = отдыхать, восстанавливаться|3oll,6,3éil,3éilen,3éils,3éilt,3ëls,3ëlt
+erkalen|h|erkaalt|sech erkalen = простудиться|4als,5
+erkennen|h|erkannt|узнавать, распознавать|6,6s,6t
+erklären|h|erkläert|объяснять|5ers,6
+erënneren|h|erënnert|напоминать (sech = помнить, вспоминать)|7,7s
+erëmgesinn|h|erëmgesinn|снова увидеть|8,8tt,7ouch,7ouchen,7ouchs,7oucht,7äis,7äit,7éich,7éichen,7éichs,7éicht,4zegesi,4zegesinn
+erliewen|h|erlieft|переживать, испытывать|5f,5fs
+ernären|h|ernäert|кормить (sech ernären = питаться)|4ers,5
+eroflueden|h|erofgelueden|скачивать|7t,7ts,4zelueden
+erreechen|h|erreecht|дозвониться, застать; достигать|7,7s
+erspueren|h|erspuert|избавить (от чего-то); сэкономить|7,7s
+erwächen|s|erwächt|просыпаться|6,6s
+erwaarden|h|erwaart|ожидать|6ts
+erweideren|h|erweidert|расширять|8,8s
+erzielen|h|erzielt|рассказывать|6,6s
+ewechleeën|h|ewechgeluecht|откладывать, убирать|8s,8t,5zeleeën
+fäerten|h|gefaart|бояться|5,5s
+falen|s|gefall|падать|2als,2alt,3,1oul,1oulen,1ouls,1oult,1äls,1ält,1éil,1éilen,1éils,1éilt,0gefaalt
+fannen|h|fonnt|находить; считать|4,4t,1ënns,1ënnt
+feelen|h|gefeelt|отсутствовать (et feelt mir = мне не хватает)|4,4s,4t
+feieren|h|gefeiert|праздновать|5,5s,5t
+féieren|h|geféiert|вести, везти|5,5s,5t,0gefouert
+fërderen|h|gefërdert|поддерживать, развивать|6,6s,6t
+fëllen|h|gefëllt|наполнять|4,4s,4t
+fillen|h|gefillt|чувствовать|4,4s,4t
+fléien|s|geflunn|летать|2itt,2itts,4
+fleegen|h|gefleegt|ухаживать, поддерживать (отношения)|5,5s,5t,0pfleegen
+flüchten|s|geflücht|бежать, спасаться|6,6s
+fönen|h|geföönt|сушить феном|3,2öns,2önt
+fortfueren|s|fortgefuer|уезжать|5iers,5iert,8t,4zefueren
+fräischalten|h|fräigeschalt|подключать, открывать доступ|a,as,4zeschalten
+freeën|h|gefreet|радовать (sech freeën = радоваться)|4,4s,4t
+froen|h|gefrot|спрашивать|2ees,2eet,3,3ots,3t,3ten
+fueren|s|gefuer|ехать, водить машину|1iers,1iert,4,4t
+funktionéieren|h|funktionéiert|работать, действовать|1onctionéiert,c,cs
+gefalen|h|gefall|нравиться|4alt,3oul,3oulen,3ouls,3oult,3äls,3ält,3éil,3éilen,3éils,3éilt
+gehéieren|h|gehéiert|принадлежать, относиться|7,7s
+genéissen|h|genoss|наслаждаться|7,7t
+geschéien|s|geschitt|случаться|5ouch,5ouchen
+gesinn|h|gesinn|видеть|4,4tt,3ouch,3ouchen,3ouchs,3oucht,3äis,3äit,3éi,3éich,3éichen,3éichs,3éicht
+gewannen|h|gewonnen|выигрывать|6,6t,3ënns,3ënnt
+gewinnen|h|gewinnt|sech gewinnen un = привыкать к|6,6s
+ginn|h|ginn|давать; становиться (et gëtt = есть, имеется)|2,2tt,1ouf,1oufen,1oufs,1ouft,1éif,1éifen,1éifs,1éift,1ëff,1ëss,1ëtt
+gleewen|h|gegleeft|верить, полагать|4f,4fs,4ft
+goen|s|gaangen|идти, ходить|1aang,1ees,1eet,1i,1inn,1itt,2ung,2ungen,2ungs,2ungt,1éi,1éing,1éingen,1éings,1éingt
+grillen|h|gegrillt|жарить на гриле|5,5s,5t
+halen|h|gehalen|держать|2alt,3,1oul,1oulen,1ouls,1oult,1äls,1ält,1éil,1éilen,1éils,1éilt
+heemkommen|s|heemkomm|приходить домой|8t,6um,6umen,6ums,6umt,5éim,5éimen,5éims,5éimt,5ënns,5ënnt,4zekommen
+heemschécken|h|heemgeschéckt|присылать на дом|as,at,4zeschécken
+heeschen|h|geheescht|называться, значить|6,6s,6t,1ousch,1ouschen,1ouschs,1ouscht
+héieren|h|héieren|слышать|0gehéiert,5,5s,5t
+hëllefen|h|gehollef|помогать|6,6s,6t
+hiewen|h|gehuewen|поднимать|3f,3fs,3ft
+hoffen|h|gehofft|надеяться|4,4s,4t
+huelen|h|geholl|брать|4,4t,1éil,1éilen,1éils,1éilt,1ëls,1ëlt
+hunn|h|gehat|иметь|1as,1at,1aten,1ief,2,2es,2et,2tt,1äss,1ätt,1ätten,1ätts
+iessen|h|giess|есть, кушать|4,4t,0ëss,0ësst
+informéieren|h|informéiert|сообщать (sech = узнавать)|a,as
+insistéieren|h|insistéiert|настаивать|a,as
+integréieren|h|integréiert|интегрировать|a,as
+invitéieren|h|invitéiert|приглашать|9,9s
+iwwerraschen|h|iwwerrascht|удивлять|a,as
+kachen|h|gekacht|готовить, варить|4,4s,4t
+kafen|h|kaf|покупать|2aft,1eefs,1eeft
+kaschten|h|kascht|стоить|0gekascht,6s
+këmmeren|h|gekëmmert|sech këmmeren ëm = заботиться о, заниматься|6,6s,6t
+kennen|h|kannt|знать, быть знакомым|4,4s,4t
+kenneléieren|h|kennegeléiert|знакомиться|as,at,5nzeléieren
+kënnegen|h|gekënnegt|увольняться; расторгать|6,6s,6t
+kënnen|h|kënnen|мочь, уметь|1a,1ann,1anns,1onnt,1onnten,1onnts,1éint,1éinten,1éints,4t
+klappen|h|geklappt|получаться, удаваться|5,5s,5t
+klasséieren|h|klasséiert|раскладывать по папкам|9,9s
+klauen|h|geklaut|красть|4,4s,4t
+kléngen|h|geklongen|звучать|5,5s,5t
+knuppen|h|geknuppt|хлопнуть, столкнуться|5,5s,5t
+aneneknuppen|s|aneneegeknuppt|столкнуться (о машинах)
+kommen|s|komm|приходить, приезжать|4t,2um,2umen,2ums,2umt,1éim,1éimen,1éims,1éimt,1ënns,1ënnt
+kommunizéieren|h|kommunizéiert|общаться|c,cs
+kontaktéieren|h|kontaktéiert|связаться с|b,bs
+krankschreiwen|h|krankgeschriwwen|выписать больничный|bfs,bft,5zeschreiwen
+kreéieren|h|kreéiert|создавать|7,7s
+kréien|h|kritt|получать|0gekréit,2iits,2iss,2it,2iten,2us,2ut,2uten,2uuts,4,4s,4t
+kucken|h|gekuckt|смотреть|4,4s,4t
+laachen|h|gelaacht|смеяться|5,5s,5t
+laanschtkommen|s|laanschtkomm|заходить (в гости), проходить мимо|ct,aum,aumen,aums,aumt,9éim,9éimen,9éims,9éimt,9ënns,9ënnt,8zekommen
+lafen|s|gelaf|бегать; идти (о делах)|2aft,3,1eefs,1eeft
+lassgoen|s|lassgaangen|начинаться|5ees,5eet,5i,5inn,5itt,6ung,6ungen,6ungs,6ungt,5éing,5éingen,5éings,5éingt,4zegoen
+lauschteren|h|gelauschtert|слушать|9,9s,9t
+leeën|h|geluecht|класть (sech leeën = лечь)|3,3s,3t
+leien|h|geleeën|лежать; находиться|3,3t,1ouch,1ouchen,1ouchs,1oucht,1oungen,1äis,1äit,1éich,1éichen,1éichs,1éicht
+léieren|h|geléiert|учить, учиться|5,5s,5t
+liesen|h|gelies|читать|4,4t
+liewen|h|gelieft|жить|3f,3fs,3ft
+loossen|h|gelooss|оставлять; позволять|5,5t,1éiss,1éissen,1éisst
+lounen|h|gelount|брать напрокат, снимать|4,4s,4t
+maachen|h|gemaach|делать|5,5t,1ouch,1ouchen,1ouchs,1oucht,1échs,1écht,1éich,1éichen,1éichs,1éicht
+matbréngen|h|matbruecht|приносить с собой|5uechten,5uechts,6icht,6ichten,6ichts,8s,8t,3zebréngen
+matdeelen|h|matgedeelt|сообщать, делиться|7s,7t,3zedeelen
+matfueren|s|matgefuer|ехать вместе|4iers,4iert,7t,3zefueren
+mathuelen|h|matgeholl|брать с собой|7t,4éil,4éilen,4éils,4éilt,4ëls,4ëlt,3zehuelen
+matmaachen|h|matgemaach|участвовать|8t,4ouch,4ouchen,4ouchs,4oucht,4échs,4écht,4éich,4éichen,4éichs,4éicht,3zemaachen
+mellen|h|gemellt|сообщать (sech mellen = связаться, откликнуться)|4,4s,4t
+mengen|h|gemengt|думать, считать; иметь в виду|4,4s,4t
+mierken|h|gemierkt|замечать|5,5s,5t
+motivéieren|h|motivéiert|мотивировать|9,9s
+mussen|h|missen|быть должным|1isst,1issten,4,4t
+néitschen|h|genéitscht|чихать|7,7s,7t
+nerven|h|genervt|раздражать|4,4s,4t
+nodenken|h|nogeduecht|размышлять|6s,6t,3uecht,3uechten,3uechts,2zedenken
+nofroen|h|nogefrot|спрашивать, наводить справки|4ees,4eet,5ots,5t,5ten,2zefroen
+nolauschteren|h|nogelauschtert|слушать (передачу)|bs,bt,2zelauschteren
+notéieren|h|notéiert|записывать|7,7s
+ofdréchnen|h|ofgedréchent|вытирать|7ens,7ent,2zedréchnen
+ofginn|h|ofginn|отдавать, передавать|4,4tt,3ouf,3oufen,3oufs,3ouft,3éif,3éifen,3éifs,3éift,3ëss,3ëtt,2zegi,2zeginn
+ofkillen|h|ofgekillt|холодать, остывать|0killt,6s,6t,2zekillen
+ofschalten|h|ofgeschalt|отключиться, отвлечься|8,8s,2zeschalten
+ofschléissen|h|ofgeschloss|заключать (договор); запирать|a,at,2zeschléissen
+opbauen|h|opgebaut|строить, создавать|5s,5t,2zebauen
+ophalen|h|opgehalen|прекращать, переставать|4alt,3oul,3oulen,3ouls,3oult,3äls,3ält,3éil,3éilen,3éils,3éilt,2zehalen
+ophiewen|h|opgehuewen|поднимать; хранить|5fs,5ft,2zehiewen
+opkommen|s|opkomm|подниматься, вставать|6t,4um,4umen,4ums,4umt,3éim,3éimen,3éims,3éimt,3ënns,3ënnt,2zekommen
+opmaachen|h|opgemaach|открывать|7t,3ouch,3ouchen,3ouchs,3oucht,3échs,3écht,3éich,3éichen,3éichs,3éicht,2zemaachen
+oppassen|h|opgepasst|быть внимательным; присматривать|6,6t,2zepassen
+opstoen|s|opgestanen|вставать|4ees,4eet,4i,4inn,4itt,5ung,5ungen,5ungs,5ungt,4éing,4éingen,4éings,4éingt,2zestoen
+organiséieren|h|organiséiert|организовывать|b,bs
+packen|h|gepackt|справиться; паковать|4,4s,4t
+passen|h|gepasst|подходить|4,4t
+picken|h|gepickt|щипать, колоть; клеить|4,4s,4t
+plangen|h|geplangt|планировать|5,5s,5t
+plënneren|h|geplënnert|переезжать|7,7s,7t
+prellen|h|geprellt|ушибить
+preparéieren|h|preparéiert|готовить|a,as
+probéieren|h|probéiert|пробовать|8,8s
+profitéieren|h|profitéiert|пользоваться, получать выгоду|a,as
+rabbelen|h|gerabbelt|звенеть (о будильнике)|6,6s,6t
+raumen|h|geraumt|убирать, складывать|4,4s,4t
+rechnen|h|gerechent|считать; rechne mat = рассчитывать на|4en,4ens,4ent
+recherchéieren|h|recherchéiert|искать информацию|c,cs
+réckelen|h|geréckelt|сдвигать|6,6s,6t
+recommandéieren|h|recommandéiert|рекомендовать|d,ds
+reduzéieren|h|reduzéiert|уменьшать|9,9s
+reenen|h|gereent|идти (о дожде)|4t
+respektéieren|h|respektéiert|уважать, принимать|b,bs
+retten|h|gerett|спасать|4,4s
+ruffen|h|geruff|звать, кричать|1iffs,1ifft,4,4t
+schaffen|h|geschafft|работать|6,6s,6t
+schätzen|h|geschat|ценить; оценивать|0geschätzt,6,6t
+schécken|h|geschéckt|посылать|6,6s,6t
+schenken|h|geschenkt|дарить|6,6s,6t
+schifgoen|s|schifgaangen|пойти не так|6ees,6eet,6i,6inn,6itt,7ung,7ungen,7ungs,7ungt,6éing,6éingen,6éings,6éingt,5zegoen
+schlofen|h|geschlof|спать|6,5oft,4éifs,4éift
+schnäizen|h|geschnäizt|сморкаться|7,7t
+schneiden|h|geschnidden|резать|6t,6ts
+schounen|h|geschount|беречь (sech = беречь себя)|6,6s,6t
+schreiwen|h|geschriwwen|писать|6f,6fs,6ft
+schützen|h|geschützt|защищать|6,6t
+schwammen|s|geschwommen|плавать|7,7t,4ëmms,4ëmmt
+schwätzen|h|geschwat|говорить|7,7t
+schwéierfalen|s|schwéiergefall|даваться с трудом|9ält,8zefalen
+scrollen|h|gescrollt|листать (в телефоне)|6,6s,6t
+setzen|h|gesat|ставить, сажать (sech = садиться)|4,4t
+sëtzen|h|gesiess|сидеть|1ouz,1ouzen,1ouzt,1éiz,1éizen,1éizt,4,4t
+sichen|h|gesicht|искать; sichen goen = сходить за|4,4s,4t
+sinn|s|gewiescht|быть|0ass,0bass,2,2dd,0waars,0waart,0war,0waren,0wier,0wieren,0wiers,0wiert
+soen|h|gesot|говорить, сказать|1ees,1eet,2,2s,2t,2ten
+sollen|h|sollen|быть должным (совет)|4,4s,4t,4ten
+spären|h|gespaart|перекрывать, блокировать|3ers,3ert,4
+spadséieren|s|spadséiert|гулять|9,9s
+spieren|h|gespiert|чувствовать, ощущать|5,5s,5t
+spillen|h|gespillt|играть|5,5s,5t
+sprangen|s|gesprongen|прыгать|6,6t,3éngs,3éngt
+spueren|h|gespuert|экономить, копить|5,5s,5t
+starten|h|gestart|начинать|5,5s
+stéieren|h|gestéiert|мешать|6,6s,6t
+stellen|h|gestallt|ставить; eng Fro stellen = задать вопрос|5,5s,5t
+stëmmen|h|gestëmmt|быть верным (dat stëmmt = верно)|5,5s,5t
+stierwen|s|gestuerwen|умирать|5f,5fs,5ft
+stoebleiwen|s|stoebliwwen|останавливаться
+stoen|h|gestanen|стоять|2ees,2eet,2i,2inn,2itt,3ung,3ungen,3ungs,3ungt,2éi,2éing,2éingen,2éings,2éingt
+strecken|h|gestreckt|гладить (бельё); вытягивать (sech = потянуться)|6,6s,6t
+strécken|h|gestréckt|завязывать; вязать|6,6s,6t
+stressen|h|gestresst|нервировать (sech = нервничать)|6,6t
+studéieren|h|studéiert|учиться в вузе|8,8s
+tanken|h|getankt|заправляться; Energie tanken = набираться сил|4,4s,4t
+telefonéieren|h|telefonéiert|говорить по телефону|b,bs
+testen|h|getest|пробовать, проверять|4,4s
+trainéieren|h|trainéiert|тренироваться|9,9s
+treffen|h|getraff|встречать (sech = встречаться)|5,5t,2ëffs,2ëfft
+trëppelen|s|getrëppelt|гулять, ходить пешком|7,7s,7t
+ubidden|h|ugebueden|предлагать|3tt,3tts,1nzebidden
+ufänken|h|ugefaangen|начинать|5s,5t,1nzefänken
+uhéieren|h|ugehéiert|прослушать (sech gutt uhéieren = хорошо звучать)
+ukommen|s|ukomm|прибывать, приезжать|5t,3um,3umen,3ums,3umt,2éim,2éimen,2éims,2éimt,2ënns,2ënnt,1nzekommen
+ukucken|h|ugekuckt|посмотреть, осмотреть|5s,5t,1nzekucken
+undoen|h|ugedoen|надевать (sech = одеваться)|3ees,3eet,3i,3inn,3itt,4t,4ung,4ungen,4ungs,4ungt,3éing,3éingen,3éings,3éingt,3éit,3éiten,3éits,2zedoen
+unhuelen|h|ugeholl|принимать (предложение)|6t,3éil,3éilen,3éils,3éilt,3ëls,3ëlt,2zehuelen
+unhunn|h|ugehat|быть одетым в|3as,3at,3aten,4,4es,4et,4tt,3äss,3ätt,3ätten,2zehu,2zehunn
+unléieren|h|ugeléiert|обучать, вводить в курс|2zeléieren
+upaken|h|ugepaakt|браться за дело (mat upaken = помочь)|1nzepaken,3aks,3akt,2écks,2éckt
+uruffen|h|ugeruff|звонить (по телефону)|1nzeruffen,2iffs,2ifft,5t
+uschmieren|h|ugeschmiert|обмануть, надуть|1nzeschmieren,8s,8t
+uschwätzen|h|ugeschwat|поднять тему, заговорить о|1nzeschwätzen,8,8t
+verbannen|h|verbonnen|соединять, связывать|7,7t,4ënns,4ënnt
+verbesseren|h|verbessert|улучшать; исправлять|9,9s
+verdroen|h|verdroen|переносить (еду, жару)|6,6t,5éis,5éit
+verléieren|h|verluer|терять|8,8s,8t
+verloossen|h|verlooss|покидать|8t,4éiss,4éissen,4éisst
+vermëssen|h|vermësst|скучать по|7
+verschécken|h|verschéckt|отправлять, рассылать|9,9s
+verschreiwen|h|verschriwwen|выписать (лекарство)|9f,9fs,9ft
+verspriechen|h|versprach|обещать|a,at,6échs,6écht
+verstauchen|h|verstaucht|вывихнуть, растянуть|9,9s
+verstoen|h|verstanen|понимать|5an,5ees,5eet,5i,5inn,5itt,6ung,6ungen,6ungs,6ungt,5éi,5éing,5éingen,5éings,5éingt
+versuergen|h|versuergt|заботиться (sech = позаботиться о себе)|8,8s
+vertréischten|h|vertréischt|утешать; кормить обещаниями|bs
+vergiessen|h|vergiess|забывать|8t,4éiss,4éissen,4éisst,4ëss,4ësst
+virhuelen|h|virgeholl|sech virhuelen = решить, намереваться|7t,4éil,4éilen,4éils,4éilt,4ëls,4ëlt,3zehuelen
+virkommen|s|virkomm|случаться|7t,5um,5umen,5ums,5umt,4éim,4éimen,4éims,4éimt,4ënns,4ënnt,3zekommen
+virstellen|h|virgestallt|представлять (sech = представиться)|8s,8t,3zestellen
+waarden|h|gewaart|ждать|4t,4ts
+warnen|h|gewarnt|предупреждать|4,4s,4t
+wäerten|h||буду, будет (предположение, обещание)|5,5s,5st
+wäschen|h|gewäsch|мыть, стирать|0gewäscht,5,5s,5t
+wéckelen|h|gewéckelt|заворачивать|6,6s,6t
+wéidoen|h|wéigedoen|причинять боль, болеть|4ees,4eet,4i,4inn,4itt,5t,5ung,5ungen,5ungs,5ungt,4éing,4éingen,4éings,4éingt,4éit,4éiten,4éits,3zedoen
+weiderleeden|h|weidergeleet|передать дальше|9t,9ts,6zeleeden
+weiderentwéckelen|h|weiderentwéckelt|развивать дальше|fs,6zëentwéckelen
+weisen|h|gewisen|показывать|4,4t
+wëllen|h|gewollt|хотеть|1ollt,1ollten,1ollts,1éilt,1éilten,1éilts,4,4s,4t
+wënschen|h|gewënscht|желать|6,6s,6t
+wëssen|h|gewosst|знать|1eess,1ousst,1oussten,1éisst,1éissten,4t
+wonneren|h|gewonnert|удивлять (sech = удивляться)|6,6s,6t
+wunnen|h|gewunnt|жить, проживать|4,4s,4t
+wuelfillen|h|wuelgefillt|sech wuelfillen = чувствовать себя хорошо|8s,8t,4zefillen
+zouhuelen|h|zougeholl|поправляться; увеличиваться|7t,4éil,4éilen,4éils,4éilt,4ëls,4ëlt,3zehuelen
+ënnerschreiwen|h|ënnerschriwwen|подписывать|bf,bfs,bft
+ënnersichen|h|ënnersicht|обследовать|9,9s
+ëmfalen|s|ëmgefall|падать, опрокидываться|4alt,3oul,3oulen,3ouls,3oult,3äls,3ält,3éil,3éilen,3éils,3éilt,2zefalen
+ëmhaen|h|ëmgehaen|рубить (дерево)|4t,3ees,3eet,2zehaen
+iwwregbleiwen|s|iwwregbliwwen|оставаться
+aschéissen|h|ageschoss|разбить (мячом)|1nzeschéissen,8,8t
+ausfalen|s|ausgefall|отменяться; выпадать|5alt,4oul,4oulen,4ouls,4oult,4äls,4ält,4éil,4éilen,4éils,4éilt,3zefalen
+aussoen|h|ausgesot|давать показания|4ees,4eet,5s,5t,5ten,3zesoen
+ausrechnen|h|ausgerechent|вычислять|7ens,7ent,3zerechnen
+bauen|h|gebaut|строить|3,3s,3t
+bestoen|h|bestanen|сдать (экзамен); состоять (aus = из); существовать|4ees,4eet,4i,4inn,4itt,5ung,5ungen,5ungs,5ungt,4éi,4éing,4éingen,4éings,4éingt
+besseren|h|gebessert|улучшать (sech = исправляться)|6,6s,6t
+billen|h|gebillt|лаять|4,4s,4t
+brennen|h|gebrannt|гореть|5,5s,5t
+confirméieren|h|confirméiert|подтверждать|b,bs
+decidéieren|h|decidéiert|решать|9,9s
+drageheien|h|drageheit|бросить внутрь
+dreemen|h|gedreemt|видеть сны, мечтать|5,5s,5t
+entloossen|h|entlooss|увольнять|8t,4éiss,4éissen,4éisst
+erlaben|h|erlaabt|разрешать|4abs,5
+fräikréien|h|fräikritt|получить выходной|6iits,6iss,6it,6iten,6us,6ut,6uten,6uuts,4zekréien
+installéieren|h|installéiert|устанавливать|b,bs
+interesséieren|h|interesséiert|интересовать|c,cs
+iwwergräifen|h|iwwergegraff|перекинуться (об огне)|a,as,at,5zegräifen
+klammen|s|geklommen|лезть; расти (о ценах)|5,5t,2ëmms,2ëmmt
+ofliesen|h|ofgelies|снимать показания (счётчика)|6,6t,2zeliesen
+ofmaachen|h|ofgemaach|договариваться; снимать|7t,3ouch,3ouchen,3ouchs,3oucht,3échs,3écht,3éich,3éichen,3éichs,3éicht,2zemaachen
+ofschreiwen|h|ofgeschriwwen|списывать|8fs,8ft,2zeschreiwen
+opbriechen|h|opgebrach|взламывать|8t,4échs,4écht,2zebriechen
+operéieren|h|operéiert|оперировать|8,8s
+pechen|h|gepecht|клеить|4,4s,4t
+reservéieren|h|reservéiert|бронировать|a,as
+rullen|s|gerullt|катиться|4,4s,4t
+sangen|h|gesongen|петь|4,4t,1éngs,1éngt
+schleefen|h|geschleeft|тащить, таскать с собой|7,7s,7t
+schwänzen|h|geschwänzt|прогуливать (школу)|7,7t
+sträichen|h|gestrach|отменять, вычёркивать; красить|7,7s,7t
+umellen|h|ugemellt|записывать, регистрировать|5s,5t,1nzemellen
+unzéien|h|ugezunn|закручивать; привлекать|3ezéien,3itt,3itts
+verdeelen|h|verdeelt|раздавать|7,7s
+verdéngen|h|verdéngt|зарабатывать|7,7s
+vereedegen|h|vereedegt|приводить к присяге|8,8s
+verkafen|h|verkaf|продавать|5aft,4eefs,4eeft
+verlängeren|h|verlängert|продлевать|9,9s
+verlounen|h|verlount|сдавать (жильё)|7,7s
+virbereeden|h|virbereet|готовить (sech = готовиться)|8ts,3zebereeden
+zéien|h|gezunn|тянуть; переезжать|1itt,1itts,3
+ëmtauschen|h|ëmgetosch|обменивать|8s,8t,2zetauschen
+ënnerhuelen|h|ënnerholl|предпринимать, устраивать|9,9t,6éil,6éilen,6éils,6éilt,6ëls,6ëlt
+lueden|h|gelueden|грузить; lueden … an = приглашать|3t,3ts
+fänken|h|gefaangen|ловить; fänken … un = начинать|4,4s,4t
+killen|h|gekillt|остывать; et killt of = холодает|4,4s,4t
+schëdden|h|geschott|лить, наливать|4tt,4tts
+umaachen|h|ugemaach|включать|6t,2ouch,2ouchen,2ouchs,2oucht,2échs,2écht,2éich,2éichen,2éichs,2éicht,1nzemaachen
+matkommen|s|matkomm|идти или ехать вместе|7t,5um,5umen,5ums,5umt,4éim,4éimen,4éims,4éimt,4ënns,4ënnt,3zekommen
+aktiv|a||активный|4ivst,4ivstem,4ivsten,4ivster,4ivt
+aktivéiert|a||активированный
+al|a||старый|1alt
+allergesch|a||с аллергией (на)
+aner|a||другой
+anstänneg|a||приличный, достойный
+automatesch|a||автоматический
+bedeckt|a||пасмурный
+bedrot|a||находящийся под угрозой
+beléift|a||популярный, любимый
+benevol|a||добровольный, на общественных началах
+bereet|a||готовый
+berufflech|a||профессиональный, по работе
+besser|a||лучше, лучший
+bestëmmt|a||определённый; наверняка
+bestuet|a||женатый, замужняя
+bewosst|a||осознанный
+bleech|a||бледный
+blo|a||синий, голубой|3ost,3ostem,3osten,3oster
+blöd|a||глупый, досадный|3ödst,3ödstem,3ödsten,3ödster
+brong|a||коричневый
+chronesch|a||хронический
+cool|a||классный
+dankbar|a||благодарный
+definitiv|a||точно, определённо|8ivst,8ivstem,8ivsten,8ivster,8ivt
+déck|a||толстый
+déidlech|a||смертельный
+déif|a||глубокий|3wem,3wen,3wer
+desagreabel|a||неприятный
+direkt|a||прямой; сразу
+eege|a||свой, собственный|4n,4nen
+eegen|a||свой, собственный
+eenzeg|a||единственный
+eenzel|a||по отдельности
+eescht|a||серьёзный
+eidel|a||пустой
+éierlech|a||честный
+éischt|a||первый
+alleréischt|a||самый первый
+effektiv|a||действительно; эффективный|7ivst,7ivstem,7ivsten,7ivster,7ivt
+ëffentlech|a||общественный
+einfach|a||простой; просто
+ëmständlech|a||хлопотный, неудобный
+entspaanend|a||расслабляющий
+enttäuscht|a||разочарованный
+erliichtert|a||с облегчением, облегчённый
+exzellent|a||отличный
+extern|a||внешний
+extrem|a||крайний, чрезмерный|5em,5eme,5emst,5emstem,5emsten,5emster,5emt
+faarweg|a||цветной, пёстрый
+fäerdeg|a||готовый, законченный
+fair|a||справедливый
+fein|a||милый; тонкий
+fest|a||крепкий, сильно
+fetteg|a||жирный
+fit|a||в хорошей форме, бодрый|3tem,3ten,3ter
+fléissend|a||свободно (о языке)
+flexibel|a||гибкий
+flott|a||классный, приятный
+franséisch|a||французский
+fräi|a||свободный
+frëndlech|a||приветливый
+frësch|a||свежий
+fréi|a||рано, ранний
+frou|a||рад, довольный
+fuerchtbar|a||ужасный
+futti|a||сломанный|5s,5ssem,5ssen,5sser
+ganz|a||весь, целый; очень
+gebuer|a||рождённый (ass gebuer = родился)
+geckeg|a||странный, забавный
+gemittlech|a||уютно, спокойно
+generell|a||в целом
+genervt|a||раздражённый
+gesond|a||здоровый, полезный
+gespaant|a||в нетерпении (ech si gespaant = интересно)
+getëppelt|a||в горошек
+giel|a||жёлтый
+glécklech|a||счастливый
+gratis|a||бесплатный|6sem,6sen,6ser
+gro|a||серый|3ost,3ostem,3osten,3oster
+grouss|a||большой|2éisst,2éisstem,2éissten,2éisster
+gudd|a||хороший
+gutt|a||хороший; хорошо|2dd,2ddem,2dden,2dder,2ddes
+häerzlech|a||сердечный
+hallef|a||половина, пол-|4wem,4wen,4wer
+hausgemaacht|a||домашний, собственного приготовления
+hell|a||светлый
+héich|a||высокий|2chst,2chstem,2chsten,2chster,3jem,3jen,3jer
+houfereg|a||гордый
+immens|a||очень, огромный
+inakzeptabel|a||недопустимый
+indigen|a||коренной|6ent
+intensiv|a||интенсивный|7ivst,7ivstem,7ivsten,7ivster,7ivt
+interessant|a||интересный
+iwwerrascht|a||удивлённый
+jalous|a||завидующий, ревнивый|6tem,6ten,6ter
+jonk|a||молодой
+kal|a||холодный|2alt,1eelst,1eelstem,1eelsten,1eelster
+kaal|a||холодный
+kënschtlech|a||искусственный
+kitscheg|a||безвкусный
+kleng|a||маленький
+kloer|a||ясный; конечно|3rem,3ren,3rer
+komesch|a||странный, непривычный
+komplizéiert|a||сложный
+krank|a||больной|2änkst,2änkstem,2änksten,2änkster
+kubanesch|a||кубинский
+kuerz|a||короткий; ненадолго|1ierzt,1ierztem,1ierzten,1ierzter
+laang|a||длинный; долго|1ängst,1ängstem,1ängsten,1ängster
+laangfristeg|a||долгосрочный
+lauter|a||сплошной (vu lauter Péng = от боли)
+lecker|a||вкусный
+léif|a||милый, добрый|3wem,3wen,3wer
+lescht|a||последний, прошлый
+lëtzebuergesch|a||люксембургский
+liicht|a||лёгкий
+logesch|a||логичный
+lokal|a||местный|4alst,4alstem,4alsten,4alster,4alt
+mega|a||очень, супер
+méiglech|a||возможный
+méisproocheg|a||многоязычный
+midd|a||уставший
+motivéiert|a||мотивированный
+nächst|a||следующий, ближайший
+natierlech|a||естественный; конечно
+negativ|a||отрицательный, плохой|6ivst,6ivstem,6ivsten,6ivster,6ivt
+nei|a||новый
+nervös|a||нервный, взволнованный|5öst,5östem,5östen,5öster
+niddereg|a||низкий
+normal|a||нормальный, обычный|5alst,5alstem,5alsten,5alster,5alt
+offiziell|a||официальный
+onbedéngt|a||обязательно
+online|a||онлайн, в интернете
+orange|a||оранжевый|6m,6n,6r,5ë
+perfekt|a||идеально
+perséinlech|a||личный
+positiv|a||положительный, хороший|6ivst,6ivstem,6ivsten,6ivster,6ivt
+potenziell|a||возможный, потенциальный
+praktesch|a||удобный, практичный
+prett|a||готовый
+propper|a||чистый
+puerto-ricanesch|a||пуэрто-риканский
+realistesch|a||реалистичный
+reegelméisseg|a||регулярный
+regional|a||местный, региональный|7alst,7alstem,7alsten,7alster,7alt
+relativ|a||относительно, довольно|6ivst,6ivstem,6ivsten,6ivster,6ivt
+relax|a||спокойный, расслабленный
+richteg|a||правильный; настоящий
+riets|a||правый|4en
+rosa|a||розовый|4ast,4astem,4asten,4aster
+rosen|a||сердитый
+roueg|a||спокойный, тихий; смело
+rout|a||красный|3dem,3den,3der
+saisonal|a||сезонный|7alst,7alstem,7alsten,7alster,7alt
+schéin|a||красивый, приятный
+schif|a||криво, не так|4ifst,4ifstem,4ifsten,4ifster,4ift
+schlecht|a||плохой
+schlëmm|a||страшный, серьёзный
+schnell|a||быстрый
+schrecklech|a||ужасный
+schwaarz|a||чёрный
+schwaarz-wäiss|a||чёрно-белый
+schwéier|a||тяжёлый, трудный
+schwiereg|a||сложный
+sécher|a||уверенный; наверняка
+séier|a||быстрый, быстро
+selbstverständlech|a||само собой разумеется
+selwecht|a||тот же самый
+separat|a||отдельный|6atst,6atstem,6atsten,6atster
+seriö|a||серьёзный; серьёзно?|5öst,5östem,5östen,5öster
+sozial|a||социальный|5alst,5alstem,5alsten,5alster,5alt
+spannend|a||увлекательный
+spéit|a||поздно, поздний|4dem,4den,4der
+spéider|a||позже
+speziell|a||специальный
+spontan|a||спонтанный|6anst,6anstem,6ansten,6anster,6ant
+spuenesch|a||испанский
+Stater|a||городской (города Люксембург)
+stëbseg|a||пыльный
+stolz|a||гордый
+stresseg|a||напряжённый, нервный
+super|a||супер
+technesch|a||технический
+tierkesch|a||турецкий
+total|a||совершенно, полностью|4alst,4alstem,4alsten,4alster,4alt
+typesch|a||типичный
+uerg|a||сильный, тяжёлый
+vereent|a||объединённый
+verschidden|a||разный
+versalzt|a||пересоленный
+voll|a||полный
+waakreg|a||не спящий (waakreg ginn = проснуться)|4ereg
+wakereg|a||не спящий (wakereg ginn = проснуться)
+waarm|a||тёплый|1äermst,1äermstem,1äermsten,1äermster
+wäit|a||далёкий, далеко
+wäiss|a||белый|5tem,5ten,5ter
+weltwäit|a||всемирный
+wichteg|a||важный
+wierklech|a||действительно, правда
+wëssenschaftlech|a||научный
+witzeg|a||смешной
+wonnerbar|a||чудесный
+zou|a||закрытый
+zimlech|a||довольно|3mlech
+zweet|a||второй
+siechzéngjäreg|a||шестнадцатилетний
+agreabel|a||приятный
+bankrott|a||банкрот
+bekannt|a||известный
+bëlleg|a||дешёвый
+bescht|a||лучший
+boer|a||наличными|2rem,2ren,2rer
+crèm|a||кремовый
+däischter|a||тёмный
+deier|a||дорогой
+dréchen|a||сухой
+drëtt|a||третий
+dräizéngt|a||тринадцатый
+elle|a||уродливый; сильно (elle wéi = очень больно)
+erlaabt|a||разрешён
+fälleg|a||к оплате (о сроке)
+falsch|a||неправильный; искусственный (о зубах)
+gréng|a||зелёный
+haart|a||громкий; твёрдый|4dem,4den,4der,1äertst,1äertstem,1äertsten,1äertster
+iewescht|a||верхний; старший
+klassesch|a||классический
+léiwer|a||лучше, охотнее (léiwer hunn = предпочитать)
+meescht|a||большинство; больше всего
+mëndlech|a||устный
+monter|a||бодрый
+musikalesch|a||музыкальный
+pensionéiert|a||на пенсии
+populär|a||популярный|6erst,6erstem,6ersten,6erster,6ert
+staark|a||сильный|2äerkst,2äerkstem,2äerksten,2äerkster
+uerdentlech|a||приличный, хороший
+ënnerierdesch|a||подземный
+nonzeg|q||девяносто|0aachthonnertnonzeg,0dräihonnertnonzeg,0fënnefhonnertnonzeg,0honnertnonzeg,1énghonnertnonzeg,0sechshonnertnonzeg,0siwenhonnertnonzeg,0véierhonnertnonzeg,0zweehonnertnonzeg
+honnert|q||сто
+ab|x||с, начиная с
+äddi|i||пока, до свидания
+all|x||все; каждый (all Dag = каждый день)
+allerdéngs|d||ещё как; однако
+alleguer|d||все вместе
+alles|x||всё
+allô|i||алло
+als|x||как, в качестве; чем
+also|d||итак, значит
+alt|d||частица: всё-таки, что ж
+am|x||в (an + dem); am + превосходная степень
+an|x||и; в, на
+andeems|x||тем, что; благодаря тому что
+anerersäits|d||с другой стороны
+anescht|d||иначе, по-другому
+anscheinend|d||видимо, похоже
+asw|x||и т. д.
+au|i||ай
+aus|x||из
+ausserdeem|d||кроме того
+awer|d||но, однако; всё-таки
+bal|d||почти; скоро
+bei|x||у, при, к
+beim|x||у, при (bei + dem)
+bekanntlech|d||как известно
+besonnesch|d||особенно
+bevir|x||прежде чем
+bis|x||до
+bon|i||ладно
+bonjour|i||здравствуйте
+ciao|i||пока
+da|d||тогда, ну; потом
+dach|d||всё же; да (возражение на «нет»)
+dann|d||тогда, потом|2
+dass|x||что (союз)
+datt|x||что (союз)
+de|x||артикль м. р.; ты (безударное du)
+deemnächst|d||в ближайшее время
+deemools|d||тогда, в то время
+den|x||артикль м. р.; тот
+dech|x||тебя, себя
+där|x||той; тебе (är = ваш)
+dem|x||артикль: дат. падеж
+deem|x||тому, том
+deen|x||тот, который
+deenen|x||тем, которым
+deng|x||твоя, твои
+däin|x||твой
+déi|x||та, те; артикль (ударный); которая, которые
+dëst|x||это, этот (ср. р.)
+dës|x||эта, эти
+dësen|x||этот
+dësem|x||этому
+dëser|x||этой
+der|x||артикль ж. р., дат. падеж; тебе (безударное dir)
+dir|x||тебе; вы
+do|d||там; тогда
+dobaussen|d||на улице, снаружи
+dobäi|d||при этом, с собой
+doheem|d||дома
+dofir|d||поэтому; для этого
+dorop|d||на это
+doru|d||об этом, к этому
+dorëms|d||об этом (sech dorëms këmmeren = заняться этим)
+doraus|d||из этого
+doriwwer|d||об этом
+dragräifen|h|dragegraff|залезть рукой внутрь
+driwwer|d||об этом; сверху
+drop|d||на это, сверху
+drun|d||в это, об этом
+du|x||ты; тогда (в рассказе о прошлом)
+duerch|x||через, по
+duerfir|d||поэтому
+duerno|d||потом, после этого
+dunn|d||тогда, потом (о прошлом)|2
+eben|d||как раз; именно
+ech|x||я
+een|x||один; кто-то; человек вообще
+eent|x||одно, один
+eemol|d||один раз; однажды
+egal|a||всё равно
+eigentlech|d||вообще-то, на самом деле
+éier|x||прежде чем
+éischter|d||скорее
+eis|x||нас, нам; наш, наша|3t
+eisen|x||наш, нашему
+eiser|x||нашей, наших
+elo|d||сейчас, теперь
+emol|d||как-нибудь, -ка (частица); однажды
+endlech|d||наконец
+eng|x||артикль ж. и ср. р.: одна
+engem|x||артикль, дат. падеж м. и ср. р.
+enger|x||артикль, дат. падеж ж. р.
+engems|d||an engems = заодно
+eneen|x||друг друга
+entweeder|x||либо (entweeder … oder = либо … либо)
+eran|d||внутрь
+eraus|d||наружу
+eréischt|d||только (лишь), всего; недавно
+erëm|d||снова, опять
+eriwwer|d||закончился, прошёл
+esou|d||так, такой
+esoubal|x||как только
+esouguer|d||даже
+et|x||оно, это; безличное «это»
+eventuell|d||возможно
+ewech|d||прочь (wäit ewech = далеко)
+extra|d||специально
+falls|x||если, в случае если
+fir|x||для, за; чтобы (fir … ze)
+firwat|x||почему, зачем
+fréier|d||раньше
+gär|d||охотно (gär hunn = любить)|3en
+géigesäiteg|d||друг друга, взаимно
+géint|x||против; около (о времени)
+geneem|x||согласно
+genee|d||точно, именно
+genau|d||точно, именно
+genuch|d||достаточно
+gëschter|d||вчера
+gläichfalls|d||взаимно, и вам
+glécklecherweis|d||к счастью
+grad|d||как раз, сейчас
+guer|d||совсем (guer net = совсем не)
+hallo|i||алло, привет
+hallwer|x||половина (hallwer aacht = половина восьмого)
+haut|d||сегодня
+hatt|x||она (о девушке, женщине по имени)
+hei|d||здесь
+heiansdo|d||иногда
+heiheem|d||здесь, дома
+heihin|d||сюда
+heem|d||домой
+herno|d||потом, позже
+hien|x||он
+him|x||ему
+hinnen|x||им
+hir|x||ей; её, их|2ert
+hiren|x||её, их (м. р.)
+iergendwéi|d||как-то, почему-то
+iergendwou|d||где-нибудь
+iech|x||вас, вам
+ëm|x||вокруг, около; в (о времени)
+ëmmer|d||всегда
+ënner|x||под; среди
+ënnert|x||под
+ënnerwee|d||в пути
+iwwer|x||о, про; над, через
+iwwert|x||о, про; над
+iwwerall|d||везде
+iwwerhaapt|d||вообще
+iwwermuer|d||послезавтра
+jee|d||когда-либо
+jiddereen|x||каждый|6,7,7ngem
+jidderee|x||каждый
+jiddwereen|x||каждый
+jo|i||да; ведь
+just|d||только, как раз
+kaum|d||едва, почти не
+keen|x||никакой, ни один
+keng|x||никакая, никакие|4en
+laut|x||согласно
+leider|d||к сожалению
+lo|d||сейчас
+ma|i||ну, но
+majo|i||ну да, конечно
+mat|x||с
+mech|x||меня, себя
+mee|x||но
+méi|d||больше, более; net méi = больше не
+meeschtens|d||чаще всего
+manner|d||меньше
+mäin|x||мой
+meng|x||моя, мои
+merci|i||спасибо
+mëttes|d||в обед, днём
+méindes|d||по понедельникам
+mir|x||мы; мне
+mer|x||мы; мне (безударное mir)
+moies|d||утром, по утрам
+mol|d||частица: -ка, пока что
+muer|d||завтра
+nach|d||ещё
+näischt|x||ничего
+nämlech|d||дело в том, что; а именно
+nee|i||нет
+nees|d||снова
+nëmmen|d||только
+net|d||не
+nieft|x||рядом с
+ni|d||никогда
+no|x||после; к, за (о направлении)
+nom|x||после (no + dem)
+nohannen|d||назад
+nomëttes|d||после обеда, днём
+normalerweis|d||обычно
+nuets|d||ночью
+ob|x||ли
+oder|x||или
+oft|d||часто
+ok|i||хорошо, ладно
+ongeféier|d||примерно
+ouni|x||без
+owes|d||вечером, по вечерам
+pardon|i||извините
+per|x||по, через
+plazeweis|d||местами
+pro|x||в, на (каждый)
+puer|x||e puer = несколько
+raus|d||наружу
+réischt|d||только, недавно
+rëm|d||снова
+respektiv|x||или же; соответственно
+ronderëm|d||вокруг
+säin|x||его, свой
+säit|x||с (какого-то времени), уже
+salut|i||привет
+samschdes|d||по субботам
+schlussendlech|d||в конечном счёте
+schon|d||уже
+schonn|d||уже|4
+schoun|d||уже
+schued|d||жаль
+sech|x||себя, -ся
+selwer|d||сам
+seng|x||его, её (hatt); свои
+si|x||она; они
+se|x||она; они, их (безударное si)
+sou|d||так, такой
+souguer|d||даже
+soubal|x||как только
+souwisou|d||всё равно, и так
+soss|d||иначе; ещё какой-то
+spéitstens|d||самое позднее
+stonnelaang|d||часами
+tëschent|x||между
+tëscht|x||между
+tipptopp|i||отлично
+trotzdeem|d||всё равно, несмотря на это
+u|x||на, у, в (un без -n)
+um|x||на (un + dem); в (о времени)
+un|x||на, у, к; включён
+unhand|x||на основе (unhand vun)
+vill|d||много; гораздо|4en,4er
+villmools|d||villmools Merci = большое спасибо
+virdrun|d||до этого, раньше
+virdru|d||до этого, раньше
+virum|x||перед (virun + dem)
+virun|x||перед; назад (virun 27 Joer = 27 лет назад)
+vläicht|d||может быть
+voilà|i||вот
+vum|x||от, из, с (vun + dem)
+vun|x||от, из, о
+vuneneen|d||друг о друге, друг от друга
+wa|x||когда, если (wann без -n)
+wann|x||когда, если|2
+wannechgelift|i||пожалуйста
+warscheinlech|d||вероятно
+wärend|x||во время, в течение
+wat|x||что; который
+weekends|d||по выходным
+wéi|x||как; чем; когда (о прошлом)
+weider|d||дальше
+wéini|x||когда?
+wéineg|d||мало
+wéinst|x||из-за
+well|x||потому что
+wëllkomm|a||добро пожаловать
+wien|x||кто
+wou|x||где, куда
+wow|i||вау
+zanter|x||с (какого-то времени), уже
+zënter|x||с (какого-то времени), уже
+ze|x||слишком; частица перед инфинитивом
+zesummen|d||вместе
+zréck|d||обратно, назад
+zu|x||в (о городах); к
+zum|x||к (zu + dem)
+zwar|d||хотя, правда (an zwar = а именно)
+zweemol|d||два раза
+dräimol|d||три раза
+eelef|q||одиннадцать|0aachthonnerteelef,0dräihonnerteelef,0fënnefhonnerteelef,0honnerteelef,0nénghonnerteelef,0sechshonnerteelef,0siwenhonnerteelef,0véierhonnerteelef,0zweehonnerteelef
+zwielef|q||двенадцать|0aachthonnertzwielef,0dräihonnertzwielef,0fënnefhonnertzwielef,0honnertzwielef,0nénghonnertzwielef,0sechshonnertzwielef,0siwenhonnertzwielef,0véierhonnertzwielef,2eehonnertzwielef
+fofzéng|q||пятнадцать|0aachthonnertfofzéng,0dräihonnertfofzéng,1ënnefhonnertfofzéng,0honnertfofzéng,0nénghonnertfofzéng,0sechshonnertfofzéng,0siwenhonnertfofzéng,0véierhonnertfofzéng,0zweehonnertfofzéng
+uechtzéng|q||восемнадцать|0aachthonnertuechtzéng,0dräihonnertuechtzéng,0fënnefhonnertuechtzéng,0honnertuechtzéng,0nénghonnertuechtzéng,0sechshonnertuechtzéng,0siwenhonnertuechtzéng,0véierhonnertuechtzéng,0zweehonnertuechtzéng
+zwanzeg|q||двадцать|0aachthonnertzwanzeg,0dräihonnertzwanzeg,0fënnefhonnertzwanzeg,0honnertzwanzeg,0nénghonnertzwanzeg,0sechshonnertzwanzeg,0siwenhonnertzwanzeg,0véierhonnertzwanzeg,2eehonnertzwanzeg
+nonzeger|q||девяностые
+null|q||ноль
+zwee|q||два|0aachthonnertzwee,0aachthonnertzweeafofzeg,0aachthonnertzweeafofzegmol,0aachthonnertzweeanachzeg,0aachthonnertzweeanachzegmol,0aachthonnertzweeandrësseg,0aachthonnertzweeandrëssegmol,0aachthonnertzweeannonzeg,0aachthonnertzweeannonzegmol,0aachthonnertzweeanzwanzeg,0aachthonnertzweeanzwanzegmol,0aachthonnertzweeasiechzeg,0aachthonnertzweeasiechzegmol,0aachthonnertzweeasiwwenzeg,0aachthonnertzweeasiwwenzegmol,0aachthonnertzweeavéierzeg,0aachthonnertzweeavéierzegmol,0aachthonnertzweefach,0aachthonnertzweemol,0aachthonnertzweet,0aachthonnertzweeten,0aachthonnertzweetens,0dräihonnertzwee,0dräihonnertzweeafofzeg,0dräihonnertzweeafofzegmol,0dräihonnertzweeanachzeg,0dräihonnertzweeanachzegmol,0dräihonnertzweeandrësseg,0dräihonnertzweeandrëssegmol,0dräihonnertzweeannonzeg,0dräihonnertzweeannonzegmol,0dräihonnertzweeanzwanzeg,0dräihonnertzweeanzwanzegmol,0dräihonnertzweeasiechzeg,0dräihonnertzweeasiechzegmol,0dräihonnertzweeasiwwenzeg,0dräihonnertzweeasiwwenzegmol,0dräihonnertzweeavéierzeg,0dräihonnertzweeavéierzegmol,0dräihonnertzweefach,0dräihonnertzweemol,0dräihonnertzweet,0dräihonnertzweeten,0dräihonnertzweetens,0fënnefhonnertzwee,0fënnefhonnertzweeafofzeg,0fënnefhonnertzweeafofzegmol,0fënnefhonnertzweeanachzeg,0fënnefhonnertzweeanachzegmol,0fënnefhonnertzweeandrësseg,0fënnefhonnertzweeandrëssegmol,0fënnefhonnertzweeannonzeg,0fënnefhonnertzweeannonzegmol,0fënnefhonnertzweeanzwanzeg,0fënnefhonnertzweeanzwanzegmol,0fënnefhonnertzweeasiechzeg,0fënnefhonnertzweeasiechzegmol,0fënnefhonnertzweeasiwwenzeg,0fënnefhonnertzweeasiwwenzegmol,0fënnefhonnertzweeavéierzeg,0fënnefhonnertzweeavéierzegmol,0fënnefhonnertzweefach,0fënnefhonnertzweemol,0fënnefhonnertzweet,0fënnefhonnertzweeten,0fënnefhonnertzweetens,0honnertzwee,0honnertzweeafofzeg,0honnertzweeafofzegmol,0honnertzweeanachzeg,0honnertzweeanachzegmol,0honnertzweeandrësseg,0honnertzweeandrëssegmol,0honnertzweeannonzeg,0honnertzweeannonzegmol,0honnertzweeanzwanzeg,0honnertzweeanzwanzegmol,0honnertzweeasiechzeg,0honnertzweeasiechzegmol,0honnertzweeasiwwenzeg,0honnertzweeasiwwenzegmol,0honnertzweeavéierzeg,0honnertzweeavéierzegmol,0honnertzweefach,0honnertzweemol,0honnertzweet,0honnertzweeten,0honnertzweetens,0nénghonnertzwee,0nénghonnertzweeafofzeg,0nénghonnertzweeafofzegmol,0nénghonnertzweeanachzeg,0nénghonnertzweeanachzegmol,0nénghonnertzweeandrësseg,0nénghonnertzweeandrëssegmol,0nénghonnertzweeannonzeg,0nénghonnertzweeannonzegmol,0nénghonnertzweeanzwanzeg,0nénghonnertzweeanzwanzegmol,0nénghonnertzweeasiechzeg,0nénghonnertzweeasiechzegmol,0nénghonnertzweeasiwwenzeg,0nénghonnertzweeasiwwenzegmol,0nénghonnertzweeavéierzeg,0nénghonnertzweeavéierzegmol,0nénghonnertzweefach,0nénghonnertzweemol,0nénghonnertzweet,0nénghonnertzweeten,0nénghonnertzweetens,0sechshonnertzwee,0sechshonnertzweeafofzeg,0sechshonnertzweeafofzegmol,0sechshonnertzweeanachzeg,0sechshonnertzweeanachzegmol,0sechshonnertzweeandrësseg,0sechshonnertzweeandrëssegmol,0sechshonnertzweeannonzeg,0sechshonnertzweeannonzegmol,0sechshonnertzweeanzwanzeg,0sechshonnertzweeanzwanzegmol,0sechshonnertzweeasiechzeg,0sechshonnertzweeasiechzegmol,0sechshonnertzweeasiwwenzeg,0sechshonnertzweeasiwwenzegmol,0sechshonnertzweeavéierzeg,0sechshonnertzweeavéierzegmol,0sechshonnertzweefach,0sechshonnertzweemol,0sechshonnertzweet,0sechshonnertzweeten,0sechshonnertzweetens,0siwenhonnertzwee,0siwenhonnertzweeafofzeg,0siwenhonnertzweeafofzegmol,0siwenhonnertzweeanachzeg,0siwenhonnertzweeanachzegmol,0siwenhonnertzweeandrësseg,0siwenhonnertzweeandrëssegmol,0siwenhonnertzweeannonzeg,0siwenhonnertzweeannonzegmol,0siwenhonnertzweeanzwanzeg,0siwenhonnertzweeanzwanzegmol,0siwenhonnertzweeasiechzeg,0siwenhonnertzweeasiechzegmol,0siwenhonnertzweeasiwwenzeg,0siwenhonnertzweeasiwwenzegmol,0siwenhonnertzweeavéierzeg,0siwenhonnertzweeavéierzegmol,0siwenhonnertzweefach,0siwenhonnertzweemol,0siwenhonnertzweet,0siwenhonnertzweeten,0siwenhonnertzweetens,0véierhonnertzwee,0véierhonnertzweeafofzeg,0véierhonnertzweeafofzegmol,0véierhonnertzweeanachzeg,0véierhonnertzweeanachzegmol,0véierhonnertzweeandrësseg,0véierhonnertzweeandrëssegmol,0véierhonnertzweeannonzeg,0véierhonnertzweeannonzegmol,0véierhonnertzweeanzwanzeg,0véierhonnertzweeanzwanzegmol,0véierhonnertzweeasiechzeg,0véierhonnertzweeasiechzegmol,0véierhonnertzweeasiwwenzeg,0véierhonnertzweeasiwwenzegmol,0véierhonnertzweeavéierzeg,0véierhonnertzweeavéierzegmol,0véierhonnertzweefach,0véierhonnertzweemol,0véierhonnertzweet,0véierhonnertzweeten,0véierhonnertzweetens,4afofzeg,4afofzegmol,4anachzeg,4anachzegmol,4andrësseg,4andrëssegmol,4annonzeg,4annonzegmol,4anzwanzeg,4anzwanzegmol,4asiechzeg,4asiechzegmol,4asiwwenzeg,4asiwwenzegmol,4avéierzeg,4avéierzegmol,4eckeg,4fach,4honnert,4honnertfach,4honnertmol,4honnertzwee,4honnertzweeafofzeg,4honnertzweeafofzegmol,4honnertzweeanachzeg,4honnertzweeanachzegmol,4honnertzweeandrësseg,4honnertzweeandrëssegmol,4honnertzweeannonzeg,4honnertzweeannonzegmol,4honnertzweeanzwanzeg,4honnertzweeanzwanzegmol,4honnertzweeasiechzeg,4honnertzweeasiechzegmol,4honnertzweeasiwwenzeg,4honnertzweeasiwwenzegmol,4honnertzweeavéierzeg,4honnertzweeavéierzegmol,4honnertzweefach,4honnertzweemol,4honnertzweet,4honnertzweeten,4honnertzweetens,4mol,4t,4ten,4tens
+zwou|q||две (ж. р.)
+dräi|q||три|0aachthonnertdräi,0aachthonnertdräiafofzeg,0aachthonnertdräiafofzegmol,0aachthonnertdräianachzeg,0aachthonnertdräianachzegmol,0aachthonnertdräiandrësseg,0aachthonnertdräiandrëssegmol,0aachthonnertdräiannonzeg,0aachthonnertdräiannonzegmol,0aachthonnertdräianzwanzeg,0aachthonnertdräianzwanzegmol,0aachthonnertdräiasiechzeg,0aachthonnertdräiasiechzegmol,0aachthonnertdräiasiwwenzeg,0aachthonnertdräiasiwwenzegmol,0aachthonnertdräiavéierzeg,0aachthonnertdräiavéierzegmol,0aachthonnertdräifach,0aachthonnertdräimol,0aachthonnertdräit,0aachthonnertdräiten,0aachthonnertdräitens,4afofzeg,4afofzegmol,4anachzeg,4anachzegmol,4andrësseg,4andrëssegmol,4annonzeg,4annonzegmol,4anzwanzeg,4anzwanzegmol,4asiechzeg,4asiechzegmol,4asiwwenzeg,4asiwwenzegmol,4avéierzeg,4avéierzegmol,4eckeg,4fach,4honnert,4honnertdräi,4honnertdräiafofzeg,4honnertdräiafofzegmol,4honnertdräianachzeg,4honnertdräianachzegmol,4honnertdräiandrësseg,4honnertdräiandrëssegmol,4honnertdräiannonzeg,4honnertdräiannonzegmol,4honnertdräianzwanzeg,4honnertdräianzwanzegmol,4honnertdräiasiechzeg,4honnertdräiasiechzegmol,4honnertdräiasiwwenzeg,4honnertdräiasiwwenzegmol,4honnertdräiavéierzeg,4honnertdräiavéierzegmol,4honnertdräifach,4honnertdräimol,4honnertdräit,4honnertdräiten,4honnertdräitens,4honnertfach,4honnertmol,4mol,4t,4ten,4tens,0fënnefhonnertdräi,0fënnefhonnertdräiafofzeg,0fënnefhonnertdräiafofzegmol,0fënnefhonnertdräianachzeg,0fënnefhonnertdräianachzegmol,0fënnefhonnertdräiandrësseg,0fënnefhonnertdräiandrëssegmol,0fënnefhonnertdräiannonzeg,0fënnefhonnertdräiannonzegmol,0fënnefhonnertdräianzwanzeg,0fënnefhonnertdräianzwanzegmol,0fënnefhonnertdräiasiechzeg,0fënnefhonnertdräiasiechzegmol,0fënnefhonnertdräiasiwwenzeg,0fënnefhonnertdräiasiwwenzegmol,0fënnefhonnertdräiavéierzeg,0fënnefhonnertdräiavéierzegmol,0fënnefhonnertdräifach,0fënnefhonnertdräimol,0fënnefhonnertdräit,0fënnefhonnertdräiten,0fënnefhonnertdräitens,0honnertdräi,0honnertdräiafofzeg,0honnertdräiafofzegmol,0honnertdräianachzeg,0honnertdräianachzegmol,0honnertdräiandrësseg,0honnertdräiandrëssegmol,0honnertdräiannonzeg,0honnertdräiannonzegmol,0honnertdräianzwanzeg,0honnertdräianzwanzegmol,0honnertdräiasiechzeg,0honnertdräiasiechzegmol,0honnertdräiasiwwenzeg,0honnertdräiasiwwenzegmol,0honnertdräiavéierzeg,0honnertdräiavéierzegmol,0honnertdräifach,0honnertdräimol,0honnertdräit,0honnertdräiten,0honnertdräitens,0nénghonnertdräi,0nénghonnertdräiafofzeg,0nénghonnertdräiafofzegmol,0nénghonnertdräianachzeg,0nénghonnertdräianachzegmol,0nénghonnertdräiandrësseg,0nénghonnertdräiandrëssegmol,0nénghonnertdräiannonzeg,0nénghonnertdräiannonzegmol,0nénghonnertdräianzwanzeg,0nénghonnertdräianzwanzegmol,0nénghonnertdräiasiechzeg,0nénghonnertdräiasiechzegmol,0nénghonnertdräiasiwwenzeg,0nénghonnertdräiasiwwenzegmol,0nénghonnertdräiavéierzeg,0nénghonnertdräiavéierzegmol,0nénghonnertdräifach,0nénghonnertdräimol,0nénghonnertdräit,0nénghonnertdräiten,0nénghonnertdräitens,0sechshonnertdräi,0sechshonnertdräiafofzeg,0sechshonnertdräiafofzegmol,0sechshonnertdräianachzeg,0sechshonnertdräianachzegmol,0sechshonnertdräiandrësseg,0sechshonnertdräiandrëssegmol,0sechshonnertdräiannonzeg,0sechshonnertdräiannonzegmol,0sechshonnertdräianzwanzeg,0sechshonnertdräianzwanzegmol,0sechshonnertdräiasiechzeg,0sechshonnertdräiasiechzegmol,0sechshonnertdräiasiwwenzeg,0sechshonnertdräiasiwwenzegmol,0sechshonnertdräiavéierzeg,0sechshonnertdräiavéierzegmol,0sechshonnertdräifach,0sechshonnertdräimol,0sechshonnertdräit,0sechshonnertdräiten,0sechshonnertdräitens,0siwenhonnertdräi,0siwenhonnertdräiafofzeg,0siwenhonnertdräiafofzegmol,0siwenhonnertdräianachzeg,0siwenhonnertdräianachzegmol,0siwenhonnertdräiandrësseg,0siwenhonnertdräiandrëssegmol,0siwenhonnertdräiannonzeg,0siwenhonnertdräiannonzegmol,0siwenhonnertdräianzwanzeg,0siwenhonnertdräianzwanzegmol,0siwenhonnertdräiasiechzeg,0siwenhonnertdräiasiechzegmol,0siwenhonnertdräiasiwwenzeg,0siwenhonnertdräiasiwwenzegmol,0siwenhonnertdräiavéierzeg,0siwenhonnertdräiavéierzegmol,0siwenhonnertdräifach,0siwenhonnertdräimol,0siwenhonnertdräit,0siwenhonnertdräiten,0siwenhonnertdräitens,0véierhonnertdräi,0véierhonnertdräiafofzeg,0véierhonnertdräiafofzegmol,0véierhonnertdräianachzeg,0véierhonnertdräianachzegmol,0véierhonnertdräiandrësseg,0véierhonnertdräiandrëssegmol,0véierhonnertdräiannonzeg,0véierhonnertdräiannonzegmol,0véierhonnertdräianzwanzeg,0véierhonnertdräianzwanzegmol,0véierhonnertdräiasiechzeg,0véierhonnertdräiasiechzegmol,0véierhonnertdräiasiwwenzeg,0véierhonnertdräiasiwwenzegmol,0véierhonnertdräiavéierzeg,0véierhonnertdräiavéierzegmol,0véierhonnertdräifach,0véierhonnertdräimol,0véierhonnertdräit,0véierhonnertdräiten,0véierhonnertdräitens,0zweehonnertdräi,0zweehonnertdräiafofzeg,0zweehonnertdräiafofzegmol,0zweehonnertdräianachzeg,0zweehonnertdräianachzegmol,0zweehonnertdräiandrësseg,0zweehonnertdräiandrëssegmol,0zweehonnertdräiannonzeg,0zweehonnertdräiannonzegmol,0zweehonnertdräianzwanzeg,0zweehonnertdräianzwanzegmol,0zweehonnertdräiasiechzeg,0zweehonnertdräiasiechzegmol,0zweehonnertdräiasiwwenzeg,0zweehonnertdräiasiwwenzegmol,0zweehonnertdräiavéierzeg,0zweehonnertdräiavéierzegmol,0zweehonnertdräifach,0zweehonnertdräimol,0zweehonnertdräit,0zweehonnertdräiten,0zweehonnertdräitens
+véier|q||четыре|0aachthonnertvéier,0aachthonnertvéierafofzeg,0aachthonnertvéierafofzegmol,0aachthonnertvéieranachzeg,0aachthonnertvéieranachzegmol,0aachthonnertvéierandrësseg,0aachthonnertvéierandrëssegmol,0aachthonnertvéierannonzeg,0aachthonnertvéierannonzegmol,0aachthonnertvéieranzwanzeg,0aachthonnertvéieranzwanzegmol,0aachthonnertvéierasiechzeg,0aachthonnertvéierasiechzegmol,0aachthonnertvéierasiwwenzeg,0aachthonnertvéierasiwwenzegmol,0aachthonnertvéieravéierzeg,0aachthonnertvéieravéierzegmol,0aachthonnertvéierfach,0aachthonnertvéiermol,0aachthonnertvéiert,0aachthonnertvéierten,0aachthonnertvéiertens,0dräihonnertvéier,0dräihonnertvéierafofzeg,0dräihonnertvéierafofzegmol,0dräihonnertvéieranachzeg,0dräihonnertvéieranachzegmol,0dräihonnertvéierandrësseg,0dräihonnertvéierandrëssegmol,0dräihonnertvéierannonzeg,0dräihonnertvéierannonzegmol,0dräihonnertvéieranzwanzeg,0dräihonnertvéieranzwanzegmol,0dräihonnertvéierasiechzeg,0dräihonnertvéierasiechzegmol,0dräihonnertvéierasiwwenzeg,0dräihonnertvéierasiwwenzegmol,0dräihonnertvéieravéierzeg,0dräihonnertvéieravéierzegmol,0dräihonnertvéierfach,0dräihonnertvéiermol,0dräihonnertvéiert,0dräihonnertvéierten,0dräihonnertvéiertens,0fënnefhonnertvéier,0fënnefhonnertvéierafofzeg,0fënnefhonnertvéierafofzegmol,0fënnefhonnertvéieranachzeg,0fënnefhonnertvéieranachzegmol,0fënnefhonnertvéierandrësseg,0fënnefhonnertvéierandrëssegmol,0fënnefhonnertvéierannonzeg,0fënnefhonnertvéierannonzegmol,0fënnefhonnertvéieranzwanzeg,0fënnefhonnertvéieranzwanzegmol,0fënnefhonnertvéierasiechzeg,0fënnefhonnertvéierasiechzegmol,0fënnefhonnertvéierasiwwenzeg,0fënnefhonnertvéierasiwwenzegmol,0fënnefhonnertvéieravéierzeg,0fënnefhonnertvéieravéierzegmol,0fënnefhonnertvéierfach,0fënnefhonnertvéiermol,0fënnefhonnertvéiert,0fënnefhonnertvéierten,0fënnefhonnertvéiertens,0honnertvéier,0honnertvéierafofzeg,0honnertvéierafofzegmol,0honnertvéieranachzeg,0honnertvéieranachzegmol,0honnertvéierandrësseg,0honnertvéierandrëssegmol,0honnertvéierannonzeg,0honnertvéierannonzegmol,0honnertvéieranzwanzeg,0honnertvéieranzwanzegmol,0honnertvéierasiechzeg,0honnertvéierasiechzegmol,0honnertvéierasiwwenzeg,0honnertvéierasiwwenzegmol,0honnertvéieravéierzeg,0honnertvéieravéierzegmol,0honnertvéierfach,0honnertvéiermol,0honnertvéiert,0honnertvéierten,0honnertvéiertens,0nénghonnertvéier,0nénghonnertvéierafofzeg,0nénghonnertvéierafofzegmol,0nénghonnertvéieranachzeg,0nénghonnertvéieranachzegmol,0nénghonnertvéierandrësseg,0nénghonnertvéierandrëssegmol,0nénghonnertvéierannonzeg,0nénghonnertvéierannonzegmol,0nénghonnertvéieranzwanzeg,0nénghonnertvéieranzwanzegmol,0nénghonnertvéierasiechzeg,0nénghonnertvéierasiechzegmol,0nénghonnertvéierasiwwenzeg,0nénghonnertvéierasiwwenzegmol,0nénghonnertvéieravéierzeg,0nénghonnertvéieravéierzegmol,0nénghonnertvéierfach,0nénghonnertvéiermol,0nénghonnertvéiert,0nénghonnertvéierten,0nénghonnertvéiertens,0sechshonnertvéier,0sechshonnertvéierafofzeg,0sechshonnertvéierafofzegmol,0sechshonnertvéieranachzeg,0sechshonnertvéieranachzegmol,0sechshonnertvéierandrësseg,0sechshonnertvéierandrëssegmol,0sechshonnertvéierannonzeg,0sechshonnertvéierannonzegmol,0sechshonnertvéieranzwanzeg,0sechshonnertvéieranzwanzegmol,0sechshonnertvéierasiechzeg,0sechshonnertvéierasiechzegmol,0sechshonnertvéierasiwwenzeg,0sechshonnertvéierasiwwenzegmol,0sechshonnertvéieravéierzeg,0sechshonnertvéieravéierzegmol,0sechshonnertvéierfach,0sechshonnertvéiermol,0sechshonnertvéiert,0sechshonnertvéierten,0sechshonnertvéiertens,0siwenhonnertvéier,0siwenhonnertvéierafofzeg,0siwenhonnertvéierafofzegmol,0siwenhonnertvéieranachzeg,0siwenhonnertvéieranachzegmol,0siwenhonnertvéierandrësseg,0siwenhonnertvéierandrëssegmol,0siwenhonnertvéierannonzeg,0siwenhonnertvéierannonzegmol,0siwenhonnertvéieranzwanzeg,0siwenhonnertvéieranzwanzegmol,0siwenhonnertvéierasiechzeg,0siwenhonnertvéierasiechzegmol,0siwenhonnertvéierasiwwenzeg,0siwenhonnertvéierasiwwenzegmol,0siwenhonnertvéieravéierzeg,0siwenhonnertvéieravéierzegmol,0siwenhonnertvéierfach,0siwenhonnertvéiermol,0siwenhonnertvéiert,0siwenhonnertvéierten,0siwenhonnertvéiertens,5afofzeg,5afofzegmol,5anachzeg,5anachzegmol,5andrësseg,5andrëssegmol,5annonzeg,5annonzegmol,5anzwanzeg,5anzwanzegmol,5asiechzeg,5asiechzegmol,5asiwwenzeg,5asiwwenzegmol,5avéierzeg,5avéierzegmol,5eckeg,5fach,5honnert,5honnertfach,5honnertmol,5honnertvéier,5honnertvéierafofzeg,5honnertvéierafofzegmol,5honnertvéieranachzeg,5honnertvéieranachzegmol,5honnertvéierandrësseg,5honnertvéierandrëssegmol,5honnertvéierannonzeg,5honnertvéierannonzegmol,5honnertvéieranzwanzeg,5honnertvéieranzwanzegmol,5honnertvéierasiechzeg,5honnertvéierasiechzegmol,5honnertvéierasiwwenzeg,5honnertvéierasiwwenzegmol,5honnertvéieravéierzeg,5honnertvéieravéierzegmol,5honnertvéierfach,5honnertvéiermol,5honnertvéiert,5honnertvéierten,5honnertvéiertens,5mol,5t,5ten,5tens,0zweehonnertvéier,0zweehonnertvéierafofzeg,0zweehonnertvéierafofzegmol,0zweehonnertvéieranachzeg,0zweehonnertvéieranachzegmol,0zweehonnertvéierandrësseg,0zweehonnertvéierandrëssegmol,0zweehonnertvéierannonzeg,0zweehonnertvéierannonzegmol,0zweehonnertvéieranzwanzeg,0zweehonnertvéieranzwanzegmol,0zweehonnertvéierasiechzeg,0zweehonnertvéierasiechzegmol,0zweehonnertvéierasiwwenzeg,0zweehonnertvéierasiwwenzegmol,0zweehonnertvéieravéierzeg,0zweehonnertvéieravéierzegmol,0zweehonnertvéierfach,0zweehonnertvéiermol,0zweehonnertvéiert,0zweehonnertvéierten,0zweehonnertvéiertens
+fënnef|q||пять|0aachthonnertfënnef,0aachthonnertfënnefafofzeg,0aachthonnertfënnefafofzegmol,0aachthonnertfënnefanachzeg,0aachthonnertfënnefanachzegmol,0aachthonnertfënnefandrësseg,0aachthonnertfënnefandrëssegmol,0aachthonnertfënnefannonzeg,0aachthonnertfënnefannonzegmol,0aachthonnertfënnefanzwanzeg,0aachthonnertfënnefanzwanzegmol,0aachthonnertfënnefasiechzeg,0aachthonnertfënnefasiechzegmol,0aachthonnertfënnefasiwwenzeg,0aachthonnertfënnefasiwwenzegmol,0aachthonnertfënnefavéierzeg,0aachthonnertfënnefavéierzegmol,0aachthonnertfënneffach,0aachthonnertfënnefmol,0aachthonnertfënneft,0aachthonnertfënneften,0aachthonnertfënneftens,0dräihonnertfënnef,0dräihonnertfënnefafofzeg,0dräihonnertfënnefafofzegmol,0dräihonnertfënnefanachzeg,0dräihonnertfënnefanachzegmol,0dräihonnertfënnefandrësseg,0dräihonnertfënnefandrëssegmol,0dräihonnertfënnefannonzeg,0dräihonnertfënnefannonzegmol,0dräihonnertfënnefanzwanzeg,0dräihonnertfënnefanzwanzegmol,0dräihonnertfënnefasiechzeg,0dräihonnertfënnefasiechzegmol,0dräihonnertfënnefasiwwenzeg,0dräihonnertfënnefasiwwenzegmol,0dräihonnertfënnefavéierzeg,0dräihonnertfënnefavéierzegmol,0dräihonnertfënneffach,0dräihonnertfënnefmol,0dräihonnertfënneft,0dräihonnertfënneften,0dräihonnertfënneftens,6afofzeg,6afofzegmol,6anachzeg,6anachzegmol,6andrësseg,6andrëssegmol,6annonzeg,6annonzegmol,6anzwanzeg,6anzwanzegmol,6asiechzeg,6asiechzegmol,6asiwwenzeg,6asiwwenzegmol,6avéierzeg,6avéierzegmol,6eckeg,6fach,6honnert,6honnertfach,6honnertfënnef,6honnertfënnefafofzeg,6honnertfënnefafofzegmol,6honnertfënnefanachzeg,6honnertfënnefanachzegmol,6honnertfënnefandrësseg,6honnertfënnefandrëssegmol,6honnertfënnefannonzeg,6honnertfënnefannonzegmol,6honnertfënnefanzwanzeg,6honnertfënnefanzwanzegmol,6honnertfënnefasiechzeg,6honnertfënnefasiechzegmol,6honnertfënnefasiwwenzeg,6honnertfënnefasiwwenzegmol,6honnertfënnefavéierzeg,6honnertfënnefavéierzegmol,6honnertfënneffach,6honnertfënnefmol,6honnertfënneft,6honnertfënneften,6honnertfënneftens,6honnertmol,6mol,6t,6ten,6tens,0honnertfënnef,0honnertfënnefafofzeg,0honnertfënnefafofzegmol,0honnertfënnefanachzeg,0honnertfënnefanachzegmol,0honnertfënnefandrësseg,0honnertfënnefandrëssegmol,0honnertfënnefannonzeg,0honnertfënnefannonzegmol,0honnertfënnefanzwanzeg,0honnertfënnefanzwanzegmol,0honnertfënnefasiechzeg,0honnertfënnefasiechzegmol,0honnertfënnefasiwwenzeg,0honnertfënnefasiwwenzegmol,0honnertfënnefavéierzeg,0honnertfënnefavéierzegmol,0honnertfënneffach,0honnertfënnefmol,0honnertfënneft,0honnertfënneften,0honnertfënneftens,0nénghonnertfënnef,0nénghonnertfënnefafofzeg,0nénghonnertfënnefafofzegmol,0nénghonnertfënnefanachzeg,0nénghonnertfënnefanachzegmol,0nénghonnertfënnefandrësseg,0nénghonnertfënnefandrëssegmol,0nénghonnertfënnefannonzeg,0nénghonnertfënnefannonzegmol,0nénghonnertfënnefanzwanzeg,0nénghonnertfënnefanzwanzegmol,0nénghonnertfënnefasiechzeg,0nénghonnertfënnefasiechzegmol,0nénghonnertfënnefasiwwenzeg,0nénghonnertfënnefasiwwenzegmol,0nénghonnertfënnefavéierzeg,0nénghonnertfënnefavéierzegmol,0nénghonnertfënneffach,0nénghonnertfënnefmol,0nénghonnertfënneft,0nénghonnertfënneften,0nénghonnertfënneftens,0sechshonnertfënnef,0sechshonnertfënnefafofzeg,0sechshonnertfënnefafofzegmol,0sechshonnertfënnefanachzeg,0sechshonnertfënnefanachzegmol,0sechshonnertfënnefandrësseg,0sechshonnertfënnefandrëssegmol,0sechshonnertfënnefannonzeg,0sechshonnertfënnefannonzegmol,0sechshonnertfënnefanzwanzeg,0sechshonnertfënnefanzwanzegmol,0sechshonnertfënnefasiechzeg,0sechshonnertfënnefasiechzegmol,0sechshonnertfënnefasiwwenzeg,0sechshonnertfënnefasiwwenzegmol,0sechshonnertfënnefavéierzeg,0sechshonnertfënnefavéierzegmol,0sechshonnertfënneffach,0sechshonnertfënnefmol,0sechshonnertfënneft,0sechshonnertfënneften,0sechshonnertfënneftens,0siwenhonnertfënnef,0siwenhonnertfënnefafofzeg,0siwenhonnertfënnefafofzegmol,0siwenhonnertfënnefanachzeg,0siwenhonnertfënnefanachzegmol,0siwenhonnertfënnefandrësseg,0siwenhonnertfënnefandrëssegmol,0siwenhonnertfënnefannonzeg,0siwenhonnertfënnefannonzegmol,0siwenhonnertfënnefanzwanzeg,0siwenhonnertfënnefanzwanzegmol,0siwenhonnertfënnefasiechzeg,0siwenhonnertfënnefasiechzegmol,0siwenhonnertfënnefasiwwenzeg,0siwenhonnertfënnefasiwwenzegmol,0siwenhonnertfënnefavéierzeg,0siwenhonnertfënnefavéierzegmol,0siwenhonnertfënneffach,0siwenhonnertfënnefmol,0siwenhonnertfënneft,0siwenhonnertfënneften,0siwenhonnertfënneftens,0véierhonnertfënnef,0véierhonnertfënnefafofzeg,0véierhonnertfënnefafofzegmol,0véierhonnertfënnefanachzeg,0véierhonnertfënnefanachzegmol,0véierhonnertfënnefandrësseg,0véierhonnertfënnefandrëssegmol,0véierhonnertfënnefannonzeg,0véierhonnertfënnefannonzegmol,0véierhonnertfënnefanzwanzeg,0véierhonnertfënnefanzwanzegmol,0véierhonnertfënnefasiechzeg,0véierhonnertfënnefasiechzegmol,0véierhonnertfënnefasiwwenzeg,0véierhonnertfënnefasiwwenzegmol,0véierhonnertfënnefavéierzeg,0véierhonnertfënnefavéierzegmol,0véierhonnertfënneffach,0véierhonnertfënnefmol,0véierhonnertfënneft,0véierhonnertfënneften,0véierhonnertfënneftens,0zweehonnertfënnef,0zweehonnertfënnefafofzeg,0zweehonnertfënnefafofzegmol,0zweehonnertfënnefanachzeg,0zweehonnertfënnefanachzegmol,0zweehonnertfënnefandrësseg,0zweehonnertfënnefandrëssegmol,0zweehonnertfënnefannonzeg,0zweehonnertfënnefannonzegmol,0zweehonnertfënnefanzwanzeg,0zweehonnertfënnefanzwanzegmol,0zweehonnertfënnefasiechzeg,0zweehonnertfënnefasiechzegmol,0zweehonnertfënnefasiwwenzeg,0zweehonnertfënnefasiwwenzegmol,0zweehonnertfënnefavéierzeg,0zweehonnertfënnefavéierzegmol,0zweehonnertfënneffach,0zweehonnertfënnefmol,0zweehonnertfënneft,0zweehonnertfënneften,0zweehonnertfënneftens
+sechs|q||шесть|0aachthonnertsechs,0aachthonnertsechsafofzeg,0aachthonnertsechsafofzegmol,0aachthonnertsechsanachzeg,0aachthonnertsechsanachzegmol,0aachthonnertsechsandrësseg,0aachthonnertsechsandrëssegmol,0aachthonnertsechsannonzeg,0aachthonnertsechsannonzegmol,0aachthonnertsechsanzwanzeg,0aachthonnertsechsanzwanzegmol,0aachthonnertsechsasiechzeg,0aachthonnertsechsasiechzegmol,0aachthonnertsechsasiwwenzeg,0aachthonnertsechsasiwwenzegmol,0aachthonnertsechsavéierzeg,0aachthonnertsechsavéierzegmol,0aachthonnertsechsfach,0aachthonnertsechsmol,0aachthonnertsechst,0aachthonnertsechsten,0aachthonnertsechstens,0dräihonnertsechs,0dräihonnertsechsafofzeg,0dräihonnertsechsafofzegmol,0dräihonnertsechsanachzeg,0dräihonnertsechsanachzegmol,0dräihonnertsechsandrësseg,0dräihonnertsechsandrëssegmol,0dräihonnertsechsannonzeg,0dräihonnertsechsannonzegmol,0dräihonnertsechsanzwanzeg,0dräihonnertsechsanzwanzegmol,0dräihonnertsechsasiechzeg,0dräihonnertsechsasiechzegmol,0dräihonnertsechsasiwwenzeg,0dräihonnertsechsasiwwenzegmol,0dräihonnertsechsavéierzeg,0dräihonnertsechsavéierzegmol,0dräihonnertsechsfach,0dräihonnertsechsmol,0dräihonnertsechst,0dräihonnertsechsten,0dräihonnertsechstens,0fënnefhonnertsechs,0fënnefhonnertsechsafofzeg,0fënnefhonnertsechsafofzegmol,0fënnefhonnertsechsanachzeg,0fënnefhonnertsechsanachzegmol,0fënnefhonnertsechsandrësseg,0fënnefhonnertsechsandrëssegmol,0fënnefhonnertsechsannonzeg,0fënnefhonnertsechsannonzegmol,0fënnefhonnertsechsanzwanzeg,0fënnefhonnertsechsanzwanzegmol,0fënnefhonnertsechsasiechzeg,0fënnefhonnertsechsasiechzegmol,0fënnefhonnertsechsasiwwenzeg,0fënnefhonnertsechsasiwwenzegmol,0fënnefhonnertsechsavéierzeg,0fënnefhonnertsechsavéierzegmol,0fënnefhonnertsechsfach,0fënnefhonnertsechsmol,0fënnefhonnertsechst,0fënnefhonnertsechsten,0fënnefhonnertsechstens,0honnertsechs,0honnertsechsafofzeg,0honnertsechsafofzegmol,0honnertsechsanachzeg,0honnertsechsanachzegmol,0honnertsechsandrësseg,0honnertsechsandrëssegmol,0honnertsechsannonzeg,0honnertsechsannonzegmol,0honnertsechsanzwanzeg,0honnertsechsanzwanzegmol,0honnertsechsasiechzeg,0honnertsechsasiechzegmol,0honnertsechsasiwwenzeg,0honnertsechsasiwwenzegmol,0honnertsechsavéierzeg,0honnertsechsavéierzegmol,0honnertsechsfach,0honnertsechsmol,0honnertsechst,0honnertsechsten,0honnertsechstens,0nénghonnertsechs,0nénghonnertsechsafofzeg,0nénghonnertsechsafofzegmol,0nénghonnertsechsanachzeg,0nénghonnertsechsanachzegmol,0nénghonnertsechsandrësseg,0nénghonnertsechsandrëssegmol,0nénghonnertsechsannonzeg,0nénghonnertsechsannonzegmol,0nénghonnertsechsanzwanzeg,0nénghonnertsechsanzwanzegmol,0nénghonnertsechsasiechzeg,0nénghonnertsechsasiechzegmol,0nénghonnertsechsasiwwenzeg,0nénghonnertsechsasiwwenzegmol,0nénghonnertsechsavéierzeg,0nénghonnertsechsavéierzegmol,0nénghonnertsechsfach,0nénghonnertsechsmol,0nénghonnertsechst,0nénghonnertsechsten,0nénghonnertsechstens,5afofzeg,5afofzegmol,5anachzeg,5anachzegmol,5andrësseg,5andrëssegmol,5annonzeg,5annonzegmol,5anzwanzeg,5anzwanzegmol,5asiechzeg,5asiechzegmol,5asiwwenzeg,5asiwwenzegmol,5avéierzeg,5avéierzegmol,5eckeg,5fach,5honnert,5honnertfach,5honnertmol,5honnertsechs,5honnertsechsafofzeg,5honnertsechsafofzegmol,5honnertsechsanachzeg,5honnertsechsanachzegmol,5honnertsechsandrësseg,5honnertsechsandrëssegmol,5honnertsechsannonzeg,5honnertsechsannonzegmol,5honnertsechsanzwanzeg,5honnertsechsanzwanzegmol,5honnertsechsasiechzeg,5honnertsechsasiechzegmol,5honnertsechsasiwwenzeg,5honnertsechsasiwwenzegmol,5honnertsechsavéierzeg,5honnertsechsavéierzegmol,5honnertsechsfach,5honnertsechsmol,5honnertsechst,5honnertsechsten,5honnertsechstens,5mol,5t,5ten,5tens,1iwenhonnertsechs,1iwenhonnertsechsafofzeg,1iwenhonnertsechsafofzegmol,1iwenhonnertsechsanachzeg,1iwenhonnertsechsanachzegmol,1iwenhonnertsechsandrësseg,1iwenhonnertsechsandrëssegmol,1iwenhonnertsechsannonzeg,1iwenhonnertsechsannonzegmol,1iwenhonnertsechsanzwanzeg,1iwenhonnertsechsanzwanzegmol,1iwenhonnertsechsasiechzeg,1iwenhonnertsechsasiechzegmol,1iwenhonnertsechsasiwwenzeg,1iwenhonnertsechsasiwwenzegmol,1iwenhonnertsechsavéierzeg,1iwenhonnertsechsavéierzegmol,1iwenhonnertsechsfach,1iwenhonnertsechsmol,1iwenhonnertsechst,1iwenhonnertsechsten,1iwenhonnertsechstens,0véierhonnertsechs,0véierhonnertsechsafofzeg,0véierhonnertsechsafofzegmol,0véierhonnertsechsanachzeg,0véierhonnertsechsanachzegmol,0véierhonnertsechsandrësseg,0véierhonnertsechsandrëssegmol,0véierhonnertsechsannonzeg,0véierhonnertsechsannonzegmol,0véierhonnertsechsanzwanzeg,0véierhonnertsechsanzwanzegmol,0véierhonnertsechsasiechzeg,0véierhonnertsechsasiechzegmol,0véierhonnertsechsasiwwenzeg,0véierhonnertsechsasiwwenzegmol,0véierhonnertsechsavéierzeg,0véierhonnertsechsavéierzegmol,0véierhonnertsechsfach,0véierhonnertsechsmol,0véierhonnertsechst,0véierhonnertsechsten,0véierhonnertsechstens,0zweehonnertsechs,0zweehonnertsechsafofzeg,0zweehonnertsechsafofzegmol,0zweehonnertsechsanachzeg,0zweehonnertsechsanachzegmol,0zweehonnertsechsandrësseg,0zweehonnertsechsandrëssegmol,0zweehonnertsechsannonzeg,0zweehonnertsechsannonzegmol,0zweehonnertsechsanzwanzeg,0zweehonnertsechsanzwanzegmol,0zweehonnertsechsasiechzeg,0zweehonnertsechsasiechzegmol,0zweehonnertsechsasiwwenzeg,0zweehonnertsechsasiwwenzegmol,0zweehonnertsechsavéierzeg,0zweehonnertsechsavéierzegmol,0zweehonnertsechsfach,0zweehonnertsechsmol,0zweehonnertsechst,0zweehonnertsechsten,0zweehonnertsechstens
+siwen|q||семь|0aachthonnertsiwefach,0aachthonnertsiwemol,0aachthonnertsiwen,0aachthonnertsiwenafofzeg,0aachthonnertsiwenafofzegmol,0aachthonnertsiwenanachzeg,0aachthonnertsiwenanachzegmol,0aachthonnertsiwenandrësseg,0aachthonnertsiwenandrëssegmol,0aachthonnertsiwenannonzeg,0aachthonnertsiwenannonzegmol,0aachthonnertsiwenanzwanzeg,0aachthonnertsiwenanzwanzegmol,0aachthonnertsiwenasiechzeg,0aachthonnertsiwenasiechzegmol,0aachthonnertsiwenasiwwenzeg,0aachthonnertsiwenasiwwenzegmol,0aachthonnertsiwenavéierzeg,0aachthonnertsiwenavéierzegmol,0aachthonnertsiwent,0aachthonnertsiwenten,0aachthonnertsiwentens,0dräihonnertsiwefach,0dräihonnertsiwemol,0dräihonnertsiwen,0dräihonnertsiwenafofzeg,0dräihonnertsiwenafofzegmol,0dräihonnertsiwenanachzeg,0dräihonnertsiwenanachzegmol,0dräihonnertsiwenandrësseg,0dräihonnertsiwenandrëssegmol,0dräihonnertsiwenannonzeg,0dräihonnertsiwenannonzegmol,0dräihonnertsiwenanzwanzeg,0dräihonnertsiwenanzwanzegmol,0dräihonnertsiwenasiechzeg,0dräihonnertsiwenasiechzegmol,0dräihonnertsiwenasiwwenzeg,0dräihonnertsiwenasiwwenzegmol,0dräihonnertsiwenavéierzeg,0dräihonnertsiwenavéierzegmol,0dräihonnertsiwent,0dräihonnertsiwenten,0dräihonnertsiwentens,0fënnefhonnertsiwefach,0fënnefhonnertsiwemol,0fënnefhonnertsiwen,0fënnefhonnertsiwenafofzeg,0fënnefhonnertsiwenafofzegmol,0fënnefhonnertsiwenanachzeg,0fënnefhonnertsiwenanachzegmol,0fënnefhonnertsiwenandrësseg,0fënnefhonnertsiwenandrëssegmol,0fënnefhonnertsiwenannonzeg,0fënnefhonnertsiwenannonzegmol,0fënnefhonnertsiwenanzwanzeg,0fënnefhonnertsiwenanzwanzegmol,0fënnefhonnertsiwenasiechzeg,0fënnefhonnertsiwenasiechzegmol,0fënnefhonnertsiwenasiwwenzeg,0fënnefhonnertsiwenasiwwenzegmol,0fënnefhonnertsiwenavéierzeg,0fënnefhonnertsiwenavéierzegmol,0fënnefhonnertsiwent,0fënnefhonnertsiwenten,0fënnefhonnertsiwentens,0honnertsiwefach,0honnertsiwemol,0honnertsiwen,0honnertsiwenafofzeg,0honnertsiwenafofzegmol,0honnertsiwenanachzeg,0honnertsiwenanachzegmol,0honnertsiwenandrësseg,0honnertsiwenandrëssegmol,0honnertsiwenannonzeg,0honnertsiwenannonzegmol,0honnertsiwenanzwanzeg,0honnertsiwenanzwanzegmol,0honnertsiwenasiechzeg,0honnertsiwenasiechzegmol,0honnertsiwenasiwwenzeg,0honnertsiwenasiwwenzegmol,0honnertsiwenavéierzeg,0honnertsiwenavéierzegmol,0honnertsiwent,0honnertsiwenten,0honnertsiwentens,0nénghonnertsiwefach,0nénghonnertsiwemol,0nénghonnertsiwen,0nénghonnertsiwenafofzeg,0nénghonnertsiwenafofzegmol,0nénghonnertsiwenanachzeg,0nénghonnertsiwenanachzegmol,0nénghonnertsiwenandrësseg,0nénghonnertsiwenandrëssegmol,0nénghonnertsiwenannonzeg,0nénghonnertsiwenannonzegmol,0nénghonnertsiwenanzwanzeg,0nénghonnertsiwenanzwanzegmol,0nénghonnertsiwenasiechzeg,0nénghonnertsiwenasiechzegmol,0nénghonnertsiwenasiwwenzeg,0nénghonnertsiwenasiwwenzegmol,0nénghonnertsiwenavéierzeg,0nénghonnertsiwenavéierzegmol,0nénghonnertsiwent,0nénghonnertsiwenten,0nénghonnertsiwentens,1echshonnertsiwefach,1echshonnertsiwemol,1echshonnertsiwen,1echshonnertsiwenafofzeg,1echshonnertsiwenafofzegmol,1echshonnertsiwenanachzeg,1echshonnertsiwenanachzegmol,1echshonnertsiwenandrësseg,1echshonnertsiwenandrëssegmol,1echshonnertsiwenannonzeg,1echshonnertsiwenannonzegmol,1echshonnertsiwenanzwanzeg,1echshonnertsiwenanzwanzegmol,1echshonnertsiwenasiechzeg,1echshonnertsiwenasiechzegmol,1echshonnertsiwenasiwwenzeg,1echshonnertsiwenasiwwenzegmol,1echshonnertsiwenavéierzeg,1echshonnertsiwenavéierzegmol,1echshonnertsiwent,1echshonnertsiwenten,1echshonnertsiwentens,4fach,4mol,5afofzeg,5afofzegmol,5anachzeg,5anachzegmol,5andrësseg,5andrëssegmol,5annonzeg,5annonzegmol,5anzwanzeg,5anzwanzegmol,5asiechzeg,5asiechzegmol,5asiwwenzeg,5asiwwenzegmol,5avéierzeg,5avéierzegmol,5eckeg,5honnert,5honnertfach,5honnertmol,5honnertsiwefach,5honnertsiwemol,5honnertsiwen,5honnertsiwenafofzeg,5honnertsiwenafofzegmol,5honnertsiwenanachzeg,5honnertsiwenanachzegmol,5honnertsiwenandrësseg,5honnertsiwenandrëssegmol,5honnertsiwenannonzeg,5honnertsiwenannonzegmol,5honnertsiwenanzwanzeg,5honnertsiwenanzwanzegmol,5honnertsiwenasiechzeg,5honnertsiwenasiechzegmol,5honnertsiwenasiwwenzeg,5honnertsiwenasiwwenzegmol,5honnertsiwenavéierzeg,5honnertsiwenavéierzegmol,5honnertsiwent,5honnertsiwenten,5honnertsiwentens,5t,5ten,5tens,0véierhonnertsiwefach,0véierhonnertsiwemol,0véierhonnertsiwen,0véierhonnertsiwenafofzeg,0véierhonnertsiwenafofzegmol,0véierhonnertsiwenanachzeg,0véierhonnertsiwenanachzegmol,0véierhonnertsiwenandrësseg,0véierhonnertsiwenandrëssegmol,0véierhonnertsiwenannonzeg,0véierhonnertsiwenannonzegmol,0véierhonnertsiwenanzwanzeg,0véierhonnertsiwenanzwanzegmol,0véierhonnertsiwenasiechzeg,0véierhonnertsiwenasiechzegmol,0véierhonnertsiwenasiwwenzeg,0véierhonnertsiwenasiwwenzegmol,0véierhonnertsiwenavéierzeg,0véierhonnertsiwenavéierzegmol,0véierhonnertsiwent,0véierhonnertsiwenten,0véierhonnertsiwentens,0zweehonnertsiwefach,0zweehonnertsiwemol,0zweehonnertsiwen,0zweehonnertsiwenafofzeg,0zweehonnertsiwenafofzegmol,0zweehonnertsiwenanachzeg,0zweehonnertsiwenanachzegmol,0zweehonnertsiwenandrësseg,0zweehonnertsiwenandrëssegmol,0zweehonnertsiwenannonzeg,0zweehonnertsiwenannonzegmol,0zweehonnertsiwenanzwanzeg,0zweehonnertsiwenanzwanzegmol,0zweehonnertsiwenasiechzeg,0zweehonnertsiwenasiechzegmol,0zweehonnertsiwenasiwwenzeg,0zweehonnertsiwenasiwwenzegmol,0zweehonnertsiwenavéierzeg,0zweehonnertsiwenavéierzegmol,0zweehonnertsiwent,0zweehonnertsiwenten,0zweehonnertsiwentens
+aacht|q||восемь
+néng|q||девять|0aachthonnertnéng,0aachthonnertnéngafofzeg,0aachthonnertnéngafofzegmol,0aachthonnertnénganachzeg,0aachthonnertnénganachzegmol,0aachthonnertnéngandrësseg,0aachthonnertnéngandrëssegmol,0aachthonnertnéngannonzeg,0aachthonnertnéngannonzegmol,0aachthonnertnénganzwanzeg,0aachthonnertnénganzwanzegmol,0aachthonnertnéngasiechzeg,0aachthonnertnéngasiechzegmol,0aachthonnertnéngasiwwenzeg,0aachthonnertnéngasiwwenzegmol,0aachthonnertnéngavéierzeg,0aachthonnertnéngavéierzegmol,0aachthonnertnéngfach,0aachthonnertnéngmol,0aachthonnertnéngt,0aachthonnertnéngten,0aachthonnertnéngtens,0dräihonnertnéng,0dräihonnertnéngafofzeg,0dräihonnertnéngafofzegmol,0dräihonnertnénganachzeg,0dräihonnertnénganachzegmol,0dräihonnertnéngandrësseg,0dräihonnertnéngandrëssegmol,0dräihonnertnéngannonzeg,0dräihonnertnéngannonzegmol,0dräihonnertnénganzwanzeg,0dräihonnertnénganzwanzegmol,0dräihonnertnéngasiechzeg,0dräihonnertnéngasiechzegmol,0dräihonnertnéngasiwwenzeg,0dräihonnertnéngasiwwenzegmol,0dräihonnertnéngavéierzeg,0dräihonnertnéngavéierzegmol,0dräihonnertnéngfach,0dräihonnertnéngmol,0dräihonnertnéngt,0dräihonnertnéngten,0dräihonnertnéngtens,0fënnefhonnertnéng,0fënnefhonnertnéngafofzeg,0fënnefhonnertnéngafofzegmol,0fënnefhonnertnénganachzeg,0fënnefhonnertnénganachzegmol,0fënnefhonnertnéngandrësseg,0fënnefhonnertnéngandrëssegmol,0fënnefhonnertnéngannonzeg,0fënnefhonnertnéngannonzegmol,0fënnefhonnertnénganzwanzeg,0fënnefhonnertnénganzwanzegmol,0fënnefhonnertnéngasiechzeg,0fënnefhonnertnéngasiechzegmol,0fënnefhonnertnéngasiwwenzeg,0fënnefhonnertnéngasiwwenzegmol,0fënnefhonnertnéngavéierzeg,0fënnefhonnertnéngavéierzegmol,0fënnefhonnertnéngfach,0fënnefhonnertnéngmol,0fënnefhonnertnéngt,0fënnefhonnertnéngten,0fënnefhonnertnéngtens,0honnertnéng,0honnertnéngafofzeg,0honnertnéngafofzegmol,0honnertnénganachzeg,0honnertnénganachzegmol,0honnertnéngandrësseg,0honnertnéngandrëssegmol,0honnertnéngannonzeg,0honnertnéngannonzegmol,0honnertnénganzwanzeg,0honnertnénganzwanzegmol,0honnertnéngasiechzeg,0honnertnéngasiechzegmol,0honnertnéngasiwwenzeg,0honnertnéngasiwwenzegmol,0honnertnéngavéierzeg,0honnertnéngavéierzegmol,0honnertnéngfach,0honnertnéngmol,0honnertnéngt,0honnertnéngten,0honnertnéngtens,4afofzeg,4afofzegmol,4anachzeg,4anachzegmol,4andrësseg,4andrëssegmol,4annonzeg,4annonzegmol,4anzwanzeg,4anzwanzegmol,4asiechzeg,4asiechzegmol,4asiwwenzeg,4asiwwenzegmol,4avéierzeg,4avéierzegmol,4eckeg,4fach,4honnert,4honnertfach,4honnertmol,4honnertnéng,4honnertnéngafofzeg,4honnertnéngafofzegmol,4honnertnénganachzeg,4honnertnénganachzegmol,4honnertnéngandrësseg,4honnertnéngandrëssegmol,4honnertnéngannonzeg,4honnertnéngannonzegmol,4honnertnénganzwanzeg,4honnertnénganzwanzegmol,4honnertnéngasiechzeg,4honnertnéngasiechzegmol,4honnertnéngasiwwenzeg,4honnertnéngasiwwenzegmol,4honnertnéngavéierzeg,4honnertnéngavéierzegmol,4honnertnéngfach,4honnertnéngmol,4honnertnéngt,4honnertnéngten,4honnertnéngtens,4mol,4t,4ten,4tens,0sechshonnertnéng,0sechshonnertnéngafofzeg,0sechshonnertnéngafofzegmol,0sechshonnertnénganachzeg,0sechshonnertnénganachzegmol,0sechshonnertnéngandrësseg,0sechshonnertnéngandrëssegmol,0sechshonnertnéngannonzeg,0sechshonnertnéngannonzegmol,0sechshonnertnénganzwanzeg,0sechshonnertnénganzwanzegmol,0sechshonnertnéngasiechzeg,0sechshonnertnéngasiechzegmol,0sechshonnertnéngasiwwenzeg,0sechshonnertnéngasiwwenzegmol,0sechshonnertnéngavéierzeg,0sechshonnertnéngavéierzegmol,0sechshonnertnéngfach,0sechshonnertnéngmol,0sechshonnertnéngt,0sechshonnertnéngten,0sechshonnertnéngtens,0siwenhonnertnéng,0siwenhonnertnéngafofzeg,0siwenhonnertnéngafofzegmol,0siwenhonnertnénganachzeg,0siwenhonnertnénganachzegmol,0siwenhonnertnéngandrësseg,0siwenhonnertnéngandrëssegmol,0siwenhonnertnéngannonzeg,0siwenhonnertnéngannonzegmol,0siwenhonnertnénganzwanzeg,0siwenhonnertnénganzwanzegmol,0siwenhonnertnéngasiechzeg,0siwenhonnertnéngasiechzegmol,0siwenhonnertnéngasiwwenzeg,0siwenhonnertnéngasiwwenzegmol,0siwenhonnertnéngavéierzeg,0siwenhonnertnéngavéierzegmol,0siwenhonnertnéngfach,0siwenhonnertnéngmol,0siwenhonnertnéngt,0siwenhonnertnéngten,0siwenhonnertnéngtens,0véierhonnertnéng,0véierhonnertnéngafofzeg,0véierhonnertnéngafofzegmol,0véierhonnertnénganachzeg,0véierhonnertnénganachzegmol,0véierhonnertnéngandrësseg,0véierhonnertnéngandrëssegmol,0véierhonnertnéngannonzeg,0véierhonnertnéngannonzegmol,0véierhonnertnénganzwanzeg,0véierhonnertnénganzwanzegmol,0véierhonnertnéngasiechzeg,0véierhonnertnéngasiechzegmol,0véierhonnertnéngasiwwenzeg,0véierhonnertnéngasiwwenzegmol,0véierhonnertnéngavéierzeg,0véierhonnertnéngavéierzegmol,0véierhonnertnéngfach,0véierhonnertnéngmol,0véierhonnertnéngt,0véierhonnertnéngten,0véierhonnertnéngtens,0zweehonnertnéng,0zweehonnertnéngafofzeg,0zweehonnertnéngafofzegmol,0zweehonnertnénganachzeg,0zweehonnertnénganachzegmol,0zweehonnertnéngandrësseg,0zweehonnertnéngandrëssegmol,0zweehonnertnéngannonzeg,0zweehonnertnéngannonzegmol,0zweehonnertnénganzwanzeg,0zweehonnertnénganzwanzegmol,0zweehonnertnéngasiechzeg,0zweehonnertnéngasiechzegmol,0zweehonnertnéngasiwwenzeg,0zweehonnertnéngasiwwenzegmol,0zweehonnertnéngavéierzeg,0zweehonnertnéngavéierzegmol,0zweehonnertnéngfach,0zweehonnertnéngmol,0zweehonnertnéngt,0zweehonnertnéngten,0zweehonnertnéngtens
+zéng|q||десять|0aachthonnertzéng,0dräihonnertzéng,0fënnefhonnertzéng,0honnertzéng,0nénghonnertzéng,0sechshonnertzéng,0siwenhonnertzéng,0véierhonnertzéng,1weehonnertzéng
+dacks|d||часто
+dat|x||это, то; который; артикль ср. р.
+derbäi|d||с собой, при этом
+dovun|d||от этого, из этого
+eppes|x||что-то, что-нибудь
+ewéi|x||как; чем
+hannenaus|d||сзади, за домом
+hannendran|d||позади (hannendran sinn = опаздывать с оплатой)
+hanner|x||за, позади
+hënt|d||сегодня вечером или ночью
+ier|x||прежде чем
+laanscht|d||мимо, вдоль
+mam|x||с (mat + dem)
+mueres|d||утром, по утрам
+niewent|x||рядом с
+sonndes|d||по воскресеньям
+vir|d||впереди; часть глагола (virstellen, virkommen)
+är|x||ваш, ваша, ваши|1ert
+ären|x||ваш (м. р.)
+ärem|x||вашему, вашем
+ärer|x||вашей
+eise|x||наш, нашего
+eisem|x||нашему, нашем
+mengem|x||моему, моём
+menger|x||моей
+dengem|x||твоему, твоём
+denger|x||твоей
+sengem|x||его, её (дат. падеж)
+senger|x||его, её (дат. падеж ж. р.)
+hirem|x||её, их (дат. падеж)
+hirer|x||её, их (дат. падеж ж. р.)
+keent|x||ни одно
+kengem|x||никакому
+bëssen|d||e bëssen = немного
+hey|i||эй, привет
+lass|d||wat ass lass? = что случилось?
+fort|d||прочь, уехал
+of|d||часть глагола (ofschalten, ofginn)
+eleng|d||один, в одиночку
+iwwreg|a||оставшийся, лишний
+duer|d||duergoen = хватать, быть достаточным
+leed|d||et deet mer leed = мне жаль
+mannst|d||op d'mannst = как минимум
+mei|i||o mei = ой, боже мой
+aua|i||ой, больно
+mof|a||фиолетовый|2ofst,2ofstem,2ofsten,2ofster,2oft
+Handy-fräi|a||без телефона
+hier|d||здесь (= hei)
+zeréck|d||назад, обратно
+op|x||на; в (op d'Uni = в университет); открытый; часть глагола (opstoen)
+e|x||артикль м. и ср. р.: один, какой-то; он (безударное hien)
+en|x||артикль м. и ср. р.: один, какой-то; он (безударное hien)
+allem|x||virun allem = прежде всего
+sengen|x||его, её, свои (дат. падеж мн. ч.)
+mengen|x||моим, моих (дат. падеж мн. ч.)
+dengen|x||твоим, твоих (дат. падеж мн. ч.)`;
+/* set expressions: shown when the tapped word is part of one */
+const EX_RAW=`wann ech gelift|пожалуйста
+all dag|каждый день
+all woch|каждую неделю
+all joer|каждый год
+all summer|каждое лето
+all owend|каждый вечер
+all moien|каждое утро
+all zwee deeg|раз в два дня
+all hallef stonn|каждые полчаса
+zu fouss|пешком
+zum beispill|например
+zum gléck|к счастью
+virun allem|прежде всего
+fir d'éischt|сначала
+als éischt|первым делом, первым
+als alleréischt|самым первым делом
+fir d'lescht|в последний раз
+op eemol|вдруг, сразу
+op d'mannst|как минимум
+am fong|вообще-то, в сущности
+am ufank|вначале
+am léifsten|охотнее всего
+am viraus|заранее
+am ament|сейчас
+de moment|сейчас, пока
+ee moment|одну минуту
+an der lescht|в последнее время
+an zukunft|в будущем
+an zwar|а именно
+a sou weider|и так далее
+a sou|а, вот как
+an der rei|хорошо, в порядке
+nach ëmmer|всё ещё
+nach net|ещё не
+nach ni|ещё никогда
+nach eng kéier|ещё раз
+nach emol|ещё раз
+déi nächst kéier|в следующий раз
+d'nächst kéier|в следующий раз
+déi éischt kéier|в первый раз
+déi alleréischt kéier|в самый первый раз
+eng kéier|однажды, когда-нибудь; один раз
+an enger kéier|за один раз
+net méi|больше не
+ni méi|больше никогда
+näischt méi|больше ничего
+net nëmmen|не только
+guer net|совсем не
+guer kee|совсем никакой
+guer keen|совсем никакой
+e bëssen|немного
+e bësse|немного
+e puer mol|несколько раз
+e puer|несколько
+ganz gär|с удовольствием; очень любить
+gär geschitt|не за что
+et gëtt|есть, имеется
+gëtt et|есть, имеется
+et ginn|есть, имеются
+et gi|есть, имеются
+ginn et|есть, имеются
+et gouf|было, имелось
+gouf et|было, имелось
+goufen et|были, имелись
+deet mer leed|мне жаль
+deet mir leed|мне жаль
+deet eis leed|нам жаль
+et freet mech|рад, очень приятно
+freeë mech|радуюсь, жду с нетерпением
+wat ass lass|что случилось?
+wéi geet et|как дела?
+geet et dir gutt|у тебя всё хорошо?
+haut de moien|сегодня утром
+haut de moie|сегодня утром
+muer de moien|завтра утром
+muer de moie|завтра утром
+gëschter owend|вчера вечером
+gëschter mëtteg|вчера днём
+de mëtteg|сегодня днём
+de mueren|сегодня утром
+de weekend|в эти выходные
+d'lescht joer|в прошлом году
+d'lescht woch|на прошлой неделе
+d'nächst joer|в следующем году
+d'nächst woch|на следующей неделе
+dëst joer|в этом году
+dës woch|на этой неделе
+wat fir|какой, что за
+wéi vill|сколько
+wéi laang|как долго
+wéi oft|как часто
+wéi eng|какие, какая
+vu wou|откуда
+bei mech heem|ко мне домой
+op d'welt komm|родился
+soen bescheed|сообщить
+bescheed soen|сообщить
+so bescheed|дай знать
+zu häerz huelen|принять к сведению
+e kapp maachen|ломать голову
+am mëttelpunkt|в центре внимания
+an der reklamm|со скидкой, по акции
+op der plaz|на месте
+op dëser plaz|здесь, в этом месте
+mat der post|по почте
+op der sich no|в поисках
+mat hëllef vun|с помощью
+a form vun|в виде
+net a form|не в форме
+esou séier wéi méiglech|как можно скорее
+eng hallef stonn|полчаса
+eng véierelstonn|четверть часа
+recht hunn|быть правым
+hues de recht|ты прав
+hues du recht|ты прав
+du hues recht|ты прав
+keng suerg|не волнуйся
+keng loscht|нет желания
+krank ginn|заболеть; заболели
+grouss gi|вырасти
+a rou|спокойно
+ëm hëllef|о помощи
+dat heescht|то есть, это значит
+dat stëmmt|верно
+villmools merci|большое спасибо
+merci villmools|большое спасибо
+op lëtzebuerg|в Люксембург
+zu lëtzebuerg|в Люксембурге
+am dag|днём, в течение дня
+e samschdeg|в субботу
+compte courant|текущий счёт
+carte d'identité|удостоверение личности
+certificat de résidence|справка о месте жительства
+congé de maternité|декретный отпуск
+permis de travail|разрешение на работу
+déclaration de perte|заявление о потере
+declaration de perte|заявление о потере
+carnet d'entretien|сервисная книжка
+home office|работа из дома
+grouss vakanz|летние каникулы
+ëm déi|примерно, около
+näischt ze dinn|не имеет отношения
+eppes guddes|что-нибудь вкусное
+eppes flottes|что-нибудь приятное
+eppes schéines|что-нибудь красивое
+hätt gär|хотел бы
+hätte gär|хотели бы
+géif gär|хотел бы
+géif ech gär|я хотел бы
+méi wéi|больше чем
+esou wéi|так, как
+bis dann|пока, до встречи
+bis elo|до сих пор
+vun doheem|из дома
+mee so|скажи-ка
+eng hand|рука; помощь
+u sech|сам по себе
+an engems|заодно
+en tour maachen|пройтись
+kommissioune maachen|ходить за покупками
+kommissioun maache|ходить за покупками
+eidel ze maachen|опустошить, вынести
+propper halen|держать в чистоте
+wéi hunn|болит
+rechnen mat|ожидать`;
+
+/* ================= WORDS: a tap on a word shows what it means; it can be kept and learned later ================= */
+let GLX=null;
+const glKey=s=>s.toLowerCase().replace(/[’‘`]/g,"'"),isN=e=>/^[mfnpg]$/.test(e.c),isV=e=>/^[hs]$/.test(e.c);
+function glx(){
+  if(GLX)return GLX;const F=new Map(),M=new Map(),put=(s,e)=>{const k=glKey(s),a=F.get(k);if(!a)F.set(k,[e]);else if(!a.includes(e))a.push(e);};
+  GL_RAW.split('\n').forEach(l=>{const [w,c,x,r,f]=l.split('|'),e={w,c,x,r};M.set(w,M.get(w)&&!isV(e)?M.get(w):e);put(w,e);if(x)x.split('/').forEach(y=>put(y,e));if(f)f.split(',').forEach(y=>put(w.slice(0,parseInt(y[0],36))+y.slice(1),e));
+    if(c==='a')['en','er','em','t','es','st','sten','ster'].forEach(y=>put(w+y,e));});
+  return GLX={F,M,X:EX_RAW.split('\n').map(l=>{const i=l.indexOf('|');return {k:l.slice(0,i).split(' '),s:l.slice(0,i),r:l.slice(i+1)};})};
+}
+/* a final n is often left out (Eifeler Reegel), so it is tried as well */
+const glFind=t=>{const F=glx().F,k=glKey(t);return F.get(k)||F.get(k+'n')||[];};
+const glArt=e=>e.c==='m'?(/^[aeiouäëéöühndtz]/i.test(e.w)?'den ':'de '):/^[fnp]$/.test(e.c)?"d'":'';
+const glShow=e=>glArt(e)+e.w;
+function glNote(e){
+  if(isN(e))return [{m:tx('м. р.','m.'),f:tx('ж. р.','f.'),n:tx('ср. р.','n.'),p:tx('мн. ч.','Pl.'),g:tx('название','Numm')}[e.c],e.x&&e.x!==e.w?tx('мн. ','Pl. ')+e.x:e.x?tx('мн. так же','Pl. d\'selwecht'):''].filter(Boolean).join(' · ');
+  return isV(e)&&e.x&&e.x!==e.w?(e.c==='s'?'ass ':'huet ')+e.x:'';
+}
+/* splits a phrase into words that can be tapped; T: the words with their article mark and the ends of clauses */
+function wordy(box,s){
+  const T=[],re=/([dzs]['’])?([a-zà-ÿ]+(?:-[a-zà-ÿ]+)*)/gi;let at=0,m;
+  while((m=re.exec(s))){if(m.index>at)box.append(s.slice(at,m.index));const b=el('span','w',m[0]);b.dataset.k=T.length;box.append(b);at=m.index+m[0].length;T.push({pre:m[1]||'',w:m[2],end:/^\s*([.,!?:;…–—)“"]|$)/.test(s.slice(at))});}
+  if(at<s.length)box.append(s.slice(at));return T;
+}
+const PART=new Set('op un aus mat vir of an eraus eran heem zou ëm no fort laanscht iwwreg duer ewech erëm lass wéi bei schwéier fräi schif zréck'.split(' ')),LINKW=new Set('a an oder mee fir wann wa datt dass well bis als wéi'.split(' '));
+/* dictionary entries for the word k of a phrase, the most likely first */
+function lookWord(T,k){
+  const M=glx().M,t=T[k].w,cap=/^[A-ZÀ-Ý]/.test(t),mid=k>0||!!T[k].pre,lo=t.toLowerCase();let l=[...glFind(t)];
+  if(cap&&mid){const n=l.filter(isN);if(n.length)l=n;}else if(!cap){const n=l.filter(e=>!isN(e));if(n.length)l=n;}
+  l.sort((a,b)=>(glKey(b.w)===glKey(t))-(glKey(a.w)===glKey(t)));
+  /* parted verbs: "steet … op" is opstoen, "fänkt … un" is ufänken */
+  const join=(p,v)=>M.get(p+v.w)||(/n$/.test(p)?M.get(p.slice(0,-1)+v.w):null),last=j=>PART.has(T[j].w.toLowerCase())&&(T[j].end||j===T.length-1||LINKW.has(T[j+1].w.toLowerCase())),first=s=>{l=[s,...l.filter(x=>x!==s)];};
+  l.filter(isV).forEach(v=>{for(let j=k+1;j<T.length;j++)if(last(j)){const s=join(T[j].w.toLowerCase(),v);if(s){first(s);break;}}});
+  if(last(k))for(let j=k-1;j>=0;j--){const s=glFind(T[j].w).filter(isV).map(v=>join(lo,v)).find(Boolean);if(s){first(s);break;}}
+  return l.slice(0,3);
+}
+/* set expressions around the word k */
+function lookExpr(T,k){
+  const n=T.map(x=>glKey(x.pre+x.w)),out=[];
+  glx().X.forEach(x=>{const m=x.k.length;for(let i=Math.max(0,k-m+1);i<=k&&i+m<=n.length;i++)if(x.k.every((y,j)=>n[i+j]===y)){out.push(x);break;}});
+  out.sort((a,b)=>b.k.length-a.k.length);return out.filter((x,i)=>!out.slice(0,i).some(y=>(' '+y.s+' ').includes(' '+x.s+' '))).slice(0,2);
+}
+/* the word alone, spoken in the LOD; homonyms are numbered there, so the next number is tried when a recording is missing */
+const wA=new Audio();let wTry=null;
+wA.addEventListener('error',()=>{const t=wTry;if(!t)return;if(t.n<3){t.n++;wPlay();}else{wTry=null;t.fail&&t.fail();}});
+function wPlay(){const t=wTry;wA.src='https://lod.lu/uploads/AAC/'+t.id+t.n+'.m4a';const r=wA.play();if(r&&r.catch)r.catch(()=>{});}
+function sayWord(l,fail){stopSound();stopSeg();try{pA.pause();}catch(e){}wTry={id:l.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),n:1,fail:fail||(()=>toast(tx('Записи этого слова нет или словарь LOD не отвечает','Dëst Wuert huet keng Opnam oder den LOD äntwert net')))};wPlay();}
+
+/* ---- phrases: a free online translator (MyMemory); every phrase is asked for once and then kept on the phone ---- */
+const TRURL='https://api.mymemory.translated.net/get?langpair=lb%7Cru&q=',TRKEY='wuertbuerg.tr';
+let TRC=null,trT=0;const trWait=new Map();
+const trc=()=>{if(!TRC){try{TRC=JSON.parse(localStorage.getItem(TRKEY)||'{}')||{};}catch(e){TRC={};}}return TRC;};
+const trKey=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length.toString(36);};
+const trHas=s=>trc()[trKey(s)]||'',trLim=()=>store.trStop&&Date.now()<store.trStop;
+function trGet(s){
+  const c=trHas(s);if(c)return Promise.resolve(c);if(trLim())return Promise.reject(new Error('limit'));if(trWait.has(s))return trWait.get(s);
+  const p=fetch(TRURL+encodeURIComponent(s)+(store.trMail?'&de='+encodeURIComponent(store.trMail):'')).then(async r=>{
+    let j=null;try{j=await r.json();}catch(e){}const t=String(j&&j.responseData&&j.responseData.translatedText||'');
+    if(r.status===429||/MYMEMORY WARNING|ALL AVAILABLE FREE TRANSLATIONS/i.test(t)){const h=t.match(/(\d+)\s*HOUR/i),m=t.match(/(\d+)\s*MINUTE/i);store.trStop=Date.now()+Math.min(24*60,(h?+h[1]*60:h||m?0:60)+(m?+m[1]:0)+1)*6e4;save();throw new Error('limit');}
+    if(!r.ok||!j||+j.responseStatus!==200||!t.trim())throw new Error('net');
+    const x=(new DOMParser().parseFromString(t,'text/html').body.textContent||'').trim();trc()[trKey(s)]=x;clearTimeout(trT);trT=setTimeout(()=>{try{localStorage.setItem(TRKEY,JSON.stringify(TRC));}catch(e){}},300);return x;
+  }).finally(()=>trWait.delete(s));
+  trWait.set(s,p);return p;
+}
+/* the lines under the phrases are filled as they come into view */
+function trLines(P,on){
+  const U=P.U0;if(!U)return;P.box.classList.toggle('tron',on);if(P.io){P.io.disconnect();P.io=null;}if(!on)return;
+  U.forEach(u=>{const r=trHas(u.s);if(r)u.tr.textContent=r;});const q=[];let run=0,bad=0;
+  const stop=e=>{q.length=0;if(P.io){P.io.disconnect();P.io=null;}trMsg(P,e);};
+  const work=async()=>{run++;while(q.length&&PP===P&&P.U0===U){const u=q.shift();try{u.tr.textContent=await trGet(u.s);bad=0;}catch(e){if(e.message==='limit'||++bad>2){stop(e.message==='limit'?'limit':'net');break;}}}run--;};
+  if(trLim()&&U.some(u=>!u.tr.textContent))return trMsg(P,'limit');trMsg(P,'');
+  P.io=new IntersectionObserver(l=>{l.forEach(x=>{if(!x.isIntersecting)return;const u=U[+x.target.dataset.i];P.io&&P.io.unobserve(x.target);if(!u.tr.textContent&&!q.includes(u))q.push(u);});while(run<2&&q.length)work();},{root:$('potO'),rootMargin:'150px 0px 500px 0px'});
+  U.forEach(u=>{if(!u.tr.textContent)P.io.observe(u.el);});
+}
+function trMsg(P,k){
+  const m=P.trm;if(!m)return;m.innerHTML='';m.hidden=!k;if(!k)return;
+  m.append(el('p','hint',k==='net'?tx('Перевод фраз не загрузился: нужен интернет. Слова переводятся и без него, нажми на слово.',"D'Iwwersetzung vun de Sätz ass net gelueden: du brauchs Internet. D'Wierder ginn och ouni Internet, tipp op e Wuert.")
+    :tx('Перевод фраз на сегодня закончился: у бесплатного переводчика MyMemory есть дневной лимит. Остальные фразы появятся завтра, а слова переводятся и так: нажми на слово.',"D'Iwwersetzung vun de Sätz ass fir haut opgebraucht: de gratis Iwwersetzer MyMemory huet eng Limitt pro Dag. Déi aner Sätz komme muer, d'Wierder ginn och esou: tipp op e Wuert.")));
+  if(k!=='limit'||store.trMail)return;
+  const f=el('div','row'),i=el('input','tin'),b=el('button','btn slim',tx('Сохранить','Späicheren'));i.type='email';i.autocomplete='email';i.placeholder='E-Mail';i.setAttribute('aria-label','E-Mail');
+  b.onclick=()=>{const v=i.value.trim();if(!/^\S+@\S+\.\S+$/.test(v))return i.focus();store.trMail=v;store.trStop=0;save();trLines(P,true);};f.append(i,b);
+  m.append(el('p','hint',tx('По желанию можно указать e-mail: тогда лимит в 10 раз больше. Адрес уйдёт только в MyMemory вместе с фразами.','Wann s de wëlls, gëff eng E-Mail un: da ass d\'Limitt 10 Mol méi grouss. D\'Adress geet nëmme bei MyMemory.')),f);
+}
+
+/* ---- the card of a word at the bottom of the screen ---- */
+let WS=null;
+function wsBox(){let e=$('wS');if(!e){e=el('div','wsheet');e.id='wS';e.hidden=true;e.setAttribute('role','dialog');document.body.appendChild(e);}return e;}
+function wsClose(){const e=$('wS');if(e)e.hidden=true;document.body.classList.remove('wsopen');if(WS&&WS.el)WS.el.classList.remove('sel');WS=null;}
+const wsBtn=(t,l,fn,c)=>{const b=el('button','btn slim'+(c?' '+c:''),t);b.type='button';if(l)b.setAttribute('aria-label',l);b.onclick=()=>fn(b);return b;};
+/* one line: the word, its grammar, the translation, its sound and the button that keeps it */
+function wsRow(o,w,note,r,l){
+  const d=el('div','wsr'),t=el('div','wst'),h=el('div');h.append(el('b','',w));if(note)h.append(' ',el('em','',note));t.append(h,el('span','',r));d.append(t);
+  if(l)d.append(wsBtn('▶',tx('Послушать слово',"D'Wuert lauschteren"),()=>sayWord(l)));
+  const add=wsBtn('','',b=>{if(myGet(w))myDel(w);else{myAdd({w,r,g:note,l:l||'',s:o.s,p:o.p,a:o.a,d:o.d});toast(tx('Добавлено: ','Agedroen: ')+w+' · '+tx('слов: ','Wierder: ')+myL().length);}draw();myMark();}),draw=()=>{const on=!!myGet(w);add.textContent=on?'✓':'+';add.classList.toggle('primary',!on);add.setAttribute('aria-label',on?tx('Убрать из моих слов','Aus menge Wierder läschen'):tx('Добавить в мои слова','Bei meng Wierder setzen'));};draw();d.append(add);return d;
+}
+/* o: T, k: the words and the tapped one; s: the phrase; el: the tapped element; ru: its translation if known; play, next: sound; p, a, d: episode and time */
+function wsOpen(o){
+  const b=wsBox();if(WS&&WS.el)WS.el.classList.remove('sel');WS=o;if(o.el)o.el.classList.add('sel');b.innerHTML='';b.setAttribute('aria-label',tx('Перевод слова','Iwwersetzung vum Wuert'));
+  const l=el('div','wsl'),x=wsBtn('×',tx('Закрыть','Zoumaachen'),wsClose,'wsx');
+  if(o.k!=null){
+    const t=o.T[o.k],es=lookWord(o.T,o.k),ex=lookExpr(o.T,o.k);
+    ex.forEach(e=>l.append(wsRow(o,e.s,tx('выражение','Ausdrock'),e.r,'')));es.forEach(e=>l.append(wsRow(o,glShow(e),glNote(e),e.r,e.w)));
+    if(!es.length&&!ex.length){const w=el('div','wsr'),d=el('div','wst');d.append(el('div','',''),el('span','',tx("Ищу перевод…","Ech sichen d'Iwwersetzung…")));d.firstChild.append(el('b','',t.w));w.append(d);l.append(w);
+      const say=s=>{if(WS===o)d.lastChild.textContent=s;};
+      trGet(t.w).then(r=>{if(WS!==o)return;if(!/[а-яё]/i.test(r))return say(tx('Похоже на имя или название.','Gesäit aus wéi en Numm.'));w.replaceWith(wsRow(o,t.w,tx('автоперевод','automatesch iwwersat'),r.replace(/[.]$/,''),''));}).catch(e=>say(e.message==='limit'?tx('Слова нет в словарике, а лимит переводчика на сегодня закончился.','Dëst Wuert ass net am Wierderbuch, an d\'Limitt vum Iwwersetzer ass fir haut opgebraucht.'):tx('Слова нет в словарике. Для перевода нужен интернет.','Dëst Wuert ass net am Wierderbuch. Fir d\'Iwwersetzung brauchs du Internet.')));}
+  }
+  const p=el('p','wsp',o.ru||trHas(o.s)||'');if(!p.textContent){p.textContent='…';trGet(o.s).then(r=>{p.textContent=r;}).catch(()=>p.remove());}
+  const r=el('div','row');if(o.play)r.append(wsBtn(tx('▶ Фраза','▶ Saz'),'',()=>o.play()));if(o.next)r.append(wsBtn(tx('Дальше ▶','Weider ▶'),'',()=>{const n=o.next;wsClose();n();},'primary'));
+  b.append(x,l,p);if(r.children.length)b.append(r);b.hidden=false;b.scrollTop=0;document.body.classList.add('wsopen');
+  /* the tapped word must not disappear behind the card */
+  if(o.el&&o.scroll){const h=o.el.getBoundingClientRect().bottom-(b.getBoundingClientRect().top-14);if(h>0)o.scroll.scrollBy({top:h,behavior:'smooth'});}
+}
+/* a phrase in a task or a result: a tap on a word opens the card */
+function wordLine(tag,cls,s,o){const e=el(tag,cls),T=wordy(e,s);e.classList.add('wl');e.onclick=v=>{const w=v.target.closest('.w');if(w)wsOpen({...o,T,k:+w.dataset.k,s,el:w,scroll:$('tqBody')});};return e;}
+
+/* ================= MY WORDS: list, repetition ================= */
+const myL=()=>store.my||(store.my=[]),myGet=w=>myL().find(x=>x.w===w),myBox=x=>P(x.w)||{b:0,due:0,wr:0,n:0};
+function myAdd(o){if(!o.w||!o.r||myGet(o.w))return false;const x={w:o.w,r:o.r,t:Date.now()};['g','l','s','sr'].forEach(k=>{if(o[k])x[k]=o[k];});if(o.p&&o.a!=null){x.p=o.p.id||o.p;x.a=o.a;x.d=o.d;}myL().push(x);mySync();dayAdd('my');save();return true;}
+function myDel(w){store.my=myL().filter(x=>x.w!==w);const x=store.prog[w];if(x&&!x.n)delete store.prog[w];mySync();save();}
+/* the own words take part in the other modes too */
+function mySync(){for(let i=ALLW.length-1;i>=0;i--)if(ALLW[i].my)ALLW.splice(i,1);const has=new Set(ALLW.map(x=>x.w));myL().forEach(x=>{if(!has.has(x.w))ALLW.push({w:x.w,t:x.r,c:posRu(x.w,x.r),my:1});});}
+function myDeck(){const m=myL().map(x=>ALLW.find(y=>y.w===x.w)).filter(Boolean);return m.length>=12?m:[...m,...shuffle(MINEPLUS.filter(x=>!m.includes(x))).slice(0,12-m.length)];}
+const myDue=()=>{const n=Date.now();return myL().filter(x=>{const b=myBox(x);return b.n&&b.b<5&&b.due<=n;});},myNew=()=>myL().filter(x=>!myBox(x).n);
+const mySub=()=>{const n=myL().length,d=myDue().length+myNew().length;return n?tx('Слов: '+n+(d?' · повторить '+d:' · на сегодня всё'),'Wierder: '+n+(d?' · widderhuelen: '+d:' · fir haut fäerdeg')):tx('Нажми на слово в тексте выпуска и добавь','Tipp an enger Episod op e Wuert a setz et derbäi');};
+/* words of the text that are already kept get a dotted line */
+function myMark(){
+  const P=PP;if(!P||!P.U0)return;const S=new Set();myL().forEach(x=>S.add(glKey(x.l||x.w)));
+  P.U0.forEach(u=>u.el.querySelectorAll('.w').forEach(b=>{const t=u.T[+b.dataset.k];b.classList.toggle('my',S.size>0&&(S.has(glKey(t.w))||glFind(t.w).some(e=>S.has(glKey(e.w))&&(e.c!=='x'))));}));
+}
+const myEp=x=>x.p?POT[POTM.get(x.p)]||null:null,mySeg=x=>{const p=myEp(x);return p&&x.a!=null?{p,a:x.a,d:x.d}:null;};
+/* the word itself, or its phrase when the dictionary has no recording */
+function mySay(x){const g=mySeg(x),f=()=>{if(g)segPlay(g);};if(x.l)sayWord(x.l,f);else{stopSound();f();}}
+function showMy(back){
+  const bk=back||showMenu,box=potOpen(tx('Мои слова','Meng Wierder'));PP={back:bk,sec:0,min:0,my:1};const L=myL(),due=myDue().length,nw=myNew().length;
+  if(L.length){
+    const s=el('div','lvlkey');[[tx('повторить','widderhuelen'),due],[tx('новые','nei'),nw],[tx('выучено','geléiert'),L.filter(x=>myBox(x).b>=4).length]].forEach(([t,n])=>{const d=el('div');d.append(el('small','',t),el('b','',String(n)));s.append(d);});box.append(s);
+    const go=el('button','btn primary',due+nw?tx('Учить: ','Léieren: ')+Math.min(MYN,due+nw):tx('Повторить всё равно','Trotzdeem widderhuelen'));go.onclick=()=>startMy(!(due+nw),bk);if(!(due+nw))box.append(el('p','hint',tx('На сегодня всё повторено.','Fir haut ass alles widderholl.')));box.append(go);
+  }else box.append(el('p','planhow',tx('Пока пусто. Открой выпуск, нажми в тексте на незнакомое слово, потом на «+».','Nach eidel. Maach eng Episod op, tipp am Text op e Wuert, dat s de net kenns, an dann op „+“.')));
+  const f=el('div','lform myform'),a=el('input','tin'),b=el('input','tin'),ok=el('button','btn',tx('Добавить','Derbäisetzen')),m=el('p','hint');let E=null;[a,b].forEach(i=>{i.type='text';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;});a.placeholder=tx('слово по-люксембургски','Wuert op Lëtzebuergesch');b.placeholder=tx('перевод','Iwwersetzung');a.setAttribute('aria-label',a.placeholder);b.setAttribute('aria-label',b.placeholder);m.hidden=true;
+  a.oninput=()=>{const t=a.value.trim().replace(/^(de |den |d['’])/i,'');E=t.length>1?lookWord([{pre:'',w:t,end:true}],0)[0]||null:null;if(!b.dataset.own)b.value=E?E.r:'';};b.oninput=()=>{b.dataset.own=b.value?'1':'';};
+  ok.onclick=()=>{const w=a.value.trim(),r=b.value.trim();if(!w||!r){(w?b:a).focus();return;}const n=E?glShow(E):w;if(myGet(n)){m.textContent=tx('Уже есть: ','Schonn do: ')+n;m.hidden=false;return;}myAdd({w:n,r,g:E?glNote(E):'',l:E?E.w:''});toast(tx('Добавлено: ','Agedroen: ')+n);showMy(back);};
+  f.append(el('b','',tx('Добавить своё слово','Eegent Wuert derbäisetzen')),a,b,m,ok);box.append(f);
+  if(L.length){const l=el('div','eplist');[...L].reverse().forEach(x=>{const r=el('button','eprow myrow'),t=el('span');t.append(el('b','',x.w),el('small','',x.r));const v=myBox(x).b,e=el('em','l'+(v>=4?3:v>=2?2:v>=1?1:0),myBox(x).n?v+'/5':tx('новое','nei'));r.append(t,e);r.onclick=()=>myCard(x,back);l.append(r);});box.append(el('div','label',tx('Все слова: ','All Wierder: ')+L.length),l);}
+}
+/* one kept word: hear it, correct its translation, take it out */
+function myCard(x,back){
+  const b=wsBox();WS={};b.innerHTML='';b.setAttribute('aria-label',x.w);const h=el('div','wst'),t=el('div');t.append(el('b','',x.w));if(x.g)t.append(' ',el('em','',x.g));h.append(t);
+  const i=el('input','tin');i.type='text';i.value=x.r;i.setAttribute('aria-label',tx('Перевод','Iwwersetzung'));i.onchange=()=>{const v=i.value.trim();if(v&&v!==x.r){x.r=v;mySync();save();toast(tx('Перевод изменён','Iwwersetzung geännert'));}};
+  const r=el('div','row'),g=mySeg(x);if(x.l)r.append(wsBtn(tx('▶ Слово','▶ Wuert'),'',()=>sayWord(x.l)));if(g)r.append(wsBtn(tx('▶ Фраза','▶ Saz'),'',()=>{stopSound();segPlay(g);}));
+  r.append(wsBtn(tx('Удалить','Läschen'),'',()=>{myDel(x.w);wsClose();showMy(back);},'danger'));
+  b.append(wsBtn('×',tx('Закрыть','Zoumaachen'),()=>{i.blur();wsClose();showMy(back);},'wsx'),h,i);if(x.s)b.append(el('p','wsp',x.s));b.append(r);b.hidden=false;document.body.classList.add('wsopen');
+}
+/* ---- repetition: first the meaning, then the word, then the gap in its phrase, at last writing ---- */
+const MYN=10;let MQ=null;
+function startMy(any,back){
+  const L=myL();if(!L.length)return showMy(back);let q=[...myDue().sort((a,b)=>myBox(a).due-myBox(b).due),...myNew()];if(any&&!q.length)q=shuffle([...L]);
+  hideAll();MQ={q:q.slice(0,MYN).map(x=>({x})),n:Math.min(MYN,q.length),i:0,ok:0,bad:[],back,c:null};unlockSeg();
+  $('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Мои слова','Meng Wierder');$('tqTitleLb').textContent=tx('Повторение','Widderhuelung');myNext();
+}
+const myGap=x=>{if(!x.s)return null;const T=wordy(el('span'),x.s),k=x.l?T.findIndex((t,i)=>lookWord(T,i).some(e=>e.w===x.l)&&t.w.length>2):-1;return k>=0?{T,k}:null;};
+const myMode=x=>{const v=myBox(x),b=v.n?v.b:0;return b<=0?'see':b===1?'back':b===2?(myGap(x)?'gap':'back'):'type';};
+/* wrong answers of the same kind: near in meaning class for the translation, near in spelling for the word */
+function myOpts(x,f){
+  const e=x.l&&glx().M.get(x.l),right=f==='r'?x.r:x.w,out=[];if(!e)return shuffle([right,...distractors({w:x.w,t:x.r,c:posRu(x.w,x.r)},f==='r'?'t':'w',3)]);
+  const A=GL_RAW.split('\n').map(l=>{const [w,c,,r]=l.split('|');return {w,c,r};}).filter(y=>y.c===e.c&&y.w!==e.w&&y.r!==e.r&&!/^(часть глагола|артикль)/.test(y.r)),fl=flat(e.w);
+  (f==='r'?shuffle(A):A.map(y=>[lev(flat(y.w),fl)+Math.random()*1.5,y]).sort((a,b)=>a[0]-b[0]).map(y=>y[1])).forEach(y=>{const v=f==='r'?y.r:glShow(y);if(out.length<3&&v!==right&&!out.includes(v))out.push(v);});return shuffle([right,...out]);
+}
+function myNext(){
+  if(!MQ)return;if(!MQ.q.length)return myEnd();const c=MQ.c=MQ.q.shift(),x=c.x,m=c.m||myMode(x),body=$('tqBody'),g=mySeg(x);c.m=m;MQ.lock=false;body.innerHTML='';wsClose();
+  $('tqProg').style.width=(MQ.i/MQ.n*100)+'%';$('tqCount').textContent=Math.min(MQ.n,MQ.i+1)+'/'+MQ.n;
+  const card=el('div','tq');card.append(el('div','label',{see:tx('Выбери перевод',"Wiel d'Iwwersetzung"),back:tx('Как это по-люксембургски?','Wéi heescht dat op Lëtzebuergesch?'),gap:tx('Какое слово пропущено?','Wat fir e Wuert feelt?'),type:tx('Напиши по-люксембургски','Schreif et op Lëtzebuergesch')}[m]));
+  const done=(ok,right,given,soft)=>myAnswer(ok,right,given,soft);
+  const opts=(l,right)=>{const o=el('div','opts one');l.forEach(v=>{const b=el('button','opt',v);b.onclick=()=>{if(MQ.lock)return;const ok=v===right;b.classList.add(ok?'ok':'bad');if(!ok)[...o.children].forEach(z=>{if(z.textContent===right)z.classList.add('ok');});done(ok,right,v);};o.append(b);});return o;};
+  if(m==='see'){card.append(el('div','tqq',x.w));if(x.g)card.append(el('div','qsub',x.g));const r=el('div','playrow');if(x.l)r.append(wsBtn(tx('▶ Слово','▶ Wuert'),'',()=>mySay(x)));if(g)r.append(wsBtn(tx('▶ Фраза','▶ Saz'),'',()=>{stopSound();segPlay(g);}));card.append(r);body.append(card);if(x.s)body.append(el('p','myph',x.s));body.append(opts(myOpts(x,'r'),x.r));mySay(x);}
+  else if(m==='back'){card.append(el('div','tqq',x.r));body.append(card,opts(myOpts(x,'w'),x.w));}
+  else if(m==='gap'){const G=myGap(x),t=G.T[G.k],line=el('div','gapline pk'),i=wordPos(x.s,G.k);line.append(x.s.slice(0,i),t.pre,el('span','ghole','?'),x.s.slice(i+t.pre.length+t.w.length));if(g){const r=el('div','playrow'),a=el('button','btn primary playb',tx('▶ Послушать','▶ Lauschteren'));a.onclick=()=>segPlay(g);r.append(a);card.append(r,audioErr());}
+    const pool=[...DTOK,...glx().F.keys()].map(w=>w.replace(/^[dzs]['’]/i,'')).filter(w=>/^[a-zà-ÿ-]{3,}$/i.test(w)),cap=/^[A-ZÀ-Ý]/.test(t.w),o=soundAlikes(t.w,cap?pool.concat(GL_RAW.split('\n').map(l=>l.split('|')[0])):pool,3,3);body.append(card,line,opts(shuffle([t.w,...o]),t.w));if(g){stopSound();segPlay(g);}}
+  else{card.append(el('div','tqq',x.r));if(/^(d['’]|de |den )/i.test(x.w))card.append(el('div','qsub',tx('существительное, напиши с артиклем',"Substantiv, schreif et mam Artikel")));const F=typeForms(x.w),R=['exact','accent','typo','article'];
+    const w=inputRow(v=>{if(MQ.lock||!v.trim())return;let best=null;F.forEach(f=>{const z=match(v,f);if(z&&(!best||R.indexOf(z)<R.indexOf(best)))best=z;});w.inp.disabled=w.go.disabled=true;dk.disabled=true;done(!!best&&best!=='article',x.w,v,best&&best!=='exact');},tx('Пиши по-люксембургски','Schreif op Lëtzebuergesch')),dk=el('button','btn slim',tx('Не знаю','Ech weess et net'));
+    dk.onclick=()=>{if(MQ.lock)return;w.inp.disabled=w.go.disabled=true;dk.disabled=true;done(false,x.w,'—');};body.append(card,w.wrap,dk);setTimeout(()=>{if(MQ&&MQ.c===c)w.inp.focus();},60);}
+}
+const wordPos=(s,k)=>{const re=/([dzs]['’])?([a-zà-ÿ]+(?:-[a-zà-ÿ]+)*)/gi;let m,i=0;while((m=re.exec(s)))if(i++===k)return m.index;return 0;};
+function myAnswer(ok,right,given,soft){
+  const c=MQ.c,x=c.x,body=$('tqBody');MQ.lock=true;const g=mySeg(x);
+  if(!c.re){MQ.i++;if(ok)MQ.ok++;else MQ.bad.push(x);bump(x.w,ok);}
+  if(!ok)MQ.q.splice(Math.min(3,MQ.q.length),0,{x,m:c.m,re:1});
+  logA('мои слова · '+{see:'смысл',back:'слово',gap:'в фразе',type:'написать'}[c.m],c.m==='gap'?x.s:c.m==='see'?x.w:x.r,right,given,ok);save();
+  const r=el('div','tres dres '+(ok?'ok':'bad')),h=el('div','tfull',x.w);r.append(el('div','label',ok?(soft?tx('Верно, проверь написание','Richteg, kuck d\'Schreifweis'):tx('Верно','Richteg')):tx('Не то','Net richteg')),h);if(x.g)r.append(el('small','myg',x.g));r.append(el('small','tfullru',x.r));
+  if(x.s){r.append(wordLine('p','myph',x.s,{p:myEp(x),a:x.a,d:x.d,play:g?()=>{stopSound();segPlay(g);}:null}));const t=el('small','myg',trHas(x.s));r.append(t);}
+  const row=el('div','playrow');if(x.l)row.append(wsBtn(tx('▶ Слово','▶ Wuert'),'',()=>mySay(x)));if(g)row.append(wsBtn(tx('▶ Фраза','▶ Saz'),'',()=>{stopSound();segPlay(g);}));if(row.children.length)r.append(row);
+  const nx=el('button','btn primary tnext',tx('Далее →','Weider →'));nx.onclick=myNext;body.append(r,nx);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();body.scrollTop=body.scrollHeight;$('tqProg').style.width=(MQ.i/MQ.n*100)+'%';
+  if(c.m!=='see'&&c.m!=='gap')mySay(x);
+}
+function myEnd(){
+  stopSound();stopSeg();planSync();const Q=MQ,body=$('tqBody'),left=myDue().length+myNew().length;MQ={back:Q.back,end:1};body.innerHTML='';$('tqProg').style.width='100%';$('tqCount').textContent='';
+  const r=el('div','tres');r.append(el('div','label',tx('Раунд окончен','Ronn eriwwer')),el('div','tfull',tx('Верно: '+Q.ok+' из '+Q.n,'Richteg: '+Q.ok+' '+vun(Q.n))),el('small','tfullru',left?tx('Сегодня ещё: '+left,'Haut nach: '+left):tx('На сегодня всё. Слова вернутся, когда придёт время их повторить.','Fir haut fäerdeg. D\'Wierder komme rëm, wann et Zäit ass.')));body.append(r);
+  if(Q.bad.length){const l=el('div','pwords pwbox');Q.bad.forEach(x=>l.append(el('b','',x.w),el('span','',x.r)));body.append(el('div','label',tx('Ещё не держатся','Nach net sécher')),l);}
+  const row=el('div','row'),a=el('button','btn',tx('К моим словам','Zréck bei meng Wierder')),b=el('button','btn primary',tx('Ещё раунд','Nach eng Ronn'));a.onclick=()=>showMy(Q.back);b.onclick=()=>startMy(!left,Q.back);row.append(a,b);body.append(row);body.scrollTop=0;
+}
+$('goMy').onclick=()=>showMy();mySync();
+
 /* ================= EPISODES: player, questions, week playlist, library ================= */
 const potStore=()=>store.pot||(store.pot={});
 const potRes=id=>{const x=potStore()[id];return x&&x.l?x.l:null;};
@@ -5744,11 +7955,17 @@ function mediaInfo(p){
     const h={play:()=>pPlay(),pause:()=>pA.pause(),seekbackward:()=>pSeek(-10),seekforward:()=>pSeek(10),nexttrack:PP&&PP.week?()=>wkStep(1):null,previoustrack:PP&&PP.week?()=>wkStep(-1):null};
     Object.entries(h).forEach(([k,f])=>{try{navigator.mediaSession.setActionHandler(k,f);}catch(e){}});}catch(e){}
 }
-function pSeek(d){try{pA.currentTime=Math.max(0,Math.min(pDur()-.5,pA.currentTime+d));}catch(e){}pDraw();}
+function pSeek(d){if(PP)PP.stop=0;try{pA.currentTime=Math.max(0,Math.min(pDur()-.5,pA.currentTime+d));}catch(e){}pDraw();}
 /* jump to a place and play from there, also when the recording has not been opened yet */
 function pGoTo(t){if(!PP)return;PP.hold=-1e9;const go=()=>{try{pA.currentTime=Math.max(0,t);}catch(e){}};pLoad(PP.p);if(pA.readyState>0)go();else pA.addEventListener('loadedmetadata',go,{once:true});pPlay();}
+/* one phrase, then a pause: for reading what it means */
+function playOnce(u){
+  if(!PP||u.a==null)return;const P=PP,end=P.stop=u.a+u.d+.2;pGoTo(u.a-.15);
+  const iv=setInterval(()=>{if(PP!==P||P.stop!==end)return clearInterval(iv);if(!pA.paused&&!pA.seeking&&pA.currentTime>=end&&pA.currentTime<end+3){clearInterval(iv);P.stop=0;pA.pause();}},50);
+}
 /* once more the phrase that is being said; pressed again at once: the one before it */
 function pAgain(){
+  if(PP)PP.stop=0;
   const T=PP&&PP.T;if(!T)return pSeek(-10);const t=pA.currentTime;let k=-1;T.forEach((x,i)=>{if(x&&x[0]<=t-.9)k=i;});
   if(k<0)return pGoTo(0);pGoTo(T[k][0]-.15);
 }
@@ -5773,16 +7990,16 @@ function playerBar(){
   const r1=el('div','prow'),bk=el('button','btn slim','−10'),go=el('button','btn primary','▶'),fw=el('button','btn slim','+10'),sp=el('button','btn slim');go.id='pGo';
   fw.setAttribute('aria-label',tx('Вперёд на 10 секунд','10 Sekonnen no vir'));
   const spT=()=>{sp.textContent=({1:'1×','0.85':'0,85×','0.7':'0,7×'})[store.pSpeed||1];sp.setAttribute('aria-label',tx('Скорость','Vitess')+' '+sp.textContent);};spT();
-  bk.id='pBk';bk.onclick=pAgain;fw.onclick=()=>pSeek(10);go.onclick=()=>pA.paused?pPlay(PP.cur):pA.pause();
+  bk.id='pBk';bk.onclick=pAgain;fw.onclick=()=>pSeek(10);go.onclick=()=>{PP.stop=0;pA.paused?pPlay(PP.cur):pA.pause();};
   sp.onclick=()=>{const l=[1,.85,.7],i=l.indexOf(store.pSpeed||1);store.pSpeed=l[(i+1)%3];save();pA.defaultPlaybackRate=pA.playbackRate=store.pSpeed;spT();};
   r1.append(bk,go,fw,sp);
-  const r2=el('div','prow2'),rg=el('input'),tm=el('span');rg.type='range';rg.id='pPos';rg.min=0;rg.step=1;rg.value=0;rg.setAttribute('aria-label',tx('Место в записи','Plaz an der Opnam'));tm.id='pTime';rg.oninput=()=>{try{pA.currentTime=+rg.value;}catch(e){}};r2.append(rg,tm);
+  const r2=el('div','prow2'),rg=el('input'),tm=el('span');rg.type='range';rg.id='pPos';rg.min=0;rg.step=1;rg.value=0;rg.setAttribute('aria-label',tx('Место в записи','Plaz an der Opnam'));tm.id='pTime';rg.oninput=()=>{PP.stop=0;try{pA.currentTime=+rg.value;}catch(e){}};r2.append(rg,tm);
   const er=el('p','fb no',tx('Звук не загрузился: нужен интернет. Внутри Claude он может быть закрыт, тогда открой приложение по ссылке GitHub.',"Den Toun ass net gelueden: du brauchs Internet. Am Claude kann den Toun gespaart sinn, da maach d'App iwwer de GitHub-Link op."));er.id='pErr';er.hidden=true;
   w.append(r1,r2,er);return w;
 }
 /* called whenever another screen opens */
 function leavePot(){
-  if(!PP)return;try{pA.pause();}catch(e){}
+  if(!PP)return;try{pA.pause();}catch(e){}if(PP.io)PP.io.disconnect();
   if(PP.week){const m=Math.round(PP.sec/60);if(m>=1)lisLog().push({t:Date.now(),src:'car',title:tx('выпуски недели',"Episode vun der Woch"),min:m});save();}
   if(PP.wl)try{PP.wl.release();}catch(e){}PP=null;
 }
@@ -5826,7 +8043,7 @@ function openEps(list,o){
   setEp(0,!!PP.week);
 }
 function setEp(i,play){
-  const P=PP,p=P.p=P.list[P.i=i];Object.assign(P,{plays:0,ans:[],done:false,txt:false,U:null,on:-1,hold:-1e9,el:{},T:potTimes(p)});
+  const P=PP,p=P.p=P.list[P.i=i];if(P.io)P.io.disconnect();Object.assign(P,{plays:0,ans:[],done:false,txt:false,U:null,U0:null,io:null,trm:null,stop:0,on:-1,hold:-1e9,el:{},T:potTimes(p)});wsClose();
   $('potH').textContent=p.t;$('potInf').textContent=potInfo(p)+(P.week?' · '+tx((i+1)+' из '+P.list.length,(i+1)+' '+vun(P.list.length)):'');
   $('pBk').textContent=P.T?'↺':'−10';$('pBk').setAttribute('aria-label',P.T?tx('Повторить фразу','Saz widderhuelen'):tx('Назад на 10 секунд','10 Sekonnen zréck'));
   pLoad(p);if(play){if(P.tab==='q')P.tab='text';pPlay();}pDraw();potTabs();potCont();
@@ -5838,7 +8055,7 @@ function potTabs(){
 }
 /* every tab is built once per episode, so that answers are not lost when the text is opened in between */
 function potCont(){
-  const P=PP,c=$('potCont'),t=P.tab;c.innerHTML='';if(!P.el[t]){P.el[t]=el('div','pcont');({text:epText,q:epQuest,w:epWords,l:epList})[t](P.el[t],P.p);}else if(t==='l'){P.el[t].innerHTML='';epList(P.el[t]);}
+  const P=PP,c=$('potCont'),t=P.tab;c.innerHTML='';wsClose();if(!P.el[t]){P.el[t]=el('div','pcont');({text:epText,q:epQuest,w:epWords,l:epList})[t](P.el[t],P.p);}else if(t==='l'){P.el[t].innerHTML='';epList(P.el[t]);}
   c.appendChild(P.el[t]);if($('potO').scrollTop>120)$('potO').scrollTop=0;if(t==='text')syncDraw(true);
 }
 $('potBack').onclick=()=>PP&&PP.back?PP.back():showListen();
@@ -5849,7 +8066,7 @@ function syncDraw(force){
   const P=PP;if(!P||!P.U||P.tab!=='text')return;const t=pA.currentTime+.15,U=P.U;let k=-1;
   for(let i=0;i<U.length;i++){if(U[i].a==null)continue;if(U[i].a<=t)k=i;else break;}
   if(k>=0&&t>U[k].a+U[k].d+3)k=-1;
-  if(k===P.on&&!force)return;if(P.on>=0)U[P.on].el.classList.remove('on');P.on=k;if(k<0)return;
+  if(k===P.on&&!force)return;if(P.on>=0)U[P.on].el.classList.remove('on');P.on=k;if(k<0)return;if(WS&&WS.u&&WS.u!==U[k]&&!P.stop&&!pA.paused)wsClose();
   const e=U[k].el;e.classList.add('on');if(pA.paused||performance.now()-P.hold<4000)return;
   const o=$('potO'),r=e.getBoundingClientRect(),top=$('pBar').getBoundingClientRect().bottom+16;
   if(r.top<top||r.bottom>o.clientHeight*.7)o.scrollTo({top:o.scrollTop+r.top-top-46,behavior:'smooth'});
@@ -5861,13 +8078,18 @@ async function epText(box,p){
   const link=(t,u)=>{const a=el('a','alink',t+' ↗');a.href=u;a.target='_blank';a.rel='noopener';box.appendChild(a);};
   if(n&&n.l.join(' ').length>700){
     PP.txt=true;const U=epPhrases(p,n.l),first=U.find(u=>u.a!=null),t=el('div','ptext');let ln=-1,e;
-    U.forEach(u=>{if(u.li!==ln){ln=u.li;e=el('p',first&&u.a==null&&!/[.!?…]$/.test(u.s)?'phead':'');if(u.who)e.append(el('b','',u.who+': '));t.appendChild(e);}
-      const s=u.el=el('span','',u.s);if(u.a!=null){s.className='pu';s.setAttribute('role','button');s.tabIndex=0;s.onclick=()=>pGoTo(u.a-.15);}e.append(s,' ');});
-    if(first){box.appendChild(el('p','hint',tx('Текст идёт за голосом. Нажми на фразу, и она прозвучит ещё раз. ↺ повторяет последнюю.','Den Text leeft mat der Stëmm. Tipp op e Saz, da kënnt en nach eng Kéier. ↺ widderhëlt de leschten.')));
-      if(first.a>8){const b=el('button','btn slim',tx('Вступление без текста. Сразу к тексту: '+mmss(first.a),'Intro ouni Text. Direkt bei den Text: '+mmss(first.a)));b.onclick=()=>pGoTo(first.a-.4);box.appendChild(b);}
+    U.forEach((u,i)=>{if(u.li!==ln){ln=u.li;e=el('p',first&&u.a==null&&!/[.!?…]$/.test(u.s)?'phead':'');if(u.who)e.append(el('b','',u.who+': '));t.appendChild(e);}
+      const s=u.el=el('span','pu');u.T=wordy(s,u.s);s.dataset.i=i;s.setAttribute('role','button');s.tabIndex=0;u.tr=el('span','pt');u.tr.lang='ru';e.append(s,u.tr,' ');});
+    /* a tap on a word: its card, and the phrase is said once more */
+    const open=(u,w)=>{if(!(WS&&WS.u===u))playOnce(u);wsOpen({u,T:u.T,k:w?+w.dataset.k:null,s:u.s,el:w||null,scroll:$('potO'),p,a:u.a,d:u.d,play:u.a!=null?()=>playOnce(u):null,next:u.a!=null?()=>{PP.stop=0;PP.hold=-1e9;pPlay(PP.cur);}:null});};
+    t.onclick=v=>{const q=v.target.closest('.pu');if(q)open(U[+q.dataset.i],v.target.closest('.w'));};t.onkeydown=v=>{const q=v.target.closest('.pu');if(q&&v.key==='Enter')open(U[+q.dataset.i],null);};
+    PP.U0=U;PP.box=t;const tr=el('div','nextrow');tr.append(el('span','',tx('Перевод фраз','Iwwersetzung')),segRow([['1',tx('Показать','Weisen')],['0',tx('Скрыть','Verstoppen')]],store.trOn===false?'0':'1',v=>{store.trOn=v==='1';save();trLines(PP,store.trOn);}));
+    PP.trm=el('div','trm');PP.trm.hidden=true;
+    box.appendChild(el('p','hint',first?tx('Текст идёт за голосом. Нажми на слово: увидишь перевод и ещё раз услышишь фразу. «+» добавит слово в твой список.',"Den Text leeft mat der Stëmm. Tipp op e Wuert: du gesäis d'Iwwersetzung an héiers de Saz nach eng Kéier. „+“ setzt d'Wuert op deng Lëscht."):tx('Нажми на слово, и увидишь перевод. «+» добавит его в твой список.',"Tipp op e Wuert, da gesäis de d'Iwwersetzung. „+“ setzt et op deng Lëscht.")));box.append(tr,PP.trm);
+    if(first){if(first.a>8){const b=el('button','btn slim',tx('Вступление без текста. Сразу к тексту: '+mmss(first.a),'Intro ouni Text. Direkt bei den Text: '+mmss(first.a)));b.onclick=()=>{PP.stop=0;pGoTo(first.a-.4);};box.appendChild(b);}
       PP.U=U;}
     box.appendChild(t);link(tx('Перевод на русский в Google','Iwwersetzung op Google Translate'),'https://translate.google.com/?sl=lb&tl=ru&op=translate&text='+encodeURIComponent(n.l.join('\n').slice(0,4500)));
-    box.appendChild(el('p','hint',tx('Текст: INLL, из описания выпуска.','Text: INLL, aus der Beschreiwung vun der Episod.')+(first?tx(' Время фраз: Sproochmaschinn (ZLS).',' Zäite vun de Sätz: Sproochmaschinn (ZLS).'):'')));syncDraw(true);
+    box.appendChild(el('p','hint',tx('Текст: INLL, из описания выпуска.','Text: INLL, aus der Beschreiwung vun der Episod.')+(first?tx(' Время фраз: Sproochmaschinn (ZLS).',' Zäite vun de Sätz: Sproochmaschinn (ZLS).'):'')+tx(' Перевод фраз: MyMemory, автоматический.',' Iwwersetzung vun de Sätz: MyMemory, automatesch.')));myMark();syncDraw(true);{const P=PP;requestAnimationFrame(()=>{if(PP===P&&P.U0===U)trLines(P,store.trOn!==false);});}
   }else if(n&&n.links.length){box.appendChild(el('p','hint',tx('Текст этого выпуска лежит на сайте INLL. Пароль не нужен: кнопка «access as guest».','Den Text vun dëser Episod ass um Site vum INLL. Du brauchs kee Passwuert: Knäppchen „access as guest“.')));n.links.slice(0,3).forEach(u=>link(tx('Текст на сайте INLL','Text um Site vum INLL'),u));}
   else if(n){box.appendChild(el('p','hint',tx('У этого выпуска текста нет. Его можно получить в LuxASR: включи выпуск рядом с микрофоном.','Dës Episod huet keen Text. Du kriss en mat LuxASR: spill d\'Episod nieft dem Mikro of.')));link('LuxASR',LK.asr);}
   else{box.appendChild(el('p','hint',tx('Текст не загрузился: нужен интернет. Он есть и в описании выпуска в Apple Podcasts.','Den Text ass net gelueden: du brauchs Internet. En ass och an der Beschreiwung op Apple Podcasts.')));link('Apple Podcasts',POTAPP);}
@@ -5893,7 +8115,14 @@ function epQuest(box,p){
     const dn=el('button','btn',PP.week?tx('Следующий выпуск','Nächst Episod'):tx('Готово','Fäerdeg'));dn.onclick=()=>PP.week?wkStep(1):PP.back();chk.replaceWith(r,phr(),dn);r.scrollIntoView({block:'center'});};
   box.append(qs,chk);
 }
-function epWords(box,p){box.appendChild(el('div','label',p.q.length?tx('Слова выпуска','Wierder vun der Episod'):tx('Слова по теме','Wierder zum Thema')));const g=el('div','pwords pwbox');p.w.forEach(([a,b])=>g.append(el('b','',a),el('span','',b)));box.appendChild(g);}
+function epWords(box,p){
+  box.appendChild(el('div','label',p.q.length?tx('Слова выпуска','Wierder vun der Episod'):tx('Слова по теме','Wierder zum Thema')));const g=el('div','pwbox pwadd'),W=p.w.map(([a,b])=>{const e=glFind(a.replace(/^(de |den |d['’])/i,'')).find(x=>glKey(glShow(x))===glKey(a)||glKey(x.w)===glKey(a));return {w:a,r:b,g:e?glNote(e):'',l:e?e.w:''};}),all=el('button','btn');
+  const draw=()=>{g.innerHTML='';W.forEach(x=>{const d=el('div','wsr'),t=el('div','wst'),h=el('div'),on=!!myGet(x.w);h.append(el('b','',x.w));if(x.g)h.append(' ',el('em','',x.g));t.append(h,el('span','',x.r));d.append(t);if(x.l)d.append(wsBtn('▶',tx('Послушать слово',"D'Wuert lauschteren"),()=>sayWord(x.l)));
+    d.append(wsBtn(on?'✓':'+',on?tx('Убрать из моих слов','Aus menge Wierder läschen'):tx('Добавить в мои слова','Bei meng Wierder setzen'),()=>{on?myDel(x.w):myAdd(x);draw();myMark();},on?'':'primary'));g.append(d);});
+    const n=W.filter(x=>!myGet(x.w)).length;all.textContent=n?tx('Добавить все: '+n,'All derbäisetzen: '+n):tx('Все слова в твоём списке','All Wierder sinn op denger Lëscht');all.disabled=!n;};
+  all.onclick=()=>{W.forEach(x=>myAdd(x));draw();myMark();toast(tx('Добавлено. Слов: ','Agedroen. Wierder: ')+myL().length);};draw();box.append(g,all);
+  const m=el('button','btn slim',tx('Мои слова','Meng Wierder'));m.onclick=()=>{const b=PP.back;showMy(()=>showEp(p,b,'w'));};box.append(m);
+}
 function epRow(p,fn){const r=potRes(p.id),u=(potStore()[p.id]||{}).u,b=el('button','eprow'),t=el('span');t.append(el('b','',p.t),el('small','',potInfo(p)));b.append(t,el('em',r?(r[0]/r[1]>=.8?'l3':r[0]/r[1]>=.5?'l2':'l1'):'',r?r[0]+'/'+r[1]:u!=null?u+'%':'▶'));b.onclick=fn;return b;}
 function epList(box){
   const l=el('div','eplist');PP.list.forEach((p,i)=>{if(i===PP.week)l.appendChild(el('div','label',tx('Повторение: прошлая неделя','Widderhuelung: déi lescht Woch')));const r=epRow(p,()=>{PP.tab='text';setEp(i,true);});r.setAttribute('aria-current',String(i===PP.i));l.appendChild(r);});
@@ -6023,7 +8252,7 @@ const LODS=(()=>{let g=0;const out=[];
     out.push({id,d:+d,h,g,raw,lb:end(raw.charAt(0).toUpperCase()+raw.slice(1)),ru:end(ru),n:raw.split(' ').length});});
   return out.sort((a,b)=>a.n-b.n||a.d-b.d);})();
 const LODM=new Map(LODS.map(p=>[p.id,p]));
-const lodUrl=p=>'https://lod.lu/uploads/examples/AAC/'+p.h.slice(0,2)+'/'+p.h+'.m4a';
+const lodUrl=(p,ogg)=>'https://lod.lu/uploads/examples/'+(ogg?'OGG':'AAC')+'/'+p.h.slice(0,2)+'/'+p.h+(ogg?'.ogg':'.m4a');
 
 /* ---- progress of a sentence: 0 new, 1 meaning understood, 2 built from words, 3+ word written ---- */
 const dst=()=>store.dict||(store.dict={});
@@ -6042,30 +8271,41 @@ function dictAcc(n){const a=(store.log||[]).filter(r=>r[1]===DLOG.build||r[1]===
 
 /* ---- sound ---- */
 const dA=new Audio();dA.preload='auto';try{dA.preservesPitch=true;dA.webkitPreservesPitch=true;}catch(e){}
-let dURL='';
+let dURL='',dCur=null,dTm=0;
 function dictPlay(p,slow){
-  const u=lodUrl(p),v=slow?.7:1;dA.defaultPlaybackRate=v;
+  if(dCur!==p){dCur=p;dTry=0;}
+  const u=lodUrl(p,dTry>1),v=slow?.7:1;dA.defaultPlaybackRate=v;
   if(dURL!==u){dURL=u;dA.src=u;}else{try{dA.currentTime=0;}catch(e){}}
   dA.playbackRate=v;const r=dA.play();if(r&&r.catch)r.catch(()=>{});
+  /* a recording that neither starts nor fails counts as broken after a while */
+  clearTimeout(dTm);dTm=setTimeout(()=>{if(dCur===p&&dURL===u&&!dA.paused&&dA.readyState<3&&DQ&&DQ.c&&DQ.c.p===p)dBad();},9000);
 }
 function stopSound(){try{dA.pause();}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
-/* the dictionary's site can fail for a while: one more try, then the round goes on with phrases from the episodes */
-let dTry=0,LODBAD=0;const lodDown=()=>LODBAD&&Date.now()-LODBAD<6e5;
-dA.addEventListener('error',()=>{
-  const c=DQ&&DQ.c;dURL='';if(c&&c.p&&dTry<1){dTry++;setTimeout(()=>{if(DQ&&DQ.c===c)dictPlay(c.p);},900);return;}
-  const m=$('dErr');if(m)m.hidden=false;if(c&&c.p){LODBAD=Date.now();const b=$('dSwap');if(b&&!DQ.lock)b.hidden=false;}
-});
-dA.addEventListener('playing',()=>{dTry=0;LODBAD=0;['dErr','dSwap'].forEach(i=>{const m=$(i);if(m)m.hidden=true;});});
+/* one recording of the dictionary can be broken, or its site can fail for a while. A recording gets three tries, then the task is
+   changed for another one and stays away for two weeks; after three different ones in a row the round goes on with phrases from the episodes */
+let dTry=0,dRow=[],LODBAD=0;const lodDown=()=>LODBAD&&Date.now()-LODBAD<6e5,badS=p=>{const b=store.badS&&store.badS[p.id];return !!b&&Date.now()-b<14*864e5;};
+function dBad(){
+  const p=dCur,c=DQ&&DQ.c;dURL='';if(!p)return;
+  if(dTry<2){dTry++;setTimeout(()=>{if(dCur===p&&!$('topicQ').hidden)dictPlay(p);},dTry===1?900:60);return;}
+  const live=c&&c.p===p&&!DQ.lock&&!DQ.fin;
+  if(!live||navigator.onLine===false){const m=$('dErr'),b=$('dSwap');if(m)m.hidden=false;if(b&&live)b.hidden=false;return;}
+  (store.badS||(store.badS={}))[p.id]=Date.now();dRow.push(p.id);
+  if(dRow.length>2){dRow.forEach(i=>delete store.badS[i]);dRow=[];LODBAD=Date.now();save();return swapToEp();}
+  save();DQ.q=DQ.q.filter(t=>t.p!==p);const S=dst(),l=LODS.filter(x=>(DTH==null||x.g===DTH)&&!badS(x)&&!DQ.q.some(t=>t.p===x)),n=l.filter(x=>!S[x.id]||S[x.id].b<=0).slice(0,8),x=rnd(n.length?n:l);
+  if(x)DQ.q.unshift({p:x,m:n.length?'mean':dMode(S[x.id].b)});toast(tx('Эта запись не открылась, беру другую фразу','Dës Opnam geet net op, ech huelen en anere Saz'));dictNext();
+}
+dA.addEventListener('error',dBad);
+dA.addEventListener('playing',()=>{dTry=dTry>1?2:0;dRow=[];LODBAD=0;['dErr','dSwap'].forEach(i=>{const m=$(i);if(m)m.hidden=true;});});
 const audioErr=()=>{const e=el('p','fb no',tx('Звук не загрузился. Если интернет есть, значит, сайт со звуком сейчас не отвечает. Внутри Claude звук закрыт: открой приложение по ссылке GitHub.',"Den Toun ass net gelueden. Wann s de Internet hues, äntwert de Site mam Toun grad net. Am Claude ass den Toun gespaart: maach d'App iwwer de GitHub-Link op."));e.id='dErr';e.hidden=true;return e;};
 /* called whenever another screen opens */
-function leaveListen(){if(HF){HF.on=false;hfSave();}DQ=null;HF=null;NQ=null;stopSound();stopSeg();$('topicQ').classList.remove('dict');}
+function leaveListen(){if(HF){HF.on=false;hfSave();}DQ=null;HF=null;NQ=null;MQ=null;wsClose();stopSound();stopSeg();$('topicQ').classList.remove('dict');}
 
 /* ---- a round: 12 answers, three rounds a day; four answers of a round are phrases from this week's episodes ---- */
 let DQ=null,DTH=null;
 const DROUND=12,DDAY=36,dLen=()=>DQ.n||DROUND,dToday=()=>tx('Сегодня: '+(dayStat().dict||0)+' из '+DDAY,'Haut: '+(dayStat().dict||0)+' '+vun(DDAY));
 function startDict(th){
   if(th!==undefined)DTH=th;
-  const now=Date.now(),S=dst(),all=LODS.filter(p=>DTH==null||p.g===DTH),b=p=>S[p.id]?S[p.id].b:0;
+  const now=Date.now(),S=dst(),all=LODS.filter(p=>(DTH==null||p.g===DTH)&&!badS(p)),b=p=>S[p.id]?S[p.id].b:0;
   const due=all.filter(p=>b(p)>=1&&S[p.id].due<=now).sort((x,y)=>S[x.id].due-S[y.id].due);
   const fresh=all.filter(p=>b(p)<=0);
   const q=due.slice(0,6).map(p=>({p,m:dMode(b(p))})),n=Math.max(3,Math.ceil((DROUND-q.length)/2));
@@ -6073,7 +8313,7 @@ function startDict(th){
   shuffle(fresh.slice(0,n*2)).slice(0,n).forEach((p,i)=>q.splice(Math.min(q.length,i*2),0,{p,m:'mean'}));
   due.slice(6).forEach(p=>q.push({p,m:dMode(b(p))}));
   if(q.length<DROUND)shuffle(all.filter(p=>!q.some(x=>x.p===p)&&b(p)>=2)).slice(0,DROUND-q.length).forEach(p=>q.push({p,m:'gap'}));
-  hideAll();unlockSeg();dTry=0;DQ={q,i:0,ok:0,bad:[],c:null};
+  hideAll();unlockSeg();dCur=null;dRow=[];DQ={q,i:0,ok:0,bad:[],c:null};
   $('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Задания на слух','Übunge fir d\'Ouer');$('tqTitleLb').textContent=DTH==null?dToday():tx(LTH[DTH][0],LTH[DTH][1]);
   if(lodDown())return swapToEp();
   dictNext();
@@ -6081,9 +8321,10 @@ function startDict(th){
 }
 const dPre=new Audio();dPre.preload='auto';
 function dictNext(){
+  wsClose();
   if(DQ.i>=dLen()||!DQ.q.length)return dictEnd();
   if(DQ.q[0].p&&lodDown()&&!DQ.stay)return swapToEp();
-  DQ.c=DQ.q.shift();DQ.lock=false;dTry=0;renderDict();dSay();
+  DQ.c=DQ.q.shift();DQ.lock=false;dCur=null;renderDict();dSay();
   const nx=DQ.q[0];if(nx&&nx.p){try{dPre.src=lodUrl(nx.p);}catch(e){}}
 }
 /* the rest of the round comes from the episodes: their sound is on another site */
@@ -6158,13 +8399,14 @@ function dictAnswer(ok,right,given,soft){
 /* what was said stays on the screen and is played once more */
 function dShow(ok,soft,said,under){
   const cur=DQ.c,body=$('tqBody'),r=el('div','tres dres '+(ok?'ok':'bad'));
-  r.append(el('div','label',ok?(soft?tx('Верно, проверь написание','Richteg, kuck d\'Schreifweis'):tx('Верно','Richteg')):tx('Не то. Вот что звучало','Net richteg. Dëst war ze héieren')),el('div','tfull',said),el('small','tfullru',under));
+  r.append(el('div','label',ok?(soft?tx('Верно, проверь написание','Richteg, kuck d\'Schreifweis'):tx('Верно','Richteg')):tx('Не то. Вот что звучало','Net richteg. Dëst war ze héieren')),wordLine('div','tfull',said,cur.m==='pick'?{p:cur.u.p,a:cur.u.a,d:cur.u.d,play:cur.u.a!=null?()=>dSay():null}:{ru:under,play:()=>dSay()}),el('small','tfullru',under));
+  if(cur.m==='pick'){const t=el('small','ptr',trHas(said));t.lang='ru';r.append(t);if(!t.textContent)trGet(said).then(x=>{t.textContent=x;}).catch(()=>{});}
   const nx=el('button','btn primary tnext',tx('Далее →','Weider →'));nx.onclick=dictNext;body.append(r,nx);
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   body.scrollTop=body.scrollHeight;$('tqProg').style.width=(DQ.i/dLen()*100)+'%';setTimeout(()=>{if(DQ&&DQ.c===cur&&DQ.lock)dSay();},350);
 }
 function dictEnd(){
-  stopSound();stopSeg();planSync();const body=$('tqBody');body.innerHTML='';$('tqProg').style.width='100%';$('tqCount').textContent='';
+  DQ.fin=true;stopSound();stopSeg();planSync();const body=$('tqBody');body.innerHTML='';$('tqProg').style.width='100%';$('tqCount').textContent='';
   const n=DQ.i,s=dictStats(),td=dayStat().dict||0,left=Math.max(0,DDAY-td),r=el('div','tres'),Q=DQ;
   r.append(el('div','label',tx('Раунд окончен','Ronn eriwwer')),el('div','tfull',tx('Верно: '+Q.ok+' из '+n,'Richteg: '+Q.ok+' '+vun(n))),el('small','tfullru',tx('Сегодня на слух: '+td+' из '+DDAY+' заданий','Haut no Gehéier: '+td+' '+vun(DDAY)+' Aufgaben')+(Q.ep?'':tx('. Собираешь '+s.built+' из '+LODS.length+' фраз.','. Zesummegesat: '+s.built+' '+vun(LODS.length)+' Sätz.'))));body.append(r,audioErr());
   const bad=[...new Set(Q.bad)];
@@ -6335,10 +8577,12 @@ function trackText(){
       '\nДиктант: начато '+s.seen+', собрал '+s.built+', написал '+s.wrote+' из '+LODS.length+(a?'; точность '+a.p+'% за последние '+a.n:'')+
       '\nВыпуски INLL (первый → последний результат): '+(POT.filter(p=>potRes(p.id)).map(p=>{const x=potStore()[p.id];return p.t+' '+x.f.join('/')+(x.c>1?' → '+x.l.join('/'):'');}).join('; ')||'нет')+
       '\nФразы из выпусков: '+(()=>{const l=(store.log||[]).filter(r=>r[1]===DLOG.pick).slice(-60);return l.length?Math.round(l.filter(r=>r[5]).length/l.length*100)+'% за последние '+l.length:'нет';})()+
+      '\nМои слова: '+(myL().length?myL().length+', выучено '+myL().filter(x=>myBox(x).b>=4).length+'; '+myL().map(x=>x.w+' = '+x.r+' ('+myBox(x).b+'/5'+(myBox(x).wr?', ошибок '+myBox(x).wr:'')+')').join('; '):'нет')+
       '\nЧисла на слух: '+(numAcc(60)?numAcc(60).p+'% за последние '+numAcc(60).n+'; трудные: '+(Object.keys(numStore()).filter(n=>numStore()[n].w>0).join(', ')||'нет'):'нет')+'\n';
   }catch(e){return '';}
 }
-try{planUpgrade();planProgress();}catch(e){}
+/* the texts of the plan need the language switch, which is defined further down */
+setTimeout(()=>{planUpgrade();planProgress();},0);
 
 
 /* ================= UI LANGUAGE: Russian or Luxembourgish ================= */
