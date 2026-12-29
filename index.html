@@ -63,8 +63,9 @@
 .cleg i{position:relative;width:12px;height:12px;border-radius:4px;border:1px solid var(--line);flex:none}.cleg .miss{border:1px dashed var(--mute)}.cleg .hold{border-style:dashed}
 .cleg .tst{border-color:transparent}.cleg .tst::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--cream)}
 #lisBody .planhow,#planBody .planhow{margin:0}
-#toast{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top,0px)) + 4px);transform:translate(-50%,-160%);background:var(--ok);color:#0f2018;font-weight:700;padding:12px 18px;border-radius:14px;z-index:90;max-width:min(92vw,420px);text-align:center;transition:transform .3s;pointer-events:none}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top,0px)) + 4px);transform:translate(-50%,-160%);visibility:hidden;opacity:0;background:var(--ok);color:#0f2018;font-weight:700;padding:12px 18px;border-radius:14px;z-index:90;max-width:min(92vw,420px);text-align:center;transition:transform .3s,opacity .3s,visibility .3s;pointer-events:none}
+#toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+#dSwap{width:100%;margin-top:10px}
 .lstage{display:grid;gap:6px;background:var(--panel);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px}.lstage b{font-family:var(--f-display);font-size:15px;line-height:1.3}.lstage small{color:var(--sand);line-height:1.45;font-size:14px}.lstage .gate{color:var(--cream)}
 .lsteps{margin:8px 0 0;padding-left:20px;color:var(--sand);font-size:14px}.lsteps li{margin:8px 0}
 .lsel{height:48px;width:100%;border-radius:12px;background:var(--panel);color:var(--cream);border:1px solid var(--line);font:600 16px var(--f-body);padding:0 10px}
@@ -205,7 +206,7 @@ button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .status b{color:var(--gold);font-family:var(--f-display);font-weight:700}
 
 /* overlays */
-.overlay{position:fixed;inset:0;background:rgba(12,20,17,.96);display:flex;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(12,20,17,.96);display:flex;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,calc(env(safe-area-inset-top,0px)*1.25)) max(16px,env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
 .sheet{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px;margin:auto}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .langsw{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
@@ -271,7 +272,7 @@ textarea{width:100%;min-height:130px;border-radius:12px;background:var(--ground)
 /* picture lesson */
 #lesson .screen{gap:10px}
 /* full-screen overlays sit under the iPhone status bar: keep their content clear of it */
-#hunt>.screen,#lesson>.screen,#topicQ>.screen{padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#hunt>.screen,#lesson>.screen,#topicQ>.screen{padding-top:max(8px,calc(env(safe-area-inset-top,0px)*1.4));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 .prog{height:6px;border-radius:3px;background:var(--panel-hi);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .photo{position:relative;flex:none;border-radius:14px;overflow:hidden;background:var(--panel);aspect-ratio:4/3;max-height:34vh;max-width:100%;align-self:center;width:100%}
@@ -6048,9 +6049,14 @@ function dictPlay(p,slow){
   dA.playbackRate=v;const r=dA.play();if(r&&r.catch)r.catch(()=>{});
 }
 function stopSound(){try{dA.pause();}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
-dA.addEventListener('error',()=>{dURL='';const m=$('dErr');if(m)m.hidden=false;});
-dA.addEventListener('playing',()=>{const m=$('dErr');if(m)m.hidden=true;});
-const audioErr=()=>{const e=el('p','fb no',tx('Звук не загрузился: нужен интернет. Внутри Claude звук словаря может быть закрыт, тогда открой приложение по ссылке GitHub.',"Den Toun ass net gelueden: du brauchs Internet. Am Claude kann den Toun gespaart sinn, da maach d'App iwwer de GitHub-Link op."));e.id='dErr';e.hidden=true;return e;};
+/* the dictionary's site can fail for a while: one more try, then the round goes on with phrases from the episodes */
+let dTry=0,LODBAD=0;const lodDown=()=>LODBAD&&Date.now()-LODBAD<6e5;
+dA.addEventListener('error',()=>{
+  const c=DQ&&DQ.c;dURL='';if(c&&c.p&&dTry<1){dTry++;setTimeout(()=>{if(DQ&&DQ.c===c)dictPlay(c.p);},900);return;}
+  const m=$('dErr');if(m)m.hidden=false;if(c&&c.p){LODBAD=Date.now();const b=$('dSwap');if(b&&!DQ.lock)b.hidden=false;}
+});
+dA.addEventListener('playing',()=>{dTry=0;LODBAD=0;['dErr','dSwap'].forEach(i=>{const m=$(i);if(m)m.hidden=true;});});
+const audioErr=()=>{const e=el('p','fb no',tx('Звук не загрузился. Если интернет есть, значит, сайт со звуком сейчас не отвечает. Внутри Claude звук закрыт: открой приложение по ссылке GitHub.',"Den Toun ass net gelueden. Wann s de Internet hues, äntwert de Site mam Toun grad net. Am Claude ass den Toun gespaart: maach d'App iwwer de GitHub-Link op."));e.id='dErr';e.hidden=true;return e;};
 /* called whenever another screen opens */
 function leaveListen(){if(HF){HF.on=false;hfSave();}DQ=null;HF=null;NQ=null;stopSound();stopSeg();$('topicQ').classList.remove('dict');}
 
@@ -6067,15 +6073,25 @@ function startDict(th){
   shuffle(fresh.slice(0,n*2)).slice(0,n).forEach((p,i)=>q.splice(Math.min(q.length,i*2),0,{p,m:'mean'}));
   due.slice(6).forEach(p=>q.push({p,m:dMode(b(p))}));
   if(q.length<DROUND)shuffle(all.filter(p=>!q.some(x=>x.p===p)&&b(p)>=2)).slice(0,DROUND-q.length).forEach(p=>q.push({p,m:'gap'}));
-  hideAll();unlockSeg();DQ={q,i:0,ok:0,bad:[],c:null};
+  hideAll();unlockSeg();dTry=0;DQ={q,i:0,ok:0,bad:[],c:null};
   $('topicQ').hidden=false;$('topicQ').classList.add('dict');$('tqTitle').textContent=tx('Задания на слух','Übunge fir d\'Ouer');$('tqTitleLb').textContent=DTH==null?dToday():tx(LTH[DTH][0],LTH[DTH][1]);
+  if(lodDown())return swapToEp();
   dictNext();
-  const my=DQ;if(DTH==null)dayPhrases(4).then(l=>{if(DQ===my)l.forEach((t,k)=>DQ.q.splice(Math.min(DQ.q.length,1+k*2),0,t));}).catch(()=>{});
+  const my=DQ;if(DTH==null)dayPhrases(4).then(l=>{if(DQ===my&&!DQ.swap)l.forEach((t,k)=>DQ.q.splice(Math.min(DQ.q.length,1+k*2),0,t));}).catch(()=>{});
 }
+const dPre=new Audio();dPre.preload='auto';
 function dictNext(){
   if(DQ.i>=dLen()||!DQ.q.length)return dictEnd();
-  DQ.c=DQ.q.shift();DQ.lock=false;renderDict();dSay();
-  const nx=DQ.q[0];if(nx&&nx.p){try{DQ.pre=new Audio();DQ.pre.preload='auto';DQ.pre.src=lodUrl(nx.p);}catch(e){}}
+  if(DQ.q[0].p&&lodDown()&&!DQ.stay)return swapToEp();
+  DQ.c=DQ.q.shift();DQ.lock=false;dTry=0;renderDict();dSay();
+  const nx=DQ.q[0];if(nx&&nx.p){try{dPre.src=lodUrl(nx.p);}catch(e){}}
+}
+/* the rest of the round comes from the episodes: their sound is on another site */
+async function swapToEp(){
+  const my=DQ,body=$('tqBody'),n=dLen()-DQ.i;stopSound();DQ.c=null;DQ.swap=true;body.innerHTML='';body.appendChild(el('p','hint',tx('Словарь LOD не отвечает. Беру фразы из выпусков…','Den LOD äntwert net. Ech huele Sätz aus den Episoden…')));
+  let l=[];try{l=await dayPhrases(n);}catch(e){}if(DQ!==my)return;if(l.length){DQ.q=l;return dictNext();}
+  DQ.stay=true;body.innerHTML='';body.appendChild(el('p','fb no',tx('Выпуски тоже не загрузились. Проверь интернет и попробуй ещё раз.',"D'Episode si och net gelueden. Kuck däin Internet a probéier nach eng Kéier.")));
+  const b=el('button','btn primary',tx('Попробовать ещё раз','Nach eng Kéier probéieren'));b.onclick=()=>{LODBAD=0;startDict();};body.appendChild(b);
 }
 /* the sound of the present task */
 function dSay(slow){const c=DQ&&DQ.c;if(!c)return;if(c.m==='pick'){stopSound();if(c.u.a!=null)segPlay(c.u,slow);}else{stopSeg();dictPlay(c.p,slow);}}
@@ -6096,6 +6112,7 @@ function renderDict(){
   const {p,m,u}=DQ.c,body=$('tqBody');body.innerHTML='';
   $('tqProg').style.width=(DQ.i/dLen()*100)+'%';$('tqCount').textContent=(DQ.i+1)+'/'+dLen();if(!DQ.ep&&DTH==null)$('tqTitleLb').textContent=dToday();
   const card=el('div','tq');card.append(el('div','label',{mean:tx('Дослушай до конца и выбери смысл','Lauschter bis zum Enn a wiel de Sënn'),pick:u&&u.a==null?tx('Фраза из выпуска. Какое слово пропущено?','Saz aus enger Episod. Wat fir e Wuert feelt?'):tx('Фраза из выпуска. Какое слово прозвучало?','Saz aus enger Episod. Wat fir e Wuert war dat?'),build:tx('Послушай и собери фразу',"Lauschter a setz de Saz zesummen"),gap:tx('Послушай и впиши пропущенное','Lauschter a schreif, wat feelt')}[m]));if(!u||u.a!=null)card.append(playRow(),audioErr());
+  if(p){const w=el('button','btn primary',tx('Дальше фразами из выпусков','Weider mat Sätz aus den Episoden'));w.id='dSwap';w.hidden=!lodDown();w.onclick=swapToEp;card.append(w);}
   body.appendChild(card);
   if(m==='mean'||m==='pick'){
     const right=m==='pick'?u.g.w:p.ru,g=el('div','opts'+(m==='pick'?'':' one'));
