@@ -11507,17 +11507,24 @@ function sayWord(l,fail,c,slow){wPlay([auUrls(l,c)],fail||(()=>toast(tx('Зап�
 function sayEx(h,fail){wPlay([exUrls(h)],fail||(()=>toast(tx('Запись этого примера не открылась','D\'Opnam vun dësem Beispill geet net op'))));}
 
 /* ---- phrases: a free online translator (MyMemory); every phrase is asked for once and then kept on the phone ---- */
-const TRURL='https://api.mymemory.translated.net/get?langpair=lb%7Cru&q=',TRKEY='wuertbuerg.tr';
-let TRC=null,trT=0;const trWait=new Map();
+const TRURL='https://api.mymemory.translated.net/get?langpair=lb%7Cru&q=',TRKEY='wuertbuerg.tr2';try{localStorage.removeItem('wuertbuerg.tr');}catch(e){}
+let TRC=null,trT=0,swP=null;const trWait=new Map();
 const trc=()=>{if(!TRC){try{TRC=JSON.parse(localStorage.getItem(TRKEY)||'{}')||{};}catch(e){TRC={};}}return TRC;};
 const trKey=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+'.'+s.length.toString(36);};
 const trHas=s=>trc()[trKey(s)]||'',trLim=()=>store.trStop&&Date.now()<store.trStop;
+/* the offline script before v40 gave every phrase the same stored answer, so the translator is asked only when a newer script is in charge (it knows its version, the old one is silent) */
+function swFresh(){
+  const s=navigator.serviceWorker;if(!s||!s.controller)return Promise.resolve();
+  return swP||(swP=(async()=>{for(let i=0;i<20;i++){const c=s.controller;if(!c)return;const v=await new Promise(ok=>{const m=new MessageChannel();m.port1.onmessage=e=>ok(e.data);setTimeout(()=>ok(''),1500);try{c.postMessage('version',[m.port2]);}catch(e){ok('');}});if(v)return;}throw new Error('net');})().catch(e=>{swP=null;throw e;}));
+}
+/* the answer names the phrase it belongs to: a translation of something else is not taken */
+const trFits=(j,s)=>{const l=(j&&j.matches||[]).map(m=>flat(String(m&&m.segment||''))).filter(Boolean),f=flat(s);return !l.length||!f||l.some(x=>lev(x,f)<=Math.max(3,f.length*.5));};
 function trGet(s){
   const c=trHas(s);if(c)return Promise.resolve(c);if(trLim())return Promise.reject(new Error('limit'));if(trWait.has(s))return trWait.get(s);
-  const p=fetch(TRURL+encodeURIComponent(s)+(store.trMail?'&de='+encodeURIComponent(store.trMail):'')).then(async r=>{
+  const p=swFresh().then(()=>fetch(TRURL+encodeURIComponent(s)+(store.trMail?'&de='+encodeURIComponent(store.trMail):''))).then(async r=>{
     let j=null;try{j=await r.json();}catch(e){}const t=String(j&&j.responseData&&j.responseData.translatedText||'');
     if(r.status===429||/MYMEMORY WARNING|ALL AVAILABLE FREE TRANSLATIONS/i.test(t)){const h=t.match(/(\d+)\s*HOUR/i),m=t.match(/(\d+)\s*MINUTE/i);store.trStop=Date.now()+Math.min(24*60,(h?+h[1]*60:h||m?0:60)+(m?+m[1]:0)+1)*6e4;save();throw new Error('limit');}
-    if(!r.ok||!j||+j.responseStatus!==200||!t.trim())throw new Error('net');
+    if(!r.ok||!j||+j.responseStatus!==200||!t.trim())throw new Error('net');if(!trFits(j,s))throw new Error('odd');
     const x=(new DOMParser().parseFromString(t,'text/html').body.textContent||'').trim();trc()[trKey(s)]=x;clearTimeout(trT);trT=setTimeout(()=>{try{localStorage.setItem(TRKEY,JSON.stringify(TRC));}catch(e){}},300);return x;
   }).finally(()=>trWait.delete(s));
   trWait.set(s,p);return p;
@@ -11527,7 +11534,7 @@ function trLines(P,on){
   const U=P.U0;if(!U)return;P.box.classList.toggle('tron',on);if(P.io){P.io.disconnect();P.io=null;}if(!on)return;
   U.forEach(u=>{const r=trHas(u.s);if(r)u.tr.textContent=r;});const q=[];let run=0,bad=0;
   const stop=e=>{q.length=0;if(P.io){P.io.disconnect();P.io=null;}trMsg(P,e);};
-  const work=async()=>{run++;while(q.length&&PP===P&&P.U0===U){const u=q.shift();try{u.tr.textContent=await trGet(u.s);bad=0;}catch(e){if(e.message==='limit'||++bad>2){stop(e.message==='limit'?'limit':'net');break;}}}run--;};
+  const work=async()=>{run++;while(q.length&&PP===P&&P.U0===U){const u=q.shift();try{u.tr.textContent=await trGet(u.s);bad=0;}catch(e){if(e.message!=='odd'&&(e.message==='limit'||++bad>2)){stop(e.message==='limit'?'limit':'net');break;}}}run--;};
   if(trLim()&&U.some(u=>!u.tr.textContent))return trMsg(P,'limit');trMsg(P,'');
   P.io=new IntersectionObserver(l=>{l.forEach(x=>{if(!x.isIntersecting)return;const u=U[+x.target.dataset.i];P.io&&P.io.unobserve(x.target);if(!u.tr.textContent&&!q.includes(u))q.push(u);});while(run<2&&q.length)work();},{root:$('potO'),rootMargin:'150px 0px 500px 0px'});
   U.forEach(u=>{if(!u.tr.textContent)P.io.observe(u.el);});
