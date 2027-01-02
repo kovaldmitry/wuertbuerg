@@ -19,6 +19,7 @@
 ## Источники
 - `snd/`: записи слов из открытых данных Lëtzebuerger Online Dictionnaire (LOD, Zenter fir d'Lëtzebuerger Sprooch, лицензия CC0), сжатые для телефона. Копия данных: github.com/robertoentringer/lod-mp3-mirror.
 - Слова, уровни A1 и A2, род, множественное число и примеры: LOD, лицензия CC0. Записи примеров приложение берёт с lod.lu.
+- Тренажёр «Мой, твой, его»: таблица форм по «Aspekte der luxemburgischen Syntax» (Melusina Press) и правилам LLO.lu, фразы со звуком из LOD (CC0). Виды заданий как в материалах INLL, LLO.lu и Lingolia, сами задания и истории написал Claude.
 - Формы слов: spellux, Christoph Purschke, лицензия MIT.
 - Выпуски подкаста и их тексты приложение загружает со страницы INLL, в этом репозитории их нет.
 - Русские переводы слов и примеров сделал Claude, переводы фраз выпусков даёт MyMemory.
